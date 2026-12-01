@@ -31,11 +31,19 @@ export async function GET(request: Request) {
     const days = Number(new URL(request.url).searchParams.get("days") || 30);
     if (![7, 30, 90].includes(days))
       throw new InputError("Choose 7, 30, or 90 days.");
-    const report = await databaseRpc(leadConfig(), "dashboard_report", {
-      p_session_hash: session,
-      p_days: days,
-    });
-    return Response.json(report, { headers: privateHeaders });
+    const config = leadConfig();
+    const [report, formErrors] = await Promise.all([
+      databaseRpc<Record<string, unknown>>(config, "dashboard_report", {
+        p_session_hash: session,
+        p_days: days,
+      }),
+      databaseRpc<{ code: string; count: number }[]>(
+        config,
+        "dashboard_form_error_summary",
+        { p_session_hash: session, p_days: days },
+      ),
+    ]);
+    return Response.json({ ...report, formErrors }, { headers: privateHeaders });
   } catch (error) {
     return failure(error);
   }

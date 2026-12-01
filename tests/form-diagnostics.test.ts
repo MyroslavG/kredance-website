@@ -34,4 +34,43 @@ describe("private form error diagnostics", () => {
     await assert.rejects(fixture.db.query("select error_code from public.site_events"), /permission denied/);
     await fixture.db.exec("reset role");
   });
+
+  it("reports only safe, aggregate error codes to an authorized owner session", async () => {
+    await fixture.db.exec("truncate public.site_events,public.dashboard_sessions cascade");
+    await fixture.db.query("insert into public.dashboard_sessions(token_hash) values ('owner-session')");
+    for (const [code, source] of [
+      ["request_blocked", "organic"],
+      ["request_blocked", "organic"],
+      ["service_unavailable", "organic"],
+      ["network", "setup-test"],
+    ]) {
+      await fixture.db.query(
+        "insert into public.site_events(id,event_name,session_hash,page,attribution,error_code) values($1::uuid,'form_error','safe-summary','/contact',$2::jsonb,$3)",
+        [randomUUID(), JSON.stringify({ utm: { utm_source: source } }), code],
+      );
+    }
+    await fixture.db.exec("set role service_role");
+    try {
+      const summary = await fixture.rpc<{ code: string; count: number }[]>(
+        testConfig,
+        "dashboard_form_error_summary",
+        { p_session_hash: "owner-session", p_days: 7 },
+      );
+      assert.deepEqual(summary, [
+        { code: "request_blocked", count: 2 },
+        { code: "service_unavailable", count: 1 },
+      ]);
+    } finally {
+      await fixture.db.exec("reset role");
+    }
+    await fixture.db.exec("set role anon");
+    try {
+      await assert.rejects(
+        fixture.db.query("select public.dashboard_form_error_summary('owner-session',7)"),
+        /permission denied/,
+      );
+    } finally {
+      await fixture.db.exec("reset role");
+    }
+  });
 });

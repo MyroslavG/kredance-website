@@ -47,6 +47,10 @@ export async function createLeadDatabase() {
           "select public.dashboard_report($1,$2::integer) as result",
           [body.p_session_hash, body.p_days],
         ],
+        dashboard_form_error_summary: [
+          "select public.dashboard_form_error_summary($1,$2::integer) as result",
+          [body.p_session_hash, body.p_days],
+        ],
         dashboard_update_lead: [
           "select public.dashboard_update_lead($1,$2::uuid,$3::jsonb) as result",
           [body.p_session_hash, body.p_id, JSON.stringify(body.p_changes)],

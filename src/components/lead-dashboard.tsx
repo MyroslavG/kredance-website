@@ -22,6 +22,7 @@ type Report = {
   emailAttention: number;
   outcomes: { qualified: number; won: number; value: number };
   events: { event_name: string; count: number; sessions: number }[];
+  formErrors?: { code: string; count: number }[];
   pages: { page: string; views: number; sessions: number }[];
   sources: { source: string; sessions: number; leads: number }[];
   services: { service: string; clicks: number; leads: number }[];
@@ -53,6 +54,19 @@ const money = (value: number) =>
     currency: "CAD",
     maximumFractionDigits: 0,
   }).format(value);
+const formErrorLabel = (code: string) =>
+  ({
+    request_blocked: "blocked by spam protection",
+    rate_limited: "rate limited",
+    service_unavailable: "service unavailable",
+    network: "network issue",
+    timeout: "timed out",
+    unexpected_response: "unexpected response",
+    client_error: "client error",
+    submission_conflict: "submission conflict",
+    validation: "validation issue",
+    unknown: "unspecified issue",
+  })[code] ?? code.replaceAll("_", " ");
 function date(value: string) {
   return new Date(value).toLocaleString();
 }
@@ -188,6 +202,8 @@ export function LeadDashboard() {
   }
   const metric = (event: string, key: "count" | "sessions" = "count") =>
     report?.events.find((item) => item.event_name === event)?.[key] || 0;
+  const formErrors = report?.formErrors ?? [];
+  const actionableFormErrors = formErrors.filter(({ code }) => code !== "validation");
   const leads =
     (view === "overdue" ? report?.followups : report?.leads)?.filter(
       (lead) =>
@@ -343,6 +359,20 @@ export function LeadDashboard() {
                 {report.outcomes.won} won · {metric("form_error")} form errors
               </p>
             </div>
+            {actionableFormErrors.length > 0 && (
+              <aside
+                role="alert"
+                className="mt-4 rounded-xl border border-amber-200 bg-amber-50 p-4 text-sm text-amber-950"
+              >
+                <strong>Check form delivery</strong>
+                <p className="mt-1">
+                  {actionableFormErrors
+                    .map(({ code, count }) => `${count} ${formErrorLabel(code)}`)
+                    .join(" · ")}
+                  {" "}in this reporting period. These are aggregate diagnostics, not saved enquiries.
+                </p>
+              </aside>
+            )}
             <div className="mt-8 grid gap-6 lg:grid-cols-2">
               <Panel title="Engagement steps">
                 <Rows
