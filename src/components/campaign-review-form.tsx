@@ -32,7 +32,7 @@ export function CampaignReviewForm() {
             </div>
             <label>Website <span>(optional)</span><input name="website" inputMode="url" autoComplete="url" minLength={4} maxLength={500} placeholder="yourbusiness.ca" /></label>
             <label>What do you do, and where do you work?<textarea name="message" rows={3} required minLength={10} maxLength={2000} placeholder="For example: roof replacements across Ottawa. We’d like more estimate requests." /></label>
-            <div aria-hidden="true" className="absolute -left-[10000px] h-px w-px overflow-hidden"><label>Company fax<input name="companyFax" tabIndex={-1} autoComplete="off" /></label></div>
+            <div aria-hidden="true" className="absolute -left-[10000px] h-px w-px overflow-hidden"><label>Company fax<input name="companyFax" tabIndex={-1} autoComplete="off" readOnly data-1p-ignore="true" data-lpignore="true" /></label></div>
             {error && <p role="alert" className={styles.formError}>{error} You can also <a href="mailto:myroslav@kredance.com">email Myroslav</a>.</p>}
             <button type="submit" className={styles.reviewSubmit}>{status === "sending" ? "Saving your request…" : "Get my free campaign review"}</button>
           </fieldset>

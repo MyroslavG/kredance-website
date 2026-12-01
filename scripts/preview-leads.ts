@@ -5,6 +5,9 @@ import { spawn } from "node:child_process";
 import { randomUUID } from "node:crypto";
 import { createLeadDatabase, testConfig } from "../tests/helpers/lead-database";
 
+const fixturePort = Number(process.env.TEST_FIXTURE_PORT ?? "4317");
+const previewPort = Number(process.env.TEST_PREVIEW_PORT ?? "3000");
+
 async function main() {
   const fixture = await createLeadDatabase();
   const emails = new Map<string, { id: string; payload: unknown }>();
@@ -78,12 +81,12 @@ async function main() {
       );
     }
   });
-  server.listen(4317, "127.0.0.1", () => {
+  server.listen(fixturePort, "127.0.0.1", () => {
     console.log(
       "LOCAL TEST MODE: inquiries use an ephemeral database; emails are captured, never sent.",
     );
     console.log(
-      "Preview: http://127.0.0.1:3000/websites-for-contractors?utm_source=preview&utm_campaign=contractor-test",
+      `Preview: http://127.0.0.1:${previewPort}/websites-for-contractors?utm_source=preview&utm_campaign=contractor-test`,
     );
   });
   const child = spawn(
@@ -92,7 +95,7 @@ async function main() {
       "node_modules/next/dist/bin/next",
       "dev",
       "--port",
-      "3000",
+      String(previewPort),
       "--hostname",
       "127.0.0.1",
     ],
@@ -108,7 +111,7 @@ async function main() {
         EMAILJS_PRIVATE_KEY: testConfig.emailjsPrivateKey,
         EMAILJS_LEAD_OWNER_TEMPLATE_ID: testConfig.emailjsOwnerTemplateId,
         LEAD_HASH_SECRET: testConfig.hashSecret,
-        LEAD_DEV_MAIL_URL: "http://127.0.0.1:4317/emails",
+        LEAD_DEV_MAIL_URL: `http://127.0.0.1:${fixturePort}/emails`,
         CRON_SECRET: "local-preview-only-cron-secret-32-chars",
       },
     },

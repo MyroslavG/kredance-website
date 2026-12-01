@@ -38,6 +38,22 @@ for (const item of publicForms) test(`${item.form}: required fields, saved enqui
   expect(await page.evaluate(() => document.documentElement.scrollWidth <= document.documentElement.clientWidth)).toBe(true);
 });
 
+test("public form honeypots are excluded from autofill without blocking a real enquiry", async ({ page, request }) => {
+  await page.goto("/contact");
+  const form = page.getByRole("form", { name: "Project inquiry", exact: true });
+  const honeypot = form.locator('[name="companyFax"]');
+  await expect(honeypot).toHaveAttribute("readonly", "");
+  await expect(honeypot).toHaveAttribute("autocomplete", "off");
+  await expect(honeypot).toHaveAttribute("data-1p-ignore", "true");
+  await expect(honeypot).toHaveAttribute("data-lpignore", "true");
+  await form.getByLabel("Name", { exact: true }).fill("Synthetic Autofill Enquiry");
+  await form.getByLabel("Email", { exact: true }).fill("autofill@example.com");
+  await form.locator('[name="message"]').fill("Please help with a website and advertising project.");
+  await form.getByRole("button", { name: "Send message" }).click();
+  await expect(page.getByRole("heading", { name: "Your message is in.", exact: true })).toBeVisible();
+  await expect.poll(async () => (await state(request)).leads.length).toBe(1);
+});
+
 test("campaign form: corrected validation and uncertain-response retry never duplicate the lead", async ({ page, request }) => {
   await page.goto("/services/facebook-lead-generation");
   const form = page.getByRole("form", { name: "Request a free campaign review" });

@@ -182,7 +182,14 @@ function ContactForm({
                 >
                   <label>
                     Company fax
-                    <input name="companyFax" tabIndex={-1} autoComplete="off" />
+                    <input
+                      name="companyFax"
+                      tabIndex={-1}
+                      autoComplete="off"
+                      readOnly
+                      data-1p-ignore="true"
+                      data-lpignore="true"
+                    />
                   </label>
                 </div>
                 <button

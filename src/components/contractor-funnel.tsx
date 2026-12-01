@@ -201,6 +201,9 @@ export function WebsiteReviewForm() {
             name="companyFax"
             tabIndex={-1}
             autoComplete="off"
+            readOnly
+            data-1p-ignore="true"
+            data-lpignore="true"
           />
         </div>
         <button
