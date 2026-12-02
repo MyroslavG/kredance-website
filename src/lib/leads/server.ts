@@ -136,7 +136,7 @@ export async function databaseRpc<T>(
   });
   if (!response.ok) {
     const error = await response.json().catch(() => ({}));
-    const known = ["rate_limited", "submission_conflict"].includes(
+    const known = ["request_blocked", "rate_limited", "submission_conflict"].includes(
       error.message,
     )
       ? error.message
@@ -276,6 +276,16 @@ export async function handleLeadRequest(
           code: "rate_limited",
         },
         { status: 429, headers: { ...headers, "Retry-After": "3600" } },
+      );
+    }
+    if (error instanceof StorageError && error.code === "request_blocked") {
+      return Response.json(
+        {
+          error:
+            "We couldn't accept this request. Please contact us directly if you need help.",
+          code: "request_blocked",
+        },
+        { status: 400, headers },
       );
     }
     if (error instanceof StorageError && error.code === "submission_conflict") {

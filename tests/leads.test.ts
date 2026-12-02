@@ -345,6 +345,28 @@ describe("real PostgreSQL lead workflow", () => {
       0,
     );
   });
+  it("blocks an exact denied email before creating a lead or notification", async () => {
+    const response = await handleLeadRequest(
+      request(input({ email: " TallTower100@Gmail.com " })),
+      dependencies,
+    );
+    assert.equal(response.status, 400);
+    assert.deepEqual(await response.json(), {
+      error:
+        "We couldn't accept this request. Please contact us directly if you need help.",
+      code: "request_blocked",
+    });
+    assert.equal(
+      (await fixture.db.query("select * from public.website_leads")).rows
+        .length,
+      0,
+    );
+    assert.equal(
+      (await fixture.db.query("select * from public.lead_email_jobs")).rows
+        .length,
+      0,
+    );
+  });
   it("fails honestly when persistence/configuration is unavailable", async () => {
     const response = await handleLeadRequest(request(input()), {
       ...dependencies,

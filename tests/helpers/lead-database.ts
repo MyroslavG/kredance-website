@@ -106,7 +106,7 @@ export async function createLeadDatabase() {
     } catch (error) {
       if (
         error instanceof Error &&
-        ["rate_limited", "submission_conflict"].includes(error.message)
+        ["request_blocked", "rate_limited", "submission_conflict"].includes(error.message)
       )
         throw new StorageError(error.message, 400);
       throw error;
