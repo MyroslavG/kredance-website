@@ -45,11 +45,7 @@ export function PortfolioDetail({
         currentName={title}
       />
       {/* Hero */}
-      <section className="relative pt-32 pb-24 bg-neon-navy overflow-hidden">
-        <div className="absolute top-0 right-0 w-[600px] h-[600px] bg-white/[0.02] rounded-full -translate-y-1/2 translate-x-1/3" />
-        <div className="absolute bottom-0 left-0 w-96 h-96 bg-red-inferno/10 rounded-full blur-3xl translate-y-1/2 -translate-x-1/3" />
-        <div className="absolute top-1/2 right-1/4 w-64 h-64 bg-sunset/5 rounded-full blur-2xl" />
-
+      <section className="editorial-band relative overflow-hidden pb-16 pt-28 sm:pb-24 sm:pt-36">
         <div className="relative z-10 mx-auto max-w-7xl px-6 lg:px-8">
           <motion.div
             initial={{ opacity: 0, y: 30 }}
@@ -59,7 +55,7 @@ export function PortfolioDetail({
           >
             <Link
               href="/portfolio"
-              className="inline-flex items-center gap-1.5 text-sm text-white/40 hover:text-white/70 transition-colors mb-8"
+              className="mb-8 inline-flex items-center gap-1.5 text-sm text-white/75 underline-offset-4 hover:underline"
             >
               <ArrowLeft className="h-3.5 w-3.5" />
               All Projects
@@ -68,7 +64,7 @@ export function PortfolioDetail({
               initial={{ opacity: 0, x: -20 }}
               animate={{ opacity: 1, x: 0 }}
               transition={{ duration: 0.5, delay: 0.1 }}
-              className="text-sm font-medium tracking-widest uppercase text-sunset/50 mb-4"
+              className="mb-4 font-mono text-xs text-[#ffabd3]"
             >
               {category}
             </motion.p>
@@ -84,7 +80,7 @@ export function PortfolioDetail({
               initial={{ opacity: 0, y: 20 }}
               animate={{ opacity: 1, y: 0 }}
               transition={{ duration: 0.6, delay: 0.25 }}
-              className="mt-6 text-lg text-white/50 leading-relaxed max-w-2xl"
+              className="mt-6 text-lg text-white/80 leading-relaxed max-w-2xl"
             >
               {description}
             </motion.p>
@@ -99,7 +95,7 @@ export function PortfolioDetail({
                   href={liveUrl}
                   target="_blank"
                   rel="noopener noreferrer"
-                  className="group inline-flex items-center gap-2 px-8 py-3.5 bg-sunset text-neon-navy font-medium rounded-full hover:bg-white transition-all"
+                  className="studio-button gap-2"
                 >
                   {liveLinkLabel}
                   <ExternalLink className="h-4 w-4 group-hover:translate-x-0.5 group-hover:-translate-y-0.5 transition-transform" />

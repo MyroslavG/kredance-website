@@ -115,7 +115,7 @@ const services = [
 
 export function Services() {
   return (
-    <section className="pt-32 pb-24 bg-white">
+    <section className="editorial-index pt-32 pb-24">
       <div className="mx-auto max-w-7xl px-6 lg:px-8">
         <motion.div
           initial={{ opacity: 0, y: 30 }}

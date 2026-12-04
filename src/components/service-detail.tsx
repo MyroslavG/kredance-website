@@ -68,13 +68,7 @@ export function ServiceDetail({
         sectionPath="/services"
         currentName={title}
       />
-      {/* Hero — full-width dark banner */}
-      <section className="relative pt-32 pb-24 bg-neon-navy overflow-hidden">
-        {/* Decorative elements */}
-        <div className="absolute top-0 right-0 w-[600px] h-[600px] bg-white/[0.02] rounded-full -translate-y-1/2 translate-x-1/3" />
-        <div className="absolute bottom-0 left-0 w-96 h-96 bg-red-inferno/10 rounded-full blur-3xl translate-y-1/2 -translate-x-1/3" />
-        <div className="absolute top-1/2 right-1/4 w-64 h-64 bg-sunset/5 rounded-full blur-2xl" />
-
+      <section className="editorial-band relative overflow-hidden pb-16 pt-28 sm:pb-24 sm:pt-36">
         <div className="relative z-10 mx-auto max-w-7xl px-6 lg:px-8">
           <motion.div
             initial={{ opacity: 0, y: 30 }}
@@ -84,7 +78,7 @@ export function ServiceDetail({
           >
             <Link
               href="/services"
-              className="inline-flex items-center gap-1.5 text-sm text-white/40 hover:text-white/70 transition-colors mb-8"
+              className="mb-8 inline-flex items-center gap-1.5 text-sm text-white/75 underline-offset-4 hover:underline"
             >
               <ArrowRight className="h-3.5 w-3.5 rotate-180" />
               All Services
@@ -101,7 +95,7 @@ export function ServiceDetail({
               initial={{ opacity: 0, y: 20 }}
               animate={{ opacity: 1, y: 0 }}
               transition={{ duration: 0.6, delay: 0.25 }}
-              className="mt-6 text-lg text-white/50 leading-relaxed max-w-2xl"
+              className="mt-6 text-lg text-white/80 leading-relaxed max-w-2xl"
             >
               {description}
             </motion.p>
@@ -114,14 +108,13 @@ export function ServiceDetail({
               <Link
                 href={contactHref}
                 data-placement="hero"
-                className="group inline-flex items-center gap-2 px-8 py-3.5 bg-sunset text-neon-navy font-medium rounded-full hover:bg-white transition-all"
+                className="studio-button"
               >
                 {primaryCtaLabel ?? "Get Started"}
-                <ArrowRight className="h-4 w-4 group-hover:translate-x-1 transition-transform" />
               </Link>
               <Link
                 href={secondaryCta?.href ?? "/services"}
-                className="inline-flex items-center gap-2 px-8 py-3.5 border border-white/10 text-white/60 font-medium rounded-full hover:bg-white/5 hover:text-white transition-all"
+                className="inline-flex items-center justify-center px-6 py-3 border border-white/25 text-white/80 font-medium rounded-md hover:bg-white/10 hover:text-white transition-colors"
               >
                 {secondaryCta?.label ?? "Explore Services"}
               </Link>

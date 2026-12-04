@@ -1,15 +1,15 @@
 import type { Metadata } from "next";
-import { Roboto, Roboto_Mono } from "next/font/google";
+import { Geist, Roboto_Mono } from "next/font/google";
 import "./globals.css";
 import { Navbar } from "@/components/navbar";
 import { Footer } from "@/components/footer";
 import { siteConfig } from "@/lib/site";
 import { SiteAnalytics } from "@/components/site-analytics";
+import { ReadingProgress } from "@/components/reading-progress";
 
-const roboto = Roboto({
-  variable: "--font-roboto",
+const geist = Geist({
+  variable: "--font-geist",
   subsets: ["latin"],
-  weight: ["100", "300", "400", "500", "700", "900"],
 });
 
 const robotoMono = Roboto_Mono({
@@ -38,7 +38,7 @@ export const metadata: Metadata = {
     icon: "/black_no_bg.png",
   },
   other: {
-    "theme-color": "#ffffff",
+    "theme-color": "#f8f7f5",
   },
 };
 
@@ -61,7 +61,7 @@ export default function RootLayout({
   return (
     <html
       lang="en"
-      className={`${roboto.variable} ${robotoMono.variable} h-full antialiased`}
+      className={`${geist.variable} ${robotoMono.variable} h-full antialiased`}
     >
       <body className="min-h-full flex flex-col" suppressHydrationWarning>
         <script
@@ -70,8 +70,12 @@ export default function RootLayout({
             __html: JSON.stringify(organizationSchema).replace(/</g, "\\u003c"),
           }}
         />
+        <a className="skip-link" href="#main-content">Skip to content</a>
         <Navbar />
-        <main className="flex-1 flex flex-col">{children}</main>
+        <ReadingProgress />
+        <main id="main-content" className="site-main flex-1 flex flex-col" tabIndex={-1}>
+          {children}
+        </main>
         <Footer />
         <SiteAnalytics />
       </body>
