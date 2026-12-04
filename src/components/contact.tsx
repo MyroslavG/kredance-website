@@ -14,7 +14,7 @@ const inputClass =
 export function Contact() {
   return (
     <Suspense fallback={
-      <section id="inquiry-form" className="bg-nebulosity px-6 pt-32 pb-24 text-sunset scroll-mt-24">
+      <section id="inquiry-form" className="editorial-band px-6 pt-32 pb-24 text-sunset scroll-mt-24">
         <div className="mx-auto max-w-6xl">
           <h1 className="text-4xl font-bold">Get in touch</h1>
           <p role="status" className="mt-6">Loading the enquiry form…</p>
@@ -55,7 +55,7 @@ function ContactForm({
     <>
       <section
         id="inquiry-form"
-        className="bg-nebulosity px-6 pt-32 pb-24 scroll-mt-24"
+        className="editorial-band px-6 pt-28 pb-16 sm:pt-32 sm:pb-24 scroll-mt-24"
       >
         <div className="mx-auto grid max-w-6xl gap-8 lg:gap-x-16 lg:grid-cols-2">
           <div className="text-sunset">
@@ -194,7 +194,7 @@ function ContactForm({
                 </div>
                 <button
                   disabled={status === "sending"}
-                  className="w-full rounded-full bg-sunset px-6 py-3.5 font-medium text-neon-navy hover:bg-white disabled:opacity-60"
+                  className="studio-button w-full disabled:opacity-60"
                 >
                   {status === "sending"
                     ? "Saving your request…"
@@ -235,7 +235,7 @@ function ContactForm({
       </section>
       <section
         id="book-a-call"
-        className="bg-nebulosity px-6 pb-24 scroll-mt-24"
+        className="scroll-mt-24 bg-nebulosity px-6 pt-12 pb-24 sm:pt-16 lg:pt-20"
       >
         <div className="mx-auto max-w-5xl">
           <h2 className="text-center text-3xl font-bold text-sunset">

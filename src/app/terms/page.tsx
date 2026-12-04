@@ -8,7 +8,7 @@ export const metadata = createPageMetadata({
 export default function TermsPage() {
   return (
     <div className="flex-1 bg-white">
-      <section className="pt-32 pb-24">
+      <section className="editorial-index pt-32 pb-24">
         <div className="mx-auto max-w-3xl px-6 lg:px-8">
           <h1 className="text-4xl font-bold text-neon-navy mb-8">Terms of Service</h1>
           <p className="text-sm text-wild-dove mb-12">Last updated: April 25, 2026</p>

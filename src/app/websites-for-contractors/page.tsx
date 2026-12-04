@@ -33,13 +33,13 @@ export default function ContractorsPage() {
   return (
     <div className="flex-1">
       <ContractorPageTracking />
-      <section className="overflow-hidden bg-nebulosity px-6 pb-20 pt-32 text-sunset sm:pb-28 sm:pt-40 lg:px-8">
+      <section className="editorial-band overflow-hidden px-6 pb-20 pt-32 text-sunset sm:pb-28 sm:pt-40 lg:px-8">
         <div className="mx-auto grid max-w-7xl items-center gap-14 lg:grid-cols-[1.15fr_1fr] lg:gap-20">
           <div>
             <h1 className="max-w-3xl text-[clamp(2.6rem,5.2vw,4.8rem)] font-semibold leading-[1.05] tracking-tight">
               Your work speaks for itself.
               <br />
-              <span className="text-sunset/60">Your website should, too.</span>
+              <span className="text-[#ffabd3]">Your website should, too.</span>
             </h1>
             <p className="mt-7 max-w-xl text-lg leading-relaxed text-sunset/80">
               We build websites for Ottawa contractors and home service

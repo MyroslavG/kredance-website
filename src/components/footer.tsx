@@ -4,8 +4,8 @@ import Link from "next/link";
 
 export function Footer() {
   return (
-    <footer className="bg-white border-t border-black/5">
-      <div className="mx-auto max-w-7xl px-6 lg:px-8 py-6">
+    <footer className="border-t border-black/10 bg-background">
+      <div className="studio-container py-6 lg:pb-16">
         <div className="flex flex-col sm:flex-row items-center justify-between gap-4">
           {/* Copyright */}
           <p className="text-xs text-nebulosity/70 sm:flex-1">

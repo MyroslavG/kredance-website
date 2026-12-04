@@ -47,7 +47,7 @@ export function AIAutomation() {
   const [activeDemo, setActiveDemo] = useState<DemoTab>("gmail");
 
   return (
-    <section className="pt-32 pb-24 bg-nebulosity relative overflow-hidden">
+    <section className="editorial-band pt-32 pb-24 relative overflow-hidden">
       {/* Background elements */}
       <div className="absolute top-0 right-0 w-1/2 h-full bg-gradient-to-l from-neon-navy/30 to-transparent" />
       <div className="absolute bottom-0 left-0 w-96 h-96 bg-red-inferno/5 rounded-full blur-3xl" />
@@ -63,7 +63,7 @@ export function AIAutomation() {
           <h1 className="text-4xl lg:text-5xl font-bold tracking-tight text-sunset leading-[1.15]">
             Supercharge Your Business
             <br />
-            with <span className="text-astro-grey">AI</span>
+            with <span className="text-[#ffabd3]">AI</span>
           </h1>
           <p className="mt-6 text-lg text-sunset/50 leading-relaxed">
             We build custom AI solutions that automate workflows, enhance decision-making,
@@ -76,7 +76,7 @@ export function AIAutomation() {
             whileInView={{ opacity: 1, y: 0 }}
             viewport={{ once: true }}
             transition={{ duration: 0.4, delay: 0.3 }}
-            className="group inline-flex items-center gap-3 mt-10 px-10 py-4 bg-blue-500 text-white font-semibold text-lg rounded-full hover:bg-blue-400 transition-all shadow-lg shadow-blue-500/25"
+            className="studio-button mt-10 gap-3"
           >
             <Play className="h-5 w-5" />
             See It in Action
@@ -95,7 +95,7 @@ export function AIAutomation() {
                   onClick={() => setActiveDemo(tab.id)}
                   className={`flex items-center gap-2 px-4 sm:px-5 py-2.5 rounded-full text-sm font-medium transition-all ${
                     isActive
-                      ? "bg-blue-500 text-white shadow-lg shadow-blue-500/20"
+                      ? "bg-[#ff6ab4] text-nebulosity"
                       : "bg-white/5 text-sunset/60 border border-white/10 hover:bg-white/10 hover:text-sunset"
                   }`}
                 >

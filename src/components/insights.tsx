@@ -102,7 +102,7 @@ export function Insights() {
 
   return (
     <>
-      <section className="relative overflow-hidden bg-nebulosity pt-32 pb-20 lg:pb-24">
+      <section className="editorial-band relative overflow-hidden pt-32 pb-20 lg:pb-24">
         <div className="absolute inset-x-0 bottom-0 h-px bg-white/10" />
 
         <div className="relative z-10 mx-auto max-w-7xl px-6 lg:px-8">
@@ -125,10 +125,9 @@ export function Insights() {
               <div className="mt-9 flex flex-col gap-4 sm:flex-row">
                 <a
                   href="#signup"
-                  className="group inline-flex items-center justify-center gap-2 rounded-full bg-sunset px-8 py-3.5 text-sm font-medium text-neon-navy transition-all hover:bg-white"
+                  className="studio-button"
                 >
                   Join the List
-                  <ArrowRight className="h-4 w-4 transition-transform group-hover:translate-x-1" />
                 </a>
                 <Link
                   href="/services/ai-automation"

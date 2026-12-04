@@ -2,10 +2,10 @@
 
 import { useState, useEffect, useId, useRef } from "react";
 import Link from "next/link";
+import Image from "next/image";
 import { usePathname } from "next/navigation";
 import { Menu, ChevronDown } from "lucide-react";
 import { Sheet, SheetContent, SheetTitle, SheetTrigger } from "@/components/ui/sheet";
-import { motion } from "framer-motion";
 
 const services = [
   { name: "Facebook Lead Generation", href: "/services/facebook-lead-generation" },
@@ -20,7 +20,6 @@ const navLinks = [
   { name: "Advertising", href: "/services/advertisement-creation" },
   { name: "Portfolio", href: "/portfolio" },
   { name: "Guides", href: "/guides" },
-  { name: "Contact", href: "/contact" },
 ];
 
 const moreLinks = [
@@ -28,10 +27,7 @@ const moreLinks = [
   { name: "Testimonials", href: "/testimonials" },
 ];
 
-const darkPages = ["/", "/contact", "/ai-automation", "/insights", "/websites-for-contractors"];
-
 export function Navbar() {
-  const [scrolled, setScrolled] = useState(false);
   const [servicesOpen, setServicesOpen] = useState(false);
   const [mobileOpen, setMobileOpen] = useState(false);
   const [mobileServicesOpen, setMobileServicesOpen] = useState(false);
@@ -46,22 +42,6 @@ export function Navbar() {
     setMobileServicesOpen(false);
   };
 
-  const isDarkPage =
-    darkPages.includes(pathname) ||
-    (pathname.startsWith("/services/") && pathname !== "/services") ||
-    (pathname.startsWith("/portfolio/") && pathname !== "/portfolio");
-  const useLight = isDarkPage && !scrolled;
-
-  const logoSrc = useLight
-    ? "/white_no_bg.png"
-    : "/black_no_bg.png";
-
-  useEffect(() => {
-    const handleScroll = () => setScrolled(window.scrollY > 20);
-    window.addEventListener("scroll", handleScroll);
-    return () => window.removeEventListener("scroll", handleScroll);
-  }, []);
-
   useEffect(() => {
     if (!servicesOpen) return;
     const closeOutside = (event: PointerEvent) => {
@@ -74,30 +54,21 @@ export function Navbar() {
   }, [servicesOpen]);
 
   return (
-    <motion.nav
+    <nav
       aria-label="Main navigation"
-      initial={{ y: -100 }}
-      animate={{ y: 0 }}
-      transition={{ duration: 0.6, ease: [0.22, 1, 0.36, 1] }}
-      className={`fixed top-0 left-0 right-0 z-50 border-b transition-all duration-300 ${
-        scrolled
-          ? "bg-white/80 backdrop-blur-xl shadow-sm border-black/5"
-          : useLight
-          ? "bg-black/20 backdrop-blur-md border-transparent"
-          : "bg-white/50 backdrop-blur-md border-transparent"
-      }`}
+      className="site-header fixed inset-x-0 top-0 z-[45] border-b border-black/10 bg-[#f8f7f5]/95 backdrop-blur-md"
     >
-      <div className="mx-auto max-w-7xl px-6 lg:px-8">
-        <div className="flex h-16 items-center justify-between">
+      <div className="studio-container">
+        <div className="flex h-[calc(var(--site-header-height)-1px)] items-center justify-between gap-2.5">
           {/* Logo */}
-          <Link href="/" aria-label="Kredance home" className="group" onClick={() => setServicesOpen(false)}>
-            <img
-              src={logoSrc}
-              alt="Kredance"
-              width={44}
-              height={44}
-              className="group-hover:scale-105 transition-transform"
+          <Link id="site-home-link" href="/" aria-label="Kredance home" className="flex shrink-0 items-center gap-1.5 text-base font-bold tracking-[-.045em] sm:gap-2 sm:text-lg" onClick={() => setServicesOpen(false)}>
+            <Image
+              src="/black_no_bg.png"
+              alt=""
+              width={33}
+              height={33}
             />
+            Kredance
           </Link>
 
           {/* Desktop Nav */}
@@ -107,7 +78,6 @@ export function Navbar() {
                 key={link.href}
                 href={link.href}
                 active={activeLink(link.href)}
-                light={useLight}
                 onClick={() => setServicesOpen(false)}
               >
                 {link.name}
@@ -135,11 +105,7 @@ export function Navbar() {
                 aria-expanded={servicesOpen}
                 aria-controls={`${menuId}-desktop`}
                 onClick={() => setServicesOpen((open) => !open)}
-                className={`flex items-center gap-1 px-3 py-2 text-sm font-medium transition-colors rounded-full ${
-                  useLight
-                    ? "text-white hover:bg-white/10"
-                    : "text-nebulosity/70 hover:text-nebulosity hover:bg-nebulosity/5"
-                }`}
+                className="flex cursor-pointer items-center gap-1 rounded-md px-3 py-2 text-sm font-medium text-nebulosity/80 transition-colors hover:bg-nebulosity/5 hover:text-nebulosity"
               >
                 More
                 <ChevronDown
@@ -154,7 +120,7 @@ export function Navbar() {
                   hidden={!servicesOpen}
                   className="absolute top-full right-0 pt-2"
                 >
-                  <div className="w-64 max-h-[calc(100dvh-5rem)] overflow-y-auto rounded-2xl bg-white/95 backdrop-blur-xl shadow-xl shadow-black/5 border border-black/5 p-2">
+                  <div className="w-64 max-h-[calc(100dvh-5rem)] overflow-y-auto rounded-lg bg-white shadow-xl shadow-black/10 border border-black/10 p-2">
                     <div className="flex flex-col gap-0.5">
                       {[...moreLinks, ...services].map((link) => (
                         <Link
@@ -173,8 +139,11 @@ export function Navbar() {
             </div>
           </div>
 
-          {/* Mobile Menu */}
-          <div className="lg:hidden">
+          <div className="flex items-center gap-1.5 sm:gap-3">
+            <Link href="/contact" aria-current={pathname === "/contact" ? "page" : undefined} data-placement="nav" className="studio-button whitespace-nowrap !px-2.5 sm:!px-4">
+              Start a project
+            </Link>
+            <div className="lg:hidden">
             <Sheet
               open={mobileOpen}
               onOpenChange={(open) => {
@@ -183,15 +152,15 @@ export function Navbar() {
               }}
             >
               <SheetTrigger
-                render={<button type="button" aria-label="Open menu" className="p-2 rounded-full hover:bg-nebulosity/5 transition-colors" />}
+                render={<button type="button" aria-label="Open menu" className="grid size-11 shrink-0 cursor-pointer place-items-center rounded-md hover:bg-nebulosity/5 transition-colors" />}
               >
-                <Menu aria-hidden="true" className={`h-5 w-5 ${useLight ? "text-white" : "text-nebulosity"}`} />
+                <Menu aria-hidden="true" className="h-5 w-5 text-nebulosity" />
               </SheetTrigger>
               <SheetContent side="right" className="w-80 max-w-full bg-white border-l border-black/5 p-0">
                 <div className="flex flex-col h-full min-h-0">
                   <div className="p-6 border-b border-black/5">
                     <SheetTitle className="sr-only">Navigation</SheetTitle>
-                    <img
+                    <Image
                       src="/black_no_bg.png"
                       alt="Kredance"
                       width={44}
@@ -227,13 +196,9 @@ export function Navbar() {
                             }`}
                           />
                         </button>
-                        {mobileServicesOpen && (
-                          <motion.div
+                          <div
                             id={`${menuId}-mobile`}
-                            initial={{ height: 0, opacity: 0 }}
-                            animate={{ height: "auto", opacity: 1 }}
-                            transition={{ duration: 0.2 }}
-                            className="overflow-hidden"
+                            hidden={!mobileServicesOpen}
                           >
                             <div className="pl-4 flex flex-col gap-0.5">
                               {[...moreLinks, ...services].map((link) => (
@@ -247,8 +212,7 @@ export function Navbar() {
                                 </MobileNavLink>
                               ))}
                             </div>
-                          </motion.div>
-                        )}
+                          </div>
                       </div>
                     </div>
                   </div>
@@ -256,7 +220,7 @@ export function Navbar() {
                     <Link
                       href="/contact"
                       onClick={closeMobile}
-                      className="block w-full text-center px-5 py-3 text-sm font-medium bg-neon-navy text-sunset rounded-full hover:bg-neon-navy/90 transition-colors"
+                      className="studio-button w-full"
                     >
                       Get in Touch
                     </Link>
@@ -264,10 +228,11 @@ export function Navbar() {
                 </div>
               </SheetContent>
             </Sheet>
+            </div>
           </div>
         </div>
       </div>
-    </motion.nav>
+    </nav>
   );
 }
 
@@ -275,13 +240,11 @@ function NavLink({
   href,
   children,
   active,
-  light,
   onClick,
 }: {
   href: string;
   children: React.ReactNode;
   active: boolean;
-  light: boolean;
   onClick: () => void;
 }) {
   return (
@@ -289,14 +252,10 @@ function NavLink({
       href={href}
       onClick={onClick}
       aria-current={active ? "page" : undefined}
-      className={`whitespace-nowrap px-3 py-2 text-sm font-medium transition-colors rounded-full ${
+      className={`whitespace-nowrap px-3 py-2 text-sm font-medium transition-colors rounded-md ${
         active
-          ? light
-            ? "bg-white/20 text-white"
-            : "bg-neon-navy text-sunset"
-          : light
-          ? "text-white hover:bg-white/10"
-          : "text-nebulosity/70 hover:text-nebulosity hover:bg-nebulosity/5"
+          ? "bg-[#f6dfec] text-[#821b50]"
+          : "text-nebulosity/80 hover:text-nebulosity hover:bg-nebulosity/5"
       }`}
     >
       {children}
