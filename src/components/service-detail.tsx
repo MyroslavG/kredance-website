@@ -5,7 +5,7 @@ import { motion, AnimatePresence } from "framer-motion";
 import Link from "next/link";
 import { usePathname } from "next/navigation";
 import { cleanService } from "@/lib/engagement/shared";
-import { testimonials } from "@/components/testimonials";
+import { testimonials } from "@/lib/testimonials";
 import { ArrowRight, CheckCircle } from "lucide-react";
 import { BreadcrumbJsonLd } from "@/components/breadcrumb-json-ld";
 
