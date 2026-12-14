@@ -53,10 +53,6 @@ export function PortalWorkspace({ snapshot, busy, error, notice, select, selectC
             </button>
           ))}
         </nav>
-        <div className={styles.sidebarActions}>
-          <Link href="/contact"><CircleHelp size={17} aria-hidden="true" /> <span>Contact Kredance</span></Link>
-          <button type="button" disabled={busy} onClick={signOut}><LogOut size={17} aria-hidden="true" /> <span>Sign out</span></button>
-        </div>
       </aside>
       <div className={styles.content} ref={content} tabIndex={-1} role="region" aria-label="Project workspace">
         {snapshot.preview && (showClientView ? (
@@ -112,6 +108,10 @@ export function PortalWorkspace({ snapshot, busy, error, notice, select, selectC
             {view === "activity" && <ProjectTimeline project={project} />}
           </div>
         ) : <p className={styles.noProject}>Your project will appear here once Kredance adds it.</p>}
+        <div className={styles.pageActions} role="group" aria-label="Account actions">
+          <Link href="/contact"><CircleHelp size={17} aria-hidden="true" /> Contact Kredance</Link>
+          <button type="button" disabled={busy} onClick={signOut}><LogOut size={17} aria-hidden="true" /> Sign out</button>
+        </div>
       </div>
     </div>
   );

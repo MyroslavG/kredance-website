@@ -158,7 +158,7 @@ export function Navbar() {
               </SheetTrigger>
               <SheetContent side="right" className="w-80 max-w-full rounded-l-[2rem] border-l border-white bg-[#fffbf9]/95 p-0 shadow-2xl backdrop-blur-xl">
                 <div className="flex flex-col h-full min-h-0">
-                  <div className="p-6 border-b border-black/5">
+                  <div className="p-6">
                     <SheetTitle className="sr-only">Navigation</SheetTitle>
                     <Image
                       src="/black_no_bg.png"
@@ -216,7 +216,7 @@ export function Navbar() {
                       </div>
                     </div>
                   </div>
-                  <div className="p-4 border-t border-black/5">
+                  <div className="p-4">
                     <Link
                       href="/contact"
                       onClick={closeMobile}
