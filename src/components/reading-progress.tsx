@@ -3,10 +3,11 @@
 import { useEffect, useState } from "react";
 import { usePathname } from "next/navigation";
 import { ArrowUp } from "lucide-react";
+import { isPrivateWorkspacePath } from "@/lib/portal/shared";
 
 export function ReadingProgress() {
   const pathname = usePathname();
-  if (pathname.startsWith("/dashboard")) return null;
+  if (isPrivateWorkspacePath(pathname)) return null;
   return <PageProgress key={pathname} />;
 }
 
