@@ -1,20 +1,57 @@
+import { Select } from "@base-ui/react/select";
+import { Check, ChevronDown } from "lucide-react";
 import type { Project, PortalSnapshot, PortalItem } from "@/lib/portal/shared";
 import styles from "./client-portal.module.css";
+import workspaceStyles from "./portal-workspace.module.css";
 
 export function PortalError({ error }: { error: string }) {
   return error ? <p className={styles.notice} role="alert">{error}</p> : null;
 }
 
-export function ProjectPicker({ projects, project, preview, busy, select }: PortalSnapshot & {
+export function ProjectPicker({ projects, project, busy, select, withinClient = false }: PortalSnapshot & {
   busy: boolean;
   select: (id: string) => void;
+  withinClient?: boolean;
 }) {
+  if (withinClient && project) {
+    const status = (paused?: boolean) => <span className={workspaceStyles.projectStatus} data-paused={paused || undefined}>{paused ? "Paused" : "Active"}</span>;
+    if (projects.length < 2) {
+      return <div className={workspaceStyles.singleProject}><span>{project.title}</span>{status(project.paused)}</div>;
+    }
+    return (
+      <div className={workspaceStyles.projectPicker}>
+        <Select.Root value={project.id} disabled={busy} onValueChange={(id) => { if (id) select(id); }}>
+          <Select.Label className="sr-only">Project</Select.Label>
+          <Select.Trigger className={workspaceStyles.projectTrigger}>
+            <span className={workspaceStyles.projectTitle}>{project.title}</span>
+            {status(project.paused)}
+            <Select.Icon className={workspaceStyles.projectArrow}><ChevronDown size={16} /></Select.Icon>
+          </Select.Trigger>
+          <Select.Portal>
+            <Select.Positioner align="end" alignItemWithTrigger={false} sideOffset={6} className={workspaceStyles.projectPositioner}>
+              <Select.Popup className={workspaceStyles.projectPopup}>
+                <Select.List>
+                  {projects.map((entry) => (
+                    <Select.Item className={workspaceStyles.projectOption} key={entry.id} value={entry.id}>
+                      <Select.ItemIndicator className={workspaceStyles.projectIndicator} keepMounted><Check size={15} /></Select.ItemIndicator>
+                      <Select.ItemText>{entry.title}</Select.ItemText>
+                      {status(entry.paused)}
+                    </Select.Item>
+                  ))}
+                </Select.List>
+              </Select.Popup>
+            </Select.Positioner>
+          </Select.Portal>
+        </Select.Root>
+      </div>
+    );
+  }
   if (projects.length < 2) return null;
   return (
     <label className={`${styles.label} ${styles.projectPicker}`}>
       Project
       <select className={styles.field} value={project?.id ?? ""} disabled={busy} onChange={(event) => select(event.target.value)}>
-        {projects.map((entry) => <option key={entry.id} value={entry.id}>{preview ? entry.title : `${entry.client_name} · ${entry.title}`}</option>)}
+        {projects.map((entry) => <option key={entry.id} value={entry.id}>{entry.client_name} · {entry.title}</option>)}
       </select>
     </label>
   );

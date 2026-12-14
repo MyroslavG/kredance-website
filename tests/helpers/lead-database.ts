@@ -97,6 +97,11 @@ export async function createLeadDatabase() {
           "select public.portal_owner_save_results($1,$2::uuid,$3::date,$4::integer,$5::integer,$6::integer,$7,$8,$9) as result",
           [body.p_session_hash, body.p_project_id, body.p_week_start, body.p_traffic, body.p_leads, body.p_spend_cents, body.p_source, body.p_currency ?? "CAD", body.p_result_metric ?? "leads"],
         ],
+        portal_owner_save_ad_results: [
+          "select public.portal_owner_save_ad_results($1,$2::uuid,$3,$4,$5,$6::date,$7::integer,$8::integer,$9::integer,$10,$11,$12,$13::boolean) as result",
+          [body.p_session_hash, body.p_project_id, body.p_ad_id, body.p_ad_name, body.p_campaign_name,
+            body.p_week_start, body.p_traffic, body.p_leads, body.p_spend_cents, body.p_source, body.p_currency, body.p_result_metric, body.p_ad_active ?? null],
+        ],
         portal_owner_set_email: [
           "select public.portal_owner_set_email($1,$2::uuid,$3) as result",
           [body.p_session_hash, body.p_client_id, body.p_email],

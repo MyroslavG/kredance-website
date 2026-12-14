@@ -3,7 +3,7 @@
 import { useRef, useState, type FormEvent } from "react";
 import Link from "next/link";
 import { Activity, ArrowRight, ChartNoAxesColumn, Check, ChevronRight, CircleHelp, Clock3, Inbox, LayoutDashboard, ListChecks, LogOut } from "lucide-react";
-import { itemLabels, projectLabels, stages, stageLabels, type PortalItem, type PortalSnapshot, type Project } from "@/lib/portal/shared";
+import { itemLabels, stages, stageLabels, type PortalItem, type PortalSnapshot, type Project } from "@/lib/portal/shared";
 import { formatDate, ItemLinks, PortalError, ProjectPicker, ProjectTimeline } from "./portal-content";
 import { ProjectAnalytics, ResultsChart, ResultsSnapshot } from "./portal-results";
 import formStyles from "./client-portal.module.css";
@@ -44,10 +44,6 @@ export function PortalWorkspace({ snapshot, busy, error, notice, select, selectC
   return (
     <div className={styles.workspace}>
       <aside className={styles.sidebar}>
-        <div className={styles.identity}>
-          <span aria-hidden="true"><LayoutDashboard size={20} /></span>
-          <div><strong>Client workspace</strong><small>Kredance</small></div>
-        </div>
         <nav className={styles.navigation} aria-label="Client dashboard">
           {views.map(({ key, title, icon: Icon }) => (
             <button type="button" key={key} aria-pressed={view === key} disabled={!project && key !== "overview"} onClick={() => navigate(key)}>
@@ -89,16 +85,11 @@ export function PortalWorkspace({ snapshot, busy, error, notice, select, selectC
           </div>
         ))}
         <header className={styles.heading}>
-          <div>
-            {project && <p className={styles.projectKind}>{projectLabels[project.kind]} project{project.paused ? " · Paused" : ""}</p>}
-            <h1>{project?.client_name ?? "Your projects"}</h1>
-            {project && <p>{project.title}</p>}
-          </div>
-          <ProjectPicker {...snapshot} preview={showClientView ? undefined : snapshot.preview} busy={busy} select={selectProject} />
+          <h1>{project?.client_name ?? "Your projects"}</h1>
+          <ProjectPicker {...snapshot} withinClient busy={busy} select={selectProject} />
         </header>
         <PortalError error={error} />
         {notice && <p className={formStyles.notice} role="status">{notice}</p>}
-        {project?.paused && <p className={formStyles.notice}>This project is paused. Tasks and automatic reporting will resume when Kredance reactivates it.</p>}
         {project ? (
           <div className={styles.view} key={view + project.id}>
             {view === "overview" && (

@@ -184,6 +184,33 @@ test("owner previews can switch clients with separate read-only sessions", async
     assert.equal(pending?.project?.id, beta);
     assert.deepEqual(pending?.projects.map(({ id }) => id), [beta]);
     assert.equal((await preview({ p_client_id: clients[1].id, p_project_id: alpha }))?.project, null);
+    const archived = randomUUID();
+    assert.equal(await invoke("portal_owner_create", {
+      p_session_hash: owner, p_project_id: archived, p_client_id: clients[0].id,
+      p_name: null, p_email: null, p_lead_id: null, p_title: "Paused campaign", p_kind: "ads", p_items: [],
+    }), archived);
+    assert.equal(await invoke("portal_owner_pause_project", { p_session_hash: owner, p_project_id: archived, p_paused: true }), true);
+    const withPaused = (await preview())!;
+    assert.equal(withPaused.project?.id, alpha);
+    assert.deepEqual(withPaused.projects.map(({ id, paused }) => [id, paused]), [[alpha, false], [archived, true]]);
+    assert.equal((await invoke<PortalSnapshot>("portal_snapshot", {
+      p_session_hash: "client", p_project_id: null,
+    })).project?.id, alpha);
+    assert.equal((await preview({ p_project_id: archived }))?.project?.id, archived);
+    const ad = {
+      p_session_hash: owner, p_project_id: alpha, p_ad_id: "100200300",
+      p_ad_name: "Video ad", p_campaign_name: "Campaign", p_week_start: "2026-12-07",
+      p_traffic: 200, p_leads: 4, p_spend_cents: 3500, p_source: "Sample ad export",
+      p_currency: "CAD", p_result_metric: "leads", p_ad_active: true,
+    };
+    assert.equal(await invoke("portal_owner_save_ad_results", { ...ad, p_session_hash: viewer }), false);
+    assert.equal(await invoke("portal_owner_save_ad_results", ad), true);
+    assert.equal(await invoke("portal_owner_save_ad_results", { ...ad, p_leads: 5 }), true);
+    assert.equal((await preview())?.project?.ad_reports?.[0].leads, 5);
+    assert.equal((await preview())?.project?.ad_reports?.[0].ad_active, true);
+    assert.equal(await invoke("portal_owner_save_ad_results", { ...ad, p_week_start: "2026-12-14", p_ad_active: false }), true);
+    assert.deepEqual((await preview())?.project?.ad_reports?.map(({ ad_active }) => ad_active), [false, false]);
+    assert.deepEqual((await preview({ p_client_id: clients[1].id }))?.project?.ad_reports, []);
     assert.equal(await preview({ p_session_hash: "client" }), null);
     assert.equal(await preview({ p_allowed_emails: [] }), null);
     assert.equal(await invoke("dashboard_session_valid", { p_session_hash: viewer }), false);
@@ -197,6 +224,7 @@ test("owner previews can switch clients with separate read-only sessions", async
     assert.equal(await preview(), null);
     await db.exec("set role authenticated");
     await assert.rejects(db.query("select * from public.portal_preview_sessions"), /permission denied/);
+    await assert.rejects(db.query("select * from public.portal_ad_weekly_results"), /permission denied/);
     await assert.rejects(preview(), /permission denied/);
   } finally { await db.close(); }
 });

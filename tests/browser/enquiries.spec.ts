@@ -85,7 +85,7 @@ test("campaign form: corrected validation and uncertain-response retry never dup
 });
 
 async function signIn(page: Page, request: APIRequestContext) {
-  await page.goto("/dashboard");
+  await page.goto("/dashboard/leads");
   await page.getByLabel("Email", { exact: true }).fill("myroslav@kredance.com");
   await page.getByRole("button", { name: "Send sign-in code" }).click();
   await expect(page.getByLabel("Eight-digit code")).toBeVisible();

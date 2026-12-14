@@ -25,13 +25,13 @@ export type PortalItem = {
   client_link: string | null;
   revision: number;
 };
-type ProjectSummary = { id: string; title: string; kind: ProjectKind; client_name: string };
+type ProjectSummary = { id: string; title: string; kind: ProjectKind; client_name: string; paused?: boolean };
 export type Project = ProjectSummary & {
-  paused?: boolean;
   client_id: string;
   items: PortalItem[];
   updates: { id: string; message: string; actor: "client" | "kredance"; created_at: string }[];
   reports?: WeeklyResult[];
+  ad_reports?: AdWeeklyResult[];
 };
 export type WeeklyResult = {
   week_start: string;
@@ -45,6 +45,12 @@ export type WeeklyResult = {
 };
 export const resultMetrics = ["leads", "messaging_conversations"] as const;
 export type ResultMetric = typeof resultMetrics[number];
+export type AdWeeklyResult = WeeklyResult & {
+  ad_id: string;
+  ad_name: string;
+  campaign_name: string | null;
+  ad_active: boolean;
+};
 export const metaConversationEvent = "onsite_conversion.messaging_conversation_started_7d";
 export const reportingCurrencies = ["CAD", "USD"] as const;
 export type ReportingCurrency = typeof reportingCurrencies[number];

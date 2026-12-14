@@ -85,13 +85,23 @@ export async function POST(request: Request) {
         const leads = reportNumber(body.leads, "result count");
         const spend = reportNumber(body.spend, "ad spend", true);
         if (traffic === null && leads === null && spend === null) throw new InputError("Enter at least one result for this week.");
-        const saved = await portalRpc<boolean>("portal_owner_save_results", {
+        const values = {
           p_session_hash: session, p_project_id: portalUuid(body.project, "project"), p_week_start: weekStart,
           p_traffic: traffic, p_leads: leads, p_spend_cents: spend,
           p_source: portalText(body.source ?? "", "source", 200),
           p_currency: portalChoice(body.currency ?? "CAD", reportingCurrencies, "currency"),
           p_result_metric: portalChoice(body.result_metric ?? "leads", resultMetrics, "result metric"),
-        });
+        };
+        const adId = portalText(body.ad_id ?? "", "ad ID", 30);
+        if (adId && !/^\d{1,30}$/.test(adId)) throw new InputError("Enter the numeric ad ID from Ads Manager.");
+        if (adId && body.ad_active != null && typeof body.ad_active !== "boolean") throw new InputError("Choose whether the ad is active.");
+        const saved = adId
+          ? await portalRpc<boolean>("portal_owner_save_ad_results", {
+            ...values, p_ad_id: adId, p_ad_name: portalText(body.ad_name, "ad name", 200, true),
+            p_campaign_name: portalText(body.campaign_name ?? "", "campaign name", 200),
+            p_ad_active: body.ad_active ?? null,
+          })
+          : await portalRpc<boolean>("portal_owner_save_results", values);
         if (!saved) throw new InputError("Results could not be saved for this project.", 409);
         return portalResponse({ ok: true });
       }

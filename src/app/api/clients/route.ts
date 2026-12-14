@@ -23,6 +23,9 @@ export async function GET(request: Request) {
     if (!data) throw new InputError("Please sign in.", 401);
     if (client && !data.preview?.clientId) throw new InputError("Client not found.", 404);
     if (project && !data.project) throw new InputError("Project not found.", 404);
+    if (data.project?.ad_reports) {
+      data.project.ad_reports = data.project.paused ? [] : data.project.ad_reports.filter((report) => report.ad_active);
+    }
     return portalResponse(data);
   } catch (error) { return portalFailure(error); }
 }

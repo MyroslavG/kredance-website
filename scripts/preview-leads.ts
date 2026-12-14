@@ -5,7 +5,7 @@ import { spawn } from "node:child_process";
 import { randomUUID } from "node:crypto";
 import { readFile } from "node:fs/promises";
 import { createLeadDatabase, testConfig } from "../tests/helpers/lead-database";
-import { projectTemplates, type ProjectKind, type ReportingSource, type WeeklyResult } from "../src/lib/portal/shared";
+import { projectTemplates, type AdWeeklyResult, type ProjectKind, type ReportingSource, type WeeklyResult } from "../src/lib/portal/shared";
 
 const fixturePort = Number(process.env.TEST_FIXTURE_PORT ?? "4317");
 const previewPort = Number(process.env.TEST_PREVIEW_PORT ?? "3000");
@@ -25,10 +25,11 @@ async function main() {
           title: string; kind: ProjectKind; paused?: boolean;
           reporting?: Pick<ReportingSource, "account_id" | "campaigns" | "event_name" | "hostname">;
           reports?: WeeklyResult[];
+          ad_reports?: AdWeeklyResult[];
         }[];
       }[];
       for (const { name, projects: planned } of clients) {
-        for (const { title, kind, paused, reporting, reports } of planned) {
+        for (const { title, kind, paused, reporting, reports, ad_reports } of planned) {
           const id = randomUUID();
           const hasAdReports = kind === "ads" && Boolean(reports?.length);
           await fixture.rpc(testConfig, "portal_owner_create", {
@@ -53,6 +54,15 @@ async function main() {
           for (const report of reports ?? []) {
             await fixture.rpc(testConfig, "portal_owner_save_results", {
               p_session_hash: session, p_project_id: id, p_week_start: report.week_start,
+              p_traffic: report.traffic, p_leads: report.leads, p_spend_cents: report.spend_cents,
+              p_source: report.source, p_currency: report.currency ?? "CAD", p_result_metric: report.result_metric ?? "leads",
+            });
+          }
+          for (const report of ad_reports ?? []) {
+            await fixture.rpc(testConfig, "portal_owner_save_ad_results", {
+              p_session_hash: session, p_project_id: id, p_week_start: report.week_start,
+              p_ad_id: report.ad_id, p_ad_name: report.ad_name, p_campaign_name: report.campaign_name,
+              p_ad_active: report.ad_active,
               p_traffic: report.traffic, p_leads: report.leads, p_spend_cents: report.spend_cents,
               p_source: report.source, p_currency: report.currency ?? "CAD", p_result_metric: report.result_metric ?? "leads",
             });
@@ -180,7 +190,7 @@ async function main() {
     console.log(
       `Preview: http://127.0.0.1:${previewPort}/websites-for-contractors?utm_source=preview&utm_campaign=contractor-test`,
     );
-    if (demo) console.log(`Client preview: http://127.0.0.1:${previewPort}/clients · client@example.com · local code 123456`);
+    if (demo) console.log(`Client preview: http://127.0.0.1:${previewPort}/dashboard · client@example.com · local code 123456`);
   });
   const child = spawn(
     process.execPath,

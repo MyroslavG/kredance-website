@@ -2,7 +2,7 @@ import { expect, test } from "@playwright/test";
 
 const fixture = `http://127.0.0.1:${process.env.TEST_FIXTURE_PORT ?? "4317"}`;
 
-test("owner converts an enquiry and a client signs in and approves work", async ({ page, request, browser }) => {
+test("owner converts an enquiry and a client signs in and approves work", async ({ page, request, browser }, testInfo) => {
   await request.post(`${fixture}/__test/reset`);
   await page.route("**/*", (route) =>
     new URL(route.request().url()).hostname === "127.0.0.1" ? route.continue() : route.abort(),
@@ -15,7 +15,7 @@ test("owner converts an enquiry and a client signs in and approves work", async 
   await enquiry.getByRole("button", { name: "Send message" }).click();
   await expect(page.getByRole("heading", { name: "Your message is in." })).toBeVisible();
 
-  await page.goto("/dashboard");
+  await page.goto("/dashboard/leads");
   await page.getByLabel("Email", { exact: true }).fill("myroslav@kredance.com");
   await page.getByRole("button", { name: "Send sign-in code" }).click();
   await expect(page.getByLabel("Eight-digit code")).toBeVisible();
@@ -41,12 +41,14 @@ test("owner converts an enquiry and a client signs in and approves work", async 
   await page.getByRole("button", { name: "Send sign-in email" }).click();
   await expect(page.getByText("Sign-in email requested.", { exact: true })).toBeVisible();
   const report = page.getByRole("form", { name: "Publish weekly results" });
-  await report.getByLabel("Week starting (Monday)").fill("2026-12-07");
-  await report.getByLabel("Website sessions").fill("240");
-  await report.getByLabel("Website enquiries").fill("12");
-  await report.getByLabel("Source or context").fill("Synthetic website report");
-  await report.getByRole("button", { name: "Publish weekly results" }).click();
-  await expect(page.getByText("Weekly results published.", { exact: true })).toBeVisible();
+  for (const [week, sessions, enquiries] of [["2026-11-30", "120", "6"], ["2026-12-07", "240", "12"]]) {
+    await report.getByLabel("Week starting (Monday)").fill(week);
+    await report.getByLabel("Website sessions").fill(sessions);
+    await report.getByLabel("Website enquiries").fill(enquiries);
+    await report.getByLabel("Source or context").fill("Synthetic website report");
+    await report.getByRole("button", { name: "Publish weekly results" }).click();
+    await expect(page.getByText("Weekly results published.", { exact: true })).toBeVisible();
+  }
 
   const clientContext = await browser.newContext({ viewport: page.viewportSize() ?? undefined });
   try {
@@ -55,6 +57,7 @@ test("owner converts an enquiry and a client signs in and approves work", async 
     );
     const client = await clientContext.newPage();
     await client.goto(new URL("/clients", page.url()).href);
+    await expect(client).toHaveURL(/\/dashboard$/);
     await client.getByRole("button", { name: "I already have a code" }).click();
     await client.getByLabel("Email address").fill("portal-client@example.com");
     await client.getByLabel("Sign-in code").fill("123456");
@@ -62,8 +65,19 @@ test("owner converts an enquiry and a client signs in and approves work", async 
     await expect(client.getByRole("heading", { name: "Synthetic Portal Client" })).toBeVisible();
     await expect(client.getByRole("region", { name: "Results snapshot" })).toContainText("240");
     const sidebar = client.getByRole("navigation", { name: "Client dashboard" });
+    if (testInfo.project.name === "mobile") {
+      await client.evaluate(() => window.scrollTo({ top: document.documentElement.scrollHeight, behavior: "instant" }));
+      await expect.poll(() => sidebar.evaluate((nav) => {
+        const { top, bottom } = nav.getBoundingClientRect();
+        return window.scrollY > 0 && top >= 0 && bottom <= window.innerHeight && window.innerHeight - bottom < 32;
+      })).toBe(true);
+    }
     await sidebar.getByRole("button", { name: "Analytics", exact: true }).click();
-    await expect(client.getByRole("region", { name: "Latest weekly results" })).toContainText("5%");
+    const period = client.getByRole("region", { name: "Results for selected period" });
+    await expect(period).toContainText("360");
+    await client.getByLabel("Date range").selectOption("1");
+    await expect(period).toContainText("240");
+    await expect(period).toContainText("5%");
     await client.getByRole("group", { name: "Chart metric" }).getByRole("button", { name: "Website sessions" }).click();
     await expect(client.getByRole("list", { name: "Website sessions" })).toContainText("240");
     await sidebar.getByRole("button", { name: "Tasks", exact: true }).click();

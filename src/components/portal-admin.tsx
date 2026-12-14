@@ -76,15 +76,15 @@ export function PortalAdmin({ leadId }: { leadId?: string }) {
       <div className="studio-container">
         <header className={styles.intro}>
           <div>
-            <Link href="/dashboard" className={styles.link}>← Leads and enquiries</Link>
+            <Link href="/dashboard/leads" className={styles.link}>← Leads and enquiries</Link>
             <h1 className={styles.heading}>Clients</h1>
             <p className={styles.muted}>Set up projects, request approvals, and keep clients up to date.</p>
           </div>
-          <Link href="/clients" className={outline}>Open client sign-in</Link>
+          <Link href="/dashboard" className={outline}>Open client sign-in</Link>
         </header>
         <PortalError error={error} />
         {notice && <p className={styles.notice} role="status">{notice}</p>}
-        {unauthorized && <Link className="studio-button" href="/dashboard">Sign in as owner</Link>}
+        {unauthorized && <Link className="studio-button" href="/dashboard/leads">Sign in as owner</Link>}
         {!data && !error && <p role="status" className={styles.muted}>Loading projects…</p>}
         {data && (
           <div className={styles.ownerGrid}>
@@ -133,7 +133,7 @@ export function PortalAdmin({ leadId }: { leadId?: string }) {
                             setNotice("Sign-in email requested.");
                           })}>Send sign-in email</button>
                           <button type="button" className={outline} disabled={busy || !profile.enabled} onClick={() => void run(async () => {
-                            await navigator.clipboard.writeText(`Hi, your Kredance project is ready to view. Open ${window.location.origin}/clients and request a sign-in code using ${profile.email}.`);
+                            await navigator.clipboard.writeText(`Hi, your Kredance project is ready to view. Open ${window.location.origin}/dashboard and request a sign-in code using ${profile.email}.`);
                             setNotice("Client sign-in instructions copied.");
                           })}>Copy sign-in instructions</button>
                           <button type="button" className={styles.link} disabled={busy || !profile.email} onClick={() => void run(async () => {
@@ -185,7 +185,7 @@ export function PortalAdmin({ leadId }: { leadId?: string }) {
                     });
                   }} />
                   <WeeklyResultsForm key={`weekly:${data.project.id}`} project={data.project} busy={busy}
-                    defaultMetric={data.reporting?.event_name === metaConversationEvent ? "messaging_conversations" : "leads"} save={(form) => {
+                    defaultMetric={data.project.reports?.[0]?.result_metric ?? (data.reporting?.event_name === metaConversationEvent ? "messaging_conversations" : "leads")} save={(form) => {
                     const project = data.project!.id;
                     void run(async () => {
                       await portalFetch(endpoint, {
@@ -193,6 +193,8 @@ export function PortalAdmin({ leadId }: { leadId?: string }) {
                         traffic: form.get("traffic"), leads: form.get("leads"), spend: form.get("spend"), source: form.get("source"),
                         currency: form.get("currency") ?? "CAD",
                         result_metric: form.get("result_metric") ?? "leads",
+                        ad_id: form.get("ad_id"), ad_name: form.get("ad_name"), campaign_name: form.get("campaign_name"),
+                        ad_active: form.has("ad_active"),
                       });
                       await load(project);
                       setNotice("Weekly results published.");
@@ -231,7 +233,15 @@ function WeeklyResultsForm({ project, busy, defaultMetric, save }: {
   project: Project; busy: boolean; defaultMetric: ResultMetric; save: (form: FormData) => void;
 }) {
   const [week, setWeek] = useState(project.reports?.[0]?.week_start ?? "");
-  const report = project.reports?.find(({ week_start }) => week_start === week);
+  const [ad, setAd] = useState("");
+  const ads = new Map<string, NonNullable<Project["ad_reports"]>[number]>();
+  for (const row of project.ad_reports ?? []) {
+    if (!ads.has(row.ad_id)) ads.set(row.ad_id, row);
+  }
+  const currentAd = ads.get(ad);
+  const report = ad
+    ? project.ad_reports?.find(({ ad_id, week_start }) => ad_id === ad && week_start === week)
+    : project.reports?.find(({ week_start }) => week_start === week);
   const labels = resultLabels(project.kind);
   return (
     <section className={`studio-glass ${styles.card}`} aria-labelledby="publish-results">
@@ -241,10 +251,25 @@ function WeeklyResultsForm({ project, busy, defaultMetric, save }: {
         event.preventDefault();
         save(new FormData(event.currentTarget));
       }}>
+        {project.kind === "ads" && <label>Report for
+          <select className={styles.field} value={ad} onChange={(event) => setAd(event.target.value)}>
+            <option value="">Project totals</option>
+            <option value="new">Add an ad</option>
+            {[...ads.values()].map((entry) => <option key={entry.ad_id} value={entry.ad_id}>{entry.ad_name}{entry.campaign_name ? ` · ${entry.campaign_name}` : ""}</option>)}
+          </select>
+        </label>}
+        {ad && <div className={styles.form} key={ad}>
+          {ad === "new"
+            ? <label>Ad ID <input className={styles.field} name="ad_id" inputMode="numeric" pattern="[0-9]{1,30}" maxLength={30} required /></label>
+            : <input type="hidden" name="ad_id" value={ad} />}
+          <label>Ad name <input className={styles.field} name="ad_name" maxLength={200} required defaultValue={currentAd?.ad_name} /></label>
+          <label>Campaign <input className={styles.field} name="campaign_name" maxLength={200} defaultValue={currentAd?.campaign_name ?? ""} /></label>
+          <label className={styles.checkLabel}><input name="ad_active" type="checkbox" defaultChecked={currentAd?.ad_active} /> Active in Ads Manager</label>
+        </div>}
         <label>Week starting (Monday)
           <input name="week_start" className={styles.field} type="date" value={week} required onChange={(event) => setWeek(event.target.value)} />
         </label>
-        <div key={week} className={styles.form}>
+        <div key={`results-${ad}-${week}`} className={styles.form}>
           <div className={styles.pair}>
             <label>{labels.traffic}
               <input name="traffic" className={styles.field} type="number" min="0" step="1" defaultValue={report?.traffic ?? ""} />

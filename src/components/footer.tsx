@@ -70,7 +70,7 @@ export function Footer() {
           {/* Resources and legal links */}
           <div className="flex flex-wrap items-center justify-center gap-3 text-[11px] text-nebulosity/70 sm:flex-1 sm:justify-end">
             <Link href="/guides" className="hover:underline">Guides</Link>
-            <Link href="/clients" className="hover:underline">Client portal</Link>
+            <Link href="/dashboard" className="hover:underline">Client portal</Link>
             <button onClick={() => window.dispatchEvent(new Event("kredance-privacy-settings"))} className="hover:underline">Privacy settings</button>
             <Link href="/privacy" className="hover:text-nebulosity/70 transition-colors">
               Privacy

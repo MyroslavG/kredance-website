@@ -1,6 +1,6 @@
 # Kredance engagement and lead workspace
 
-Open https://www.kredance.com/dashboard and sign in as **myroslav@kredance.com**.
+Open https://www.kredance.com/dashboard/leads and sign in as **myroslav@kredance.com**.
 The eight-digit code goes to the existing EmailJS Contact template's fixed notification inbox.
 Codes expire in ten minutes, allow five attempts, and work once. Login emails are limited
 to one per minute and five per hour. Sessions expire after eight hours; signing out revokes them.
@@ -107,10 +107,18 @@ email, and publish tasks and progress updates. Draft previews and customer
 materials use HTTPS links. An approval request needs a preview link. Pausing a
 client’s access takes effect on their next request.
 
-Clients use /clients to request an email code or enter one you sent from the
+Clients use /dashboard to request an email code or enter one you sent from the
 owner dashboard. Add the client before sending access. Private pages and APIs
 are excluded from visitor analytics and indexing. A sign-in session expires
 after eight hours.
+
+The dashboard opens an active project first. In **Analytics**, clients can
+choose a range of complete reporting weeks and view the totals and trend.
+When individual ad results have been published, the **Ad** selector shows
+weekly figures for ads marked active. Project totals include historical
+delivery. In **Weekly results** in the owner workspace,
+use **Report for** to enter project totals or publish a separate ad report
+using its Meta Ads Manager ID.
 
 Under **Weekly results** in the owner workspace, publish verified figures for a
 Monday–Sunday period. Website projects show sessions and enquiries. Advertising
@@ -150,22 +158,22 @@ Before activating the portal on production, apply the client portal migrations
 and add the server environment variable `SUPABASE_PUBLISHABLE_KEY`. Configure
 Supabase Auth with an SMTP provider that can deliver to client addresses. In
 the **Confirm sign up** and **Magic Link** templates, include `{{ .Token }}` as
-the sign-in code and link to https://www.kredance.com/clients for code entry.
+the sign-in code and link to https://www.kredance.com/dashboard for code entry.
 Email sign-in, account creation, and email confirmation must be enabled in
 Supabase Auth for first-time login by an owner-added email. Portal access is
 checked against the client records independently of Supabase Auth.
 
-For read-only owner access at **/clients**, set the server-only
+For read-only owner access at **/dashboard**, set the server-only
 `PORTAL_OWNER_EMAILS` variable to the comma-separated owner email addresses.
 Each address uses the same Supabase Auth email-code form as clients. Verified
 owners can select any client and project without assigning their email to a
 client record. **View as client** hides the owner controls and keeps client
 actions read-only. Removing an address from the allowlist blocks its next
-preview request. This is separate from the EmailJS sign-in for **/dashboard**.
+preview request. This is separate from the EmailJS sign-in for **/dashboard/leads**.
 
 For a synthetic demo, run
 `PORTAL_PREVIEW_DEMO=1 TEST_PREVIEW_PORT=3001 npm run preview:leads`. At
-http://127.0.0.1:3001/clients, request a code for `client@example.com` and
+http://127.0.0.1:3001/dashboard, request a code for `client@example.com` and
 enter `123456`. This fixture uses a temporary database, simulates email, and
 seeds two projects with labeled sample results.
 

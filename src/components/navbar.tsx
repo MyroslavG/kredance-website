@@ -20,7 +20,7 @@ const navLinks = [
   { name: "Advertising", href: "/services/advertisement-creation" },
   { name: "Portfolio", href: "/portfolio" },
   { name: "Guides", href: "/guides" },
-  { name: "Client portal", href: "/clients" },
+  { name: "Client portal", href: "/dashboard" },
 ];
 
 const moreLinks = [
