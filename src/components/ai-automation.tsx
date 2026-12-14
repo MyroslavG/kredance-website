@@ -76,7 +76,7 @@ export function AIAutomation() {
             whileInView={{ opacity: 1, y: 0 }}
             viewport={{ once: true }}
             transition={{ duration: 0.4, delay: 0.3 }}
-            className="studio-button mt-10 gap-3"
+            className="studio-button studio-button--light mt-10 gap-3"
           >
             <Play className="h-5 w-5" />
             See It in Action

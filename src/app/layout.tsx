@@ -38,7 +38,7 @@ export const metadata: Metadata = {
     icon: "/black_no_bg.png",
   },
   other: {
-    "theme-color": "#f8f7f5",
+    "theme-color": "#f8f5f4",
   },
 };
 

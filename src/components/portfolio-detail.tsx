@@ -95,7 +95,7 @@ export function PortfolioDetail({
                   href={liveUrl}
                   target="_blank"
                   rel="noopener noreferrer"
-                  className="studio-button gap-2"
+                  className="studio-button studio-button--light gap-2"
                 >
                   {liveLinkLabel}
                   <ExternalLink className="h-4 w-4 group-hover:translate-x-0.5 group-hover:-translate-y-0.5 transition-transform" />
@@ -214,7 +214,7 @@ export function PortfolioDetail({
                 >
                   <Link
                     href={service.href}
-                    className="group flex items-center justify-between p-5 rounded-2xl border border-black/5 hover:border-neon-navy/15 hover:bg-neon-navy/[0.02] transition-all duration-300"
+                    className="studio-glass group flex items-center justify-between p-5 transition-colors hover:border-[#e7c6d9]"
                   >
                     <span className="font-semibold text-nebulosity group-hover:text-neon-navy transition-colors">
                       {service.title}
@@ -236,7 +236,7 @@ export function PortfolioDetail({
             whileInView={{ opacity: 1, y: 0 }}
             viewport={{ once: true }}
             transition={{ duration: 0.6 }}
-            className="relative overflow-hidden rounded-3xl bg-neon-navy p-10 sm:p-16"
+            className="relative overflow-hidden rounded-[var(--studio-radius)] bg-[image:var(--studio-night)] p-8 sm:p-16"
           >
             <div className="absolute top-0 right-0 w-64 h-64 bg-white/[0.03] rounded-full -translate-y-1/2 translate-x-1/3" />
             <div className="absolute bottom-0 left-0 w-48 h-48 bg-sunset/5 rounded-full translate-y-1/2 -translate-x-1/4" />

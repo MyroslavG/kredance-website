@@ -108,13 +108,13 @@ export function ServiceDetail({
               <Link
                 href={contactHref}
                 data-placement="hero"
-                className="studio-button"
+                className="studio-button studio-button--light"
               >
                 {primaryCtaLabel ?? "Get Started"}
               </Link>
               <Link
                 href={secondaryCta?.href ?? "/services"}
-                className="inline-flex items-center justify-center px-6 py-3 border border-white/25 text-white/80 font-medium rounded-md hover:bg-white/10 hover:text-white transition-colors"
+                className="inline-flex items-center justify-center rounded-full border border-white/25 px-6 py-3 font-medium text-white/85 transition-colors hover:bg-white/10 hover:text-white"
               >
                 {secondaryCta?.label ?? "Explore Services"}
               </Link>
@@ -255,7 +255,7 @@ export function ServiceDetail({
                 >
                   <Link
                     href={project.href}
-                    className="group flex items-center justify-between p-5 rounded-2xl border border-black/5 hover:border-neon-navy/15 hover:bg-neon-navy/[0.02] transition-all duration-300"
+                    className="studio-glass group flex items-center justify-between p-5 transition-colors hover:border-[#e7c6d9]"
                   >
                     <span className="font-semibold text-nebulosity group-hover:text-neon-navy transition-colors">
                       {project.title}
@@ -277,7 +277,7 @@ export function ServiceDetail({
             whileInView={{ opacity: 1, y: 0 }}
             viewport={{ once: true }}
             transition={{ duration: 0.6 }}
-            className="relative overflow-hidden rounded-3xl bg-neon-navy p-10 sm:p-16"
+            className="relative overflow-hidden rounded-[var(--studio-radius)] bg-[image:var(--studio-night)] p-8 sm:p-16"
           >
             {/* Decorative circles */}
             <div className="absolute top-0 right-0 w-64 h-64 bg-white/[0.03] rounded-full -translate-y-1/2 translate-x-1/3" />
@@ -285,7 +285,7 @@ export function ServiceDetail({
 
             <div className="relative z-10 text-center max-w-2xl mx-auto">
               {proof && (
-                <figure className="mb-10 rounded-2xl border border-white/15 bg-white/5 p-6 text-left">
+                <figure className="studio-glass-dark mb-10 p-6 text-left">
                   <blockquote className="text-white/90 leading-relaxed">
                     “{proof.content}”
                   </blockquote>

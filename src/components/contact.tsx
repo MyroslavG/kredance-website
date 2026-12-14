@@ -9,7 +9,7 @@ import { cleanService, serviceOptions } from "@/lib/engagement/shared";
 import { useLeadForm } from "@/lib/leads/use-lead-form";
 
 const inputClass =
-  "mt-2 w-full rounded-xl border border-white/20 bg-white/5 px-4 py-3 text-base text-white placeholder:text-white/40 focus:outline-2 focus:outline-sunset";
+  "mt-2 w-full rounded-2xl border border-white/25 bg-white/10 px-4 py-3 text-base text-white placeholder:text-white/55 focus:outline-2 focus:outline-sunset";
 
 export function Contact() {
   return (
@@ -73,7 +73,7 @@ function ContactForm({
           {status === "sent" ? (
             <div
               role="status"
-              className="h-fit rounded-2xl border border-white/15 bg-white/5 p-8 text-sunset"
+              className="studio-glass-dark h-fit p-8 text-sunset"
             >
               <h2 className="text-2xl font-semibold">
                 Your {review ? "review request" : "message"} is in.
@@ -100,7 +100,7 @@ function ContactForm({
               aria-label={
                 review ? "Request a website review" : "Project inquiry"
               }
-              className="rounded-2xl border border-white/10 bg-white/5 p-6 sm:p-8 text-sunset"
+              className="studio-glass-dark p-6 text-sunset sm:p-8"
             >
               <fieldset disabled={status === "sending"} className="space-y-5">
                 <div className="grid sm:grid-cols-2 gap-5">
@@ -194,7 +194,7 @@ function ContactForm({
                 </div>
                 <button
                   disabled={status === "sending"}
-                  className="studio-button w-full disabled:opacity-60"
+                  className="studio-button studio-button--light w-full disabled:opacity-60"
                 >
                   {status === "sending"
                     ? "Saving your request…"
@@ -235,13 +235,13 @@ function ContactForm({
       </section>
       <section
         id="book-a-call"
-        className="scroll-mt-24 bg-nebulosity px-6 pt-12 pb-24 sm:pt-16 lg:pt-20"
+        className="editorial-index scroll-mt-24 px-6 pt-14 pb-24 sm:pt-16 lg:pt-20"
       >
         <div className="mx-auto max-w-5xl">
-          <h2 className="text-center text-3xl font-bold text-sunset">
+          <h2 className="text-center text-3xl font-bold text-nebulosity">
             Schedule a free consultation
           </h2>
-          <p className="mt-3 mb-8 text-center text-sunset/60">
+          <p className="mt-3 mb-8 text-center text-wild-dove">
             A 30-minute conversation about your project.
           </p>
           <CalendlyEmbed />

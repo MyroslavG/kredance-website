@@ -36,7 +36,7 @@ export function Testimonials() {
                 delay: Math.min(i * 0.1, 0.3),
                 ease: [0.22, 1, 0.36, 1],
               }}
-              className="p-8 rounded-2xl bg-sunset/40 border border-sunset hover:shadow-lg transition-shadow duration-300"
+              className="studio-glass p-8"
             >
               {testimonial.rating !== undefined && (
                 <TestimonialRating

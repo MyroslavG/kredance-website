@@ -150,7 +150,7 @@ export function Services() {
             >
               <Link
                 href={service.href}
-                className="group flex items-start gap-4 p-5 rounded-2xl hover:bg-sunset/60 transition-all duration-300"
+                className="studio-glass group flex h-full items-start gap-4 p-5 transition-colors hover:border-[#e7c6d9]"
               >
                 <div className="flex-shrink-0 h-11 w-11 rounded-xl bg-neon-navy/5 group-hover:bg-neon-navy flex items-center justify-center transition-all duration-300">
                   <service.icon className="h-5 w-5 text-neon-navy group-hover:text-sunset transition-colors duration-300" />
