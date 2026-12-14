@@ -52,9 +52,10 @@ test("owner converts an enquiry and a client signs in and approves work", async 
 
   await page.getByRole("button", { name: "Preview client dashboards" }).click();
   await expect(page).toHaveURL(/\/dashboard$/);
-  await expect(page.getByLabel("Client", { exact: true })).toContainText("Synthetic Portal Client");
+  const clientPicker = page.getByRole("combobox", { name: "Client", exact: true });
+  await expect(clientPicker.getByRole("option", { name: "Synthetic Portal Client" })).toHaveCount(1);
   await page.getByRole("button", { name: "View as client" }).click();
-  await expect(page.getByLabel("Client", { exact: true })).toHaveCount(0);
+  await expect(clientPicker).toHaveCount(0);
   await page.getByRole("button", { name: "Tasks", exact: true }).click();
   await page.getByText("Respond to draft", { exact: true }).click();
   await expect(page.getByRole("button", { name: "Approve", exact: true })).toBeDisabled();
