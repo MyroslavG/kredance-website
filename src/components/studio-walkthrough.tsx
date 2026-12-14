@@ -2,7 +2,7 @@
 
 import { useState } from "react";
 import Link from "next/link";
-import { PanelsTopLeft, Megaphone, MessageSquare } from "lucide-react";
+import { PanelsTopLeft, Megaphone, MessageSquare, ArrowUpRight } from "lucide-react";
 import styles from "./studio-home.module.css";
 
 const steps = [
@@ -62,6 +62,7 @@ export function StudioWalkthrough() {
         </div>
         <Link href={step.href} data-placement="hero" className={styles.textLink}>
           {step.link}
+          <ArrowUpRight size={14} aria-hidden="true" />
         </Link>
       </div>
     </section>

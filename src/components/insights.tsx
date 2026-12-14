@@ -125,7 +125,7 @@ export function Insights() {
               <div className="mt-9 flex flex-col gap-4 sm:flex-row">
                 <a
                   href="#signup"
-                  className="studio-button"
+                  className="studio-button studio-button--light"
                 >
                   Join the List
                 </a>

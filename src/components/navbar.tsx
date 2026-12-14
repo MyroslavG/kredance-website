@@ -56,10 +56,9 @@ export function Navbar() {
   return (
     <nav
       aria-label="Main navigation"
-      className="site-header fixed inset-x-0 top-0 z-[45] border-b border-black/10 bg-[#f8f7f5]/95 backdrop-blur-md"
+      className="site-header"
     >
-      <div className="studio-container">
-        <div className="flex h-[calc(var(--site-header-height)-1px)] items-center justify-between gap-2.5">
+      <div className="site-header-inner flex items-center justify-between gap-2">
           {/* Logo */}
           <Link id="site-home-link" href="/" aria-label="Kredance home" className="flex shrink-0 items-center gap-1.5 text-base font-bold tracking-[-.045em] sm:gap-2 sm:text-lg" onClick={() => setServicesOpen(false)}>
             <Image
@@ -105,7 +104,7 @@ export function Navbar() {
                 aria-expanded={servicesOpen}
                 aria-controls={`${menuId}-desktop`}
                 onClick={() => setServicesOpen((open) => !open)}
-                className="flex cursor-pointer items-center gap-1 rounded-md px-3 py-2 text-sm font-medium text-nebulosity/80 transition-colors hover:bg-nebulosity/5 hover:text-nebulosity"
+                className="flex cursor-pointer items-center gap-1 rounded-full px-3 py-2 text-sm font-medium text-nebulosity/80 transition-colors hover:bg-nebulosity/5 hover:text-nebulosity"
               >
                 More
                 <ChevronDown
@@ -120,7 +119,7 @@ export function Navbar() {
                   hidden={!servicesOpen}
                   className="absolute top-full right-0 pt-2"
                 >
-                  <div className="w-64 max-h-[calc(100dvh-5rem)] overflow-y-auto rounded-lg bg-white shadow-xl shadow-black/10 border border-black/10 p-2">
+                  <div className="studio-glass w-64 max-h-[calc(100dvh-var(--site-header-height))] overflow-y-auto p-2 backdrop-blur-xl">
                     <div className="flex flex-col gap-0.5">
                       {[...moreLinks, ...services].map((link) => (
                         <Link
@@ -128,7 +127,7 @@ export function Navbar() {
                           href={link.href}
                           aria-current={pathname === link.href ? "page" : undefined}
                           onClick={() => setServicesOpen(false)}
-                          className="px-3 py-2 text-sm text-nebulosity/70 hover:text-nebulosity hover:bg-neon-navy/5 rounded-lg transition-colors"
+                          className="px-3 py-2 text-sm text-nebulosity/80 hover:text-nebulosity hover:bg-neon-navy/5 rounded-xl transition-colors"
                         >
                           {link.name}
                         </Link>
@@ -152,11 +151,11 @@ export function Navbar() {
               }}
             >
               <SheetTrigger
-                render={<button type="button" aria-label="Open menu" className="grid size-11 shrink-0 cursor-pointer place-items-center rounded-md hover:bg-nebulosity/5 transition-colors" />}
+                render={<button type="button" aria-label="Open menu" className="grid size-11 shrink-0 cursor-pointer place-items-center rounded-full hover:bg-nebulosity/5 transition-colors" />}
               >
                 <Menu aria-hidden="true" className="h-5 w-5 text-nebulosity" />
               </SheetTrigger>
-              <SheetContent side="right" className="w-80 max-w-full bg-white border-l border-black/5 p-0">
+              <SheetContent side="right" className="w-80 max-w-full rounded-l-[2rem] border-l border-white bg-[#fffbf9]/95 p-0 shadow-2xl backdrop-blur-xl">
                 <div className="flex flex-col h-full min-h-0">
                   <div className="p-6 border-b border-black/5">
                     <SheetTitle className="sr-only">Navigation</SheetTitle>
@@ -230,7 +229,6 @@ export function Navbar() {
             </Sheet>
             </div>
           </div>
-        </div>
       </div>
     </nav>
   );
@@ -252,7 +250,7 @@ function NavLink({
       href={href}
       onClick={onClick}
       aria-current={active ? "page" : undefined}
-      className={`whitespace-nowrap px-3 py-2 text-sm font-medium transition-colors rounded-md ${
+      className={`whitespace-nowrap px-3 py-2 text-sm font-medium transition-colors rounded-full ${
         active
           ? "bg-[#f6dfec] text-[#821b50]"
           : "text-nebulosity/80 hover:text-nebulosity hover:bg-nebulosity/5"

@@ -69,10 +69,10 @@ export function Portfolio({ projects }: { projects: PortfolioProject[] }) {
               >
                 <Link
                   href={project.link}
-                  className="group flex h-full flex-col rounded-2xl border border-neon-navy/10 p-7 transition-colors hover:border-neon-navy/30 hover:bg-sunset/20 focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-neon-navy"
+                  className="studio-glass group flex h-full flex-col p-7 transition-colors hover:border-[#e7c6d9] focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-neon-navy"
                 >
                   {project.image && (
-                    <div className="relative mb-6 h-64 overflow-hidden rounded-xl bg-neon-navy">
+                    <div className="relative mb-6 h-64 overflow-hidden rounded-[1.35rem] bg-neon-navy">
                       <Image
                         src={project.image.src}
                         alt={project.image.alt}
