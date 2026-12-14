@@ -3,10 +3,11 @@
 import { captureAttribution } from "@/lib/leads/attribution";
 import { analyticsAllowed, cleanService, UUID, type SiteEvent } from "./shared";
 import { cleanLeadDiagnostic, type LeadDiagnostic } from "../leads/errors";
+import { isPrivateWorkspacePath } from "../portal/shared";
 
 let session: { id: string; last: number } | undefined;
 export function engagementSession(): string | undefined {
-  if (!analyticsAllowed() || window.location.pathname.startsWith("/dashboard"))
+  if (!analyticsAllowed() || isPrivateWorkspacePath(window.location.pathname))
     return;
   const now = Date.now();
   if (!session) {

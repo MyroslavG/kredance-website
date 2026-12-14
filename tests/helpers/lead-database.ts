@@ -63,6 +63,70 @@ export async function createLeadDatabase() {
           "select public.dashboard_export_leads($1,$2::integer,$3,$4) as result",
           [body.p_session_hash, body.p_days, body.p_view, body.p_query],
         ],
+        portal_can_sign_in: ["select public.portal_can_sign_in($1) as result", [body.p_email]],
+        portal_start_session: ["select public.portal_start_session($1,$2) as result", [body.p_email, body.p_session_hash]],
+        portal_end_session: ["select public.portal_end_session($1) as result", [body.p_session_hash]],
+        portal_snapshot: ["select public.portal_snapshot($1,$2::uuid) as result", [body.p_session_hash, body.p_project_id]],
+        portal_preview_start_session: ["select public.portal_preview_start_session($1,$2) as result", [body.p_email, body.p_session_hash]],
+        portal_preview_end_session: ["select public.portal_preview_end_session($1) as result", [body.p_session_hash]],
+        portal_preview_snapshot: [
+          "select public.portal_preview_snapshot($1,$2::text[],$3::uuid,$4::uuid) as result",
+          [body.p_session_hash, body.p_allowed_emails, body.p_client_id, body.p_project_id],
+        ],
+        portal_respond: [
+          "select public.portal_respond($1,$2::uuid,$3::integer,$4,$5,$6) as result",
+          [body.p_session_hash, body.p_item_id, body.p_revision, body.p_action, body.p_note, body.p_link],
+        ],
+        portal_owner_snapshot: [
+          "select public.portal_owner_snapshot($1,$2::uuid,$3::uuid) as result",
+          [body.p_session_hash, body.p_project_id, body.p_lead_id],
+        ],
+        portal_owner_create: [
+          "select public.portal_owner_create($1,$2::uuid,$3::uuid,$4,$5,$6::uuid,$7,$8,$9::jsonb) as result",
+          [body.p_session_hash, body.p_project_id, body.p_client_id, body.p_name, body.p_email, body.p_lead_id, body.p_title, body.p_kind, JSON.stringify(body.p_items)],
+        ],
+        portal_owner_save_item: [
+          "select public.portal_owner_save_item($1,$2::uuid,$3::uuid,$4::integer,$5,$6,$7,$8,$9::date,$10) as result",
+          [body.p_session_hash, body.p_project_id, body.p_item_id, body.p_revision, body.p_title, body.p_detail, body.p_kind, body.p_stage, body.p_due_on, body.p_link_url],
+        ],
+        portal_owner_add_update: [
+          "select public.portal_owner_add_update($1,$2::uuid,$3) as result",
+          [body.p_session_hash, body.p_project_id, body.p_message],
+        ],
+        portal_owner_save_results: [
+          "select public.portal_owner_save_results($1,$2::uuid,$3::date,$4::integer,$5::integer,$6::integer,$7,$8,$9) as result",
+          [body.p_session_hash, body.p_project_id, body.p_week_start, body.p_traffic, body.p_leads, body.p_spend_cents, body.p_source, body.p_currency ?? "CAD", body.p_result_metric ?? "leads"],
+        ],
+        portal_owner_save_ad_results: [
+          "select public.portal_owner_save_ad_results($1,$2::uuid,$3,$4,$5,$6::date,$7::integer,$8::integer,$9::integer,$10,$11,$12,$13::boolean) as result",
+          [body.p_session_hash, body.p_project_id, body.p_ad_id, body.p_ad_name, body.p_campaign_name,
+            body.p_week_start, body.p_traffic, body.p_leads, body.p_spend_cents, body.p_source, body.p_currency, body.p_result_metric, body.p_ad_active ?? null],
+        ],
+        portal_owner_set_email: [
+          "select public.portal_owner_set_email($1,$2::uuid,$3) as result",
+          [body.p_session_hash, body.p_client_id, body.p_email],
+        ],
+        portal_owner_pause_project: [
+          "select public.portal_owner_pause_project($1,$2::uuid,$3::boolean) as result",
+          [body.p_session_hash, body.p_project_id, body.p_paused],
+        ],
+        portal_owner_set_reporting: [
+          "select public.portal_owner_set_reporting($1,$2::uuid,$3,$4,$5::text[],$6,$7::boolean) as result",
+          [body.p_session_hash, body.p_project_id, body.p_account_id, body.p_hostname, body.p_campaigns, body.p_event_name, body.p_enabled],
+        ],
+        portal_enabled_reporting: ["select public.portal_enabled_reporting() as result", []],
+        portal_finish_reporting: [
+          "select public.portal_finish_reporting($1::uuid,$2::integer,$3::date,$4::integer,$5::integer,$6::integer,$7,$8) as result",
+          [body.p_project_id, body.p_revision, body.p_week_start, body.p_traffic, body.p_leads, body.p_spend_cents, body.p_currency, body.p_error],
+        ],
+        portal_owner_client_access: [
+          "select public.portal_owner_client_access($1,$2::uuid,$3::boolean) as result",
+          [body.p_session_hash, body.p_client_id, body.p_enabled],
+        ],
+        portal_owner_invite_email: [
+          "select public.portal_owner_invite_email($1,$2::uuid) as result",
+          [body.p_session_hash, body.p_client_id],
+        ],
       };
       if (Object.hasOwn(statements, name)) {
         const [sql, values] = statements[name];

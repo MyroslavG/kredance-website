@@ -7,6 +7,7 @@ import {
   useState,
   type FormEvent,
 } from "react";
+import Link from "next/link";
 import { leadStatuses, serviceLabel } from "@/lib/engagement/shared";
 import { ManualLeadForm } from "@/components/manual-lead-form";
 import { entryLabel, matchesLeadSearch, type LeadRecord } from "@/lib/engagement/lead-record";
@@ -226,7 +227,8 @@ export function LeadDashboard() {
             </h1>
           </div>
           {auth === "ready" && (
-            <div className="flex items-center gap-3">
+            <div className="flex flex-wrap items-center gap-3">
+              <Link href="/dashboard/clients" className={button}>Clients</Link>
               <label className="text-sm">
                 Period
                 <select
@@ -707,6 +709,9 @@ function LeadEditor({
           </button>
         </div>
         {lead.business_name && <p className="mt-3 font-medium">{lead.business_name}</p>}
+        <Link href={`/dashboard/clients?lead=${lead.id}`} className="mt-3 inline-block rounded-lg border border-slate-300 px-3 py-2 text-sm font-medium">
+          Start a client project
+        </Link>
         <p className="mt-2 text-sm text-slate-500">{entryLabel(lead.entry_channel)}</p>
         {lead.email && <a className="mt-3 block break-all underline" href={`mailto:${lead.email}`}>{lead.email}</a>}
         {lead.contact_detail && <p className="mt-2 break-words text-sm">{lead.contact_detail}</p>}

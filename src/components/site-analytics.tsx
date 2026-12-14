@@ -8,6 +8,7 @@ import { captureAttribution } from "@/lib/leads/attribution";
 import { redactAnalyticsUrl } from "@/lib/leads/analytics";
 import { clearEngagementSession, trackSite } from "@/lib/engagement/client";
 import { CONSENT_KEY, cleanService } from "@/lib/engagement/shared";
+import { isPrivateWorkspacePath } from "@/lib/portal/shared";
 import {
   canTrackGoogleAnalytics,
   isGoogleAnalyticsLoaded,
@@ -47,7 +48,7 @@ function SiteAnalyticsContent() {
   const consent = useSyncExternalStore(subscribe, snapshot, () => "pending");
   const [settings, setSettings] = useState(false);
   const lastPath = useRef("");
-  const privatePage = path.startsWith("/dashboard");
+  const privatePage = isPrivateWorkspacePath(path);
   const allowed = consent === "granted" && !privatePage;
   useEffect(() => {
     const open = () => setSettings(true);
@@ -161,7 +162,7 @@ function SiteAnalyticsContent() {
       {allowed && (
         <Analytics
           beforeSend={(event) =>
-            new URL(event.url).pathname.startsWith("/dashboard")
+            isPrivateWorkspacePath(new URL(event.url).pathname)
               ? null
               : { ...event, url: redactAnalyticsUrl(event.url) }
           }
@@ -170,7 +171,7 @@ function SiteAnalyticsContent() {
       {allowed && (
         <SpeedInsights
           beforeSend={(event) =>
-            new URL(event.url).pathname.startsWith("/dashboard")
+            isPrivateWorkspacePath(new URL(event.url).pathname)
               ? null
               : { ...event, url: redactAnalyticsUrl(event.url) }
           }

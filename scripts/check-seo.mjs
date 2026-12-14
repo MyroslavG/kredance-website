@@ -4,7 +4,7 @@ import path from "node:path";
 const outputDirectory = path.resolve(".next/server/app");
 const siteOrigin = "https://www.kredance.com";
 // These pages remain available by direct URL but are excluded from navigation and search indexing.
-const hiddenRoutes = new Set(["/about", "/insights", "/dashboard"]);
+const hiddenRoutes = new Set(["/about", "/insights", "/dashboard", "/dashboard/clients", "/dashboard/leads"]);
 const errors = [];
 
 function decodeHtml(value) {
@@ -210,7 +210,8 @@ for (const page of pages) {
 
     if (target.origin !== siteOrigin) continue;
     const targetPath = normalizePathname(target.pathname);
-    if (hiddenRoutes.has(targetPath) && targetPath !== normalizePathname(page.route)) {
+    // The client sign-in page is linked in the site navigation and noindexed.
+    if (targetPath !== "/dashboard" && hiddenRoutes.has(targetPath) && targetPath !== normalizePathname(page.route)) {
       errors.push(`${page.route}: links to hidden page "${href}"`);
     }
     if (!routes.has(targetPath) && !outputAssetExists(target.pathname)) {

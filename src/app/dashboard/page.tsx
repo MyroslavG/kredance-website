@@ -1,18 +1,15 @@
+import { ClientPortal } from "@/components/client-portal";
 import { createPageMetadata } from "@/lib/metadata";
-import { LeadDashboard } from "@/components/lead-dashboard";
+
 export const metadata = {
   ...createPageMetadata({
     path: "/dashboard",
-    title: "Private Lead Dashboard | Kredance",
-    description:
-      "Private Kredance workspace for inquiries, follow-ups, and website engagement.",
+    title: "Client Portal | Kredance",
+    description: "Sign in to find your project updates and next steps.",
   }),
-  robots: {
-    index: false,
-    follow: false,
-    googleBot: { index: false, follow: false },
-  },
+  robots: { index: false, follow: false, googleBot: { index: false, follow: false } },
 };
+
 export default function DashboardPage() {
-  return <LeadDashboard />;
+  return <ClientPortal />;
 }
