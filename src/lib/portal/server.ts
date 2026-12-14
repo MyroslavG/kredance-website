@@ -1,11 +1,12 @@
 import { randomBytes } from "node:crypto";
 import { UUID } from "@/lib/engagement/shared";
-import { privateHeaders } from "@/lib/engagement/dashboard";
+import { privateHeaders, requireOwner } from "@/lib/engagement/dashboard";
 import { databaseRpc, hashValue, leadConfig } from "@/lib/leads/server";
 import { InputError, readJson } from "@/lib/leads/validation";
 
 const production = process.env.NODE_ENV === "production";
 const cookieName = production ? "__Host-kredance-client" : "kredance-client";
+export const dashboardPreviewIdentity = "dashboard-owner";
 
 export function portalResponse(data: unknown, status = 200, cookie?: string) {
   return Response.json(data, {
@@ -80,13 +81,31 @@ function sessionDigest(token: string, preview = false) {
   const purpose = preview ? "client-portal-preview" : "client-portal-session";
   return hashValue(`${purpose}:${token}`, leadConfig().hashSecret);
 }
-export function portalSession(request: Request) {
+function dashboardPreviewDigest(ownerHash: string, token: string) {
+  return hashValue(`client-portal-dashboard-preview:${ownerHash}:${token}`, leadConfig().hashSecret);
+}
+
+export async function startDashboardPreview(request: Request) {
+  const ownerHash = await requireOwner(request);
+  const token = randomBytes(32).toString("base64url");
+  await portalRpc("portal_preview_start_session", {
+    p_session_hash: dashboardPreviewDigest(ownerHash, token),
+    p_email: dashboardPreviewIdentity,
+  });
+  return portalSessionCookie(`owner.${token}`);
+}
+
+export async function portalSession(request: Request) {
   const token = request.headers.get("cookie")?.split(";").map((part) => part.trim())
     .find((part) => part.startsWith(cookieName + "="))?.slice(cookieName.length + 1);
-  const match = /^(preview\.)?([a-zA-Z0-9_-]{43})$/.exec(token ?? "");
+  const match = /^(?:(preview|owner)\.)?([a-zA-Z0-9_-]{43})$/.exec(token ?? "");
   if (!match) throw new InputError("Please sign in.", 401);
+  if (match[1] === "owner") {
+    const ownerHash = await requireOwner(request);
+    return { hash: dashboardPreviewDigest(ownerHash, match[2]), preview: true, dashboardPreview: true };
+  }
   const preview = Boolean(match[1]);
-  return { hash: sessionDigest(match[2], preview), preview };
+  return { hash: sessionDigest(match[2], preview), preview, dashboardPreview: false };
 }
 export function portalSessionCookie(token = "") {
   return `${cookieName}=${token}; Path=/; HttpOnly; SameSite=Strict; Max-Age=${token ? 8 * 3600 : 0}${production ? "; Secure" : ""}`;

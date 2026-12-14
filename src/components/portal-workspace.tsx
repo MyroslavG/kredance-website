@@ -64,7 +64,10 @@ export function PortalWorkspace({ snapshot, busy, error, notice, select, selectC
             <div>
               <strong>Owner preview</strong>
               <p>Client dashboards open in read-only mode.</p>
-              {project && <button type="button" className={styles.textButton} onClick={() => setShowClientView(true)}>View as client</button>}
+              <div className={formStyles.actions}>
+                {project && <button type="button" className={styles.textButton} onClick={() => setShowClientView(true)}>View as client</button>}
+                <Link className={styles.textButton} href="/dashboard/clients">Manage clients</Link>
+              </div>
             </div>
             {snapshot.preview.clients.length > 0 && (
               <label className={formStyles.label}>

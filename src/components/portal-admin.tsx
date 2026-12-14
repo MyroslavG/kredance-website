@@ -2,6 +2,7 @@
 
 import { useEffect, useState, type FormEvent } from "react";
 import Link from "next/link";
+import { useRouter } from "next/navigation";
 import { portalErrorMessage, portalFetch, PortalApiError } from "@/lib/portal/api";
 import { itemKinds, itemLabels, metaConversationEvent, projectLabels, reportingCurrencies, resultLabels, resultMetrics, stages, stageLabels, type OwnerSnapshot, type PortalItem, type Project, type ResultMetric } from "@/lib/portal/shared";
 import { ItemLinks, PortalError, ProjectPicker, ProjectTimeline } from "./portal-content";
@@ -19,6 +20,7 @@ function workspaceUrl(leadId?: string, project?: string) {
 }
 
 export function PortalAdmin({ leadId }: { leadId?: string }) {
+  const router = useRouter();
   const [data, setData] = useState<OwnerSnapshot | null>(null);
   const [busy, setBusy] = useState(false);
   const [unauthorized, setUnauthorized] = useState(false);
@@ -80,7 +82,12 @@ export function PortalAdmin({ leadId }: { leadId?: string }) {
             <h1 className={styles.heading}>Clients</h1>
             <p className={styles.muted}>Set up projects, request approvals, and keep clients up to date.</p>
           </div>
-          <Link href="/dashboard" className={outline}>Open client sign-in</Link>
+          {data ? (
+            <button type="button" className={outline} disabled={busy} onClick={() => void run(async () => {
+              await portalFetch("/api/clients", { action: "preview" });
+              router.push("/dashboard");
+            })}>Preview client dashboards</button>
+          ) : <Link href="/dashboard" className={outline}>Open client sign-in</Link>}
         </header>
         <PortalError error={error} />
         {notice && <p className={styles.notice} role="status">{notice}</p>}

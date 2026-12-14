@@ -163,7 +163,12 @@ Email sign-in, account creation, and email confirmation must be enabled in
 Supabase Auth for first-time login by an owner-added email. Portal access is
 checked against the client records independently of Supabase Auth.
 
-For read-only owner access at **/dashboard**, set the server-only
+To see a client dashboard with the existing owner sign-in, open **Clients**
+from **/dashboard/leads** and choose **Preview client dashboards**. Choose a
+client from the picker and select **View as client**. This preview uses your
+active owner session and works before client email delivery is configured.
+
+For optional owner email-code access directly at **/dashboard**, set the server-only
 `PORTAL_OWNER_EMAILS` variable to the comma-separated owner email addresses.
 Each address uses the same Supabase Auth email-code form as clients. Verified
 owners can select any client and project without assigning their email to a

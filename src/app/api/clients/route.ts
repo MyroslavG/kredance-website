@@ -1,23 +1,24 @@
 import { InputError, requireSameOrigin } from "@/lib/leads/validation";
 import { responses, type PortalSnapshot } from "@/lib/portal/shared";
 import {
-  optionalUuid, portalBody, portalChoice, portalEmail, portalFailure, portalLink, portalPreviewEmails,
+  dashboardPreviewIdentity, optionalUuid, portalBody, portalChoice, portalEmail, portalFailure, portalLink, portalPreviewEmails,
   portalResponse, portalRevision, portalRpc, portalSession, portalSessionCookie, portalText,
-  portalUuid, requestPortalCode, verifyPortalCode,
+  portalUuid, requestPortalCode, startDashboardPreview, verifyPortalCode,
 } from "@/lib/portal/server";
 
 export const runtime = "nodejs";
 
 export async function GET(request: Request) {
   try {
-    const { hash, preview } = portalSession(request);
+    const { hash, preview, dashboardPreview } = await portalSession(request);
     const query = new URL(request.url).searchParams;
     const project = optionalUuid(query.get("project"), "project");
     const client = optionalUuid(query.get("client"), "client");
     if (client && !preview) throw new InputError("Project not found.", 404);
     const data = preview
       ? await portalRpc<PortalSnapshot | null>("portal_preview_snapshot", {
-        p_session_hash: hash, p_allowed_emails: portalPreviewEmails(), p_client_id: client, p_project_id: project,
+        p_session_hash: hash, p_allowed_emails: dashboardPreview ? [dashboardPreviewIdentity] : portalPreviewEmails(),
+        p_client_id: client, p_project_id: project,
       })
       : await portalRpc<PortalSnapshot | null>("portal_snapshot", { p_session_hash: hash, p_project_id: project });
     if (!data) throw new InputError("Please sign in.", 401);
@@ -40,16 +41,18 @@ export async function POST(request: Request) {
         return portalResponse({ ok: true });
       case "verify_code":
         return portalResponse({ ok: true }, 200, await verifyPortalCode(portalEmail(body.email), body.code));
+      case "preview":
+        return portalResponse({ ok: true }, 200, await startDashboardPreview(request));
       case "logout":
         try {
-          const { hash, preview } = portalSession(request);
+          const { hash, preview } = await portalSession(request);
           await portalRpc(preview ? "portal_preview_end_session" : "portal_end_session", { p_session_hash: hash });
         } catch (error) {
           if (!(error instanceof InputError && error.status === 401)) throw error;
         }
         return portalResponse({ ok: true }, 200, portalSessionCookie());
       case "respond": {
-        const { hash, preview } = portalSession(request);
+        const { hash, preview } = await portalSession(request);
         if (preview) throw new InputError("Owner preview is read-only.", 403);
         const response = portalChoice(body.response, responses, "response");
         const note = portalText(body.note ?? "", "note", 1600);

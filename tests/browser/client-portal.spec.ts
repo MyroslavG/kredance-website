@@ -50,6 +50,18 @@ test("owner converts an enquiry and a client signs in and approves work", async 
     await expect(page.getByText("Weekly results published.", { exact: true })).toBeVisible();
   }
 
+  await page.getByRole("button", { name: "Preview client dashboards" }).click();
+  await expect(page).toHaveURL(/\/dashboard$/);
+  await expect(page.getByLabel("Client", { exact: true })).toContainText("Synthetic Portal Client");
+  await page.getByRole("button", { name: "View as client" }).click();
+  await expect(page.getByLabel("Client", { exact: true })).toHaveCount(0);
+  await page.getByRole("button", { name: "Tasks", exact: true }).click();
+  await page.getByText("Respond to draft", { exact: true }).click();
+  await expect(page.getByRole("button", { name: "Approve", exact: true })).toBeDisabled();
+  await page.getByRole("button", { name: "Back to owner preview" }).click();
+  await page.getByRole("link", { name: "Manage clients" }).click();
+  await expect(page.getByRole("heading", { name: "Synthetic homepage" })).toBeVisible();
+
   const clientContext = await browser.newContext({ viewport: page.viewportSize() ?? undefined });
   try {
     await clientContext.route("**/*", (route) =>
@@ -87,9 +99,18 @@ test("owner converts an enquiry and a client signs in and approves work", async 
     await expect(client.getByRole("region", { name: "Completed", exact: true })).toContainText("Review the homepage draft");
     const admin = await clientContext.request.get(new URL("/api/dashboard/clients", page.url()).href);
     expect(admin.status()).toBe(401);
+    const origin = new URL(page.url()).origin;
+    const preview = await clientContext.request.post(origin + "/api/clients", {
+      data: { action: "preview" }, headers: { origin },
+    });
+    expect(preview.status()).toBe(401);
 
     await page.reload();
     await expect(page.getByRole("region", { name: "Recent updates" })).toContainText("Approved: Review the homepage draft");
+    expect((await page.request.post(origin + "/api/dashboard/auth", {
+      data: { action: "logout" }, headers: { origin },
+    })).ok()).toBe(true);
+    expect((await page.request.get(origin + "/api/clients")).status()).toBe(401);
     await client.getByRole("button", { name: "Sign out" }).click();
     await expect(client.getByRole("heading", { name: "Client portal", exact: true })).toBeVisible();
   } finally {
