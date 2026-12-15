@@ -1,7 +1,11 @@
 .hero {
   position: relative;
   isolation: isolate;
-  padding-block: calc(var(--site-header-height) + clamp(2.25rem, 5.3vw, 5.75rem)) clamp(3.25rem, 6vw, 6.25rem);
+  display: grid;
+  align-items: center;
+  min-height: 100vh;
+  min-height: 100svh;
+  padding-block: calc(var(--site-header-height) + 1.75rem) 1.75rem;
   background:
     radial-gradient(ellipse at 82% 28%, #e9cadb 0, transparent 50%),
     radial-gradient(ellipse at 8% 8%, #f3e6d9 0, transparent 52%),
@@ -144,7 +148,11 @@
 }
 @media (max-width: 35rem) {
   .offerGrid, .closingGrid { grid-template-columns: 1fr; }
-  .hero { padding-bottom: 2.65rem; }
+}
+@media (max-height: 32rem) and (orientation: landscape) {
+  .hero { padding-block: calc(var(--site-header-height) + 1rem) 1rem; }
+  .intro h1 { font-size: clamp(2.25rem, 10vh, 3.5rem); }
+  .intro p { max-width: 56ch; }
 }
 @media (prefers-reduced-motion: reduce) {
   .offerLink { transition: none; }
