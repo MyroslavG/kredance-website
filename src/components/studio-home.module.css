@@ -247,17 +247,25 @@
     font-size: clamp(2.35rem, 15.6cqi, 5.2rem);
   }
   .intro p { margin-top: 1rem; }
-  .visual { padding-top: clamp(6rem, 22vw, 13rem); }
-  .photo { inset-inline-start: clamp(.6rem, 5vw, 3rem); }
+  .visual {
+    gap: clamp(.85rem, 2.5vw, 1.25rem);
+    padding: 0;
+  }
+  .photo {
+    position: static;
+    z-index: auto;
+  }
+  .photoFrame {
+    height: auto;
+    max-height: 21rem;
+    aspect-ratio: 3 / 2;
+  }
+  .photoFrame img { object-position: 68% 62%; }
+  .walkthrough { width: 100%; }
 }
 @media (max-width: 35rem) {
   .offerGrid, .closingGrid { grid-template-columns: 1fr; }
   .hero { padding-bottom: 2.65rem; }
-  .photo { inset-inline-start: 0; }
-  .visual {
-    padding-top: clamp(9rem, 40vw, 12rem);
-    padding-inline: .55rem;
-  }
   .walkthrough { border-radius: 1.2rem; }
 }
 @media (prefers-reduced-motion: reduce) {
