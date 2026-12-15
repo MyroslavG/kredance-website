@@ -78,14 +78,21 @@ test("owner converts an enquiry and a client signs in and approves work", async 
     await expect(client.getByRole("heading", { name: "Synthetic Portal Client" })).toBeVisible();
     await expect(client.getByRole("region", { name: "Results snapshot" })).toContainText("240");
     const sidebar = client.getByRole("navigation", { name: "Client dashboard" });
+    const workspace = client.getByRole("region", { name: "Project workspace" });
     if (testInfo.project.name === "mobile") {
-      await client.evaluate(() => window.scrollTo({ top: document.documentElement.scrollHeight, behavior: "instant" }));
-      await expect.poll(() => sidebar.evaluate((nav) => {
-        const { top, bottom } = nav.getBoundingClientRect();
-        return window.scrollY > 0 && top >= 0 && bottom <= window.innerHeight && window.innerHeight - bottom < 32;
-      })).toBe(true);
+      await workspace.evaluate((element) => element.scrollTo({ top: element.scrollHeight, behavior: "instant" }));
+      await expect.poll(() => workspace.evaluate((element) => element.scrollTop)).toBeGreaterThan(0);
+      await expect(sidebar).toBeInViewport({ ratio: 1 });
+      await expect(client.getByRole("group", { name: "Account actions" })).toBeInViewport({ ratio: 1 });
+      const workspaceBounds = (await workspace.boundingBox())!;
+      const navBounds = (await sidebar.boundingBox())!;
+      expect(workspaceBounds.y + workspaceBounds.height).toBeLessThanOrEqual(navBounds.y);
     }
     await sidebar.getByRole("button", { name: "Analytics", exact: true }).click();
+    await expect(sidebar.getByRole("button", { name: "Analytics", exact: true })).toHaveAttribute("aria-pressed", "true");
+    if (testInfo.project.name === "mobile") {
+      await expect.poll(() => workspace.evaluate((element) => element.scrollTop)).toBe(0);
+    }
     const period = client.getByRole("region", { name: "Results for selected period" });
     await expect(period).toContainText("360");
     await client.getByLabel("Date range").selectOption("1");

@@ -52,5 +52,20 @@ button.link { cursor: pointer; }
 .editor[open] summary { margin-bottom: .75rem; }
 .editor p { font-size: .88rem; color: var(--studio-muted); }
 .statusTag { color: var(--studio-pink-ink); font-size: .78rem; margin-bottom: .15rem; font-weight: 650; }
+@media (max-width: 52.5rem) {
+  .page[data-workspace] {
+    height: 100svh;
+    height: 100dvh;
+    min-height: 0;
+    padding-block: var(--site-header-height) 0;
+  }
+  .page[data-workspace] > :global(.studio-container) {
+    height: 100%;
+    padding-inline: 0;
+  }
+  :global(body):has(.page[data-workspace]) > :global(.studio-footer) {
+    display: none;
+  }
+}
 @media (max-width: 48rem) { .ownerGrid { grid-template-columns: 1fr; } }
 @media (max-width: 28rem) { .pair { grid-template-columns: 1fr; } }
