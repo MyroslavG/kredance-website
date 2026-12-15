@@ -1,12 +1,11 @@
 import Link from "next/link";
 import { ArrowDownRight, ArrowUpRight } from "lucide-react";
-import { StudioWalkthrough } from "./studio-walkthrough";
 import styles from "./studio-home.module.css";
 
 export function Hero() {
   return (
     <section className={styles.hero} aria-labelledby="home-title">
-      <div className={`studio-container ${styles.heroGrid}`}>
+      <div className="studio-container">
         <div className={styles.intro}>
           <h1 id="home-title" className="studio-home-title">
             Get seen.<br /><span>Get <em>enquiries.</em></span>
@@ -23,7 +22,6 @@ export function Hero() {
             </Link>
           </div>
         </div>
-        <StudioWalkthrough />
       </div>
     </section>
   );
