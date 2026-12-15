@@ -80,7 +80,7 @@ export function ClientPortal() {
   }
 
   return (
-    <section className={styles.page} data-clarity-mask="true">
+    <section className={styles.page} data-workspace={auth === "ready" && snapshot ? "" : undefined} data-clarity-mask="true">
       <div className="studio-container">
         {auth !== "ready" ? (
           <div className={styles.signIn}>

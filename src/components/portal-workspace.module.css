@@ -324,32 +324,52 @@
   .taskBoard { grid-template-columns: 1fr; }
 }
 @media (max-width: 52.5rem) {
-  .workspace { grid-template-columns: minmax(0, 1fr); padding-bottom: calc(3.5rem + env(safe-area-inset-bottom)); }
+  .workspace {
+    height: 100%;
+    grid-template: minmax(0, 1fr) auto / minmax(0, 1fr);
+    align-items: stretch;
+    gap: 0;
+  }
   .overviewDetails { grid-template-columns: minmax(0, 1fr); }
-  .sidebar { position: static; padding: 0; border: 0; background: transparent; box-shadow: none; }
+  .content {
+    grid-row: 1;
+    overflow-y: auto;
+    overscroll-behavior-y: contain;
+    padding: 1rem var(--studio-gutter) 1.25rem;
+    scroll-padding-block: 1rem;
+  }
+  .sidebar {
+    grid-row: 2;
+    position: static;
+    padding: .45rem max(.65rem, env(safe-area-inset-right)) calc(.45rem + env(safe-area-inset-bottom)) max(.65rem, env(safe-area-inset-left));
+    border: 0;
+    border-top: 1px solid #dcc9d6;
+    border-radius: 0;
+    background: var(--dashboard-paper);
+    box-shadow: none;
+  }
   .navCount { display: none; }
   .navigation {
-    position: fixed;
-    inset-inline: .55rem;
-    bottom: max(.55rem, env(safe-area-inset-bottom));
-    z-index: 40;
-    width: min(calc(100% - 1.1rem), 32rem);
+    width: min(100%, 32rem);
     margin-inline: auto;
     grid-template-columns: repeat(4, minmax(0, 1fr));
-    gap: .22rem;
-    padding: .25rem;
-    border: 1px solid #e9dce4;
-    border-radius: 1.25rem;
-    background: #fffcfdf5;
-    box-shadow: 0 8px 28px #52293e2b;
+    gap: .3rem;
   }
   .navigation button {
     justify-content: center;
     flex-direction: column;
-    gap: .2rem;
-    min-height: 3rem;
-    padding: .3rem 0;
-    font-size: .76rem;
+    gap: .25rem;
+    min-height: 3.25rem;
+    padding: .3rem .1rem;
+    color: #493847;
+    text-align: center;
+    font-size: .8rem;
+    font-weight: 630;
+    line-height: 1.25;
+  }
+  .navigation button[aria-pressed="true"]:enabled {
+    background: var(--dashboard-plum);
+    color: white;
   }
 }
 @media (max-width: 39rem) {

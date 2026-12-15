@@ -33,6 +33,7 @@ export function PortalWorkspace({ snapshot, busy, error, notice, select, selectC
     setView(next);
     setTaskId(task);
     content.current?.focus({ preventScroll: true });
+    content.current?.scrollTo({ top: 0, behavior: "instant" });
     window.scrollTo({ top: 0, behavior: "instant" });
   }
 
