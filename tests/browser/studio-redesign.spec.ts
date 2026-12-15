@@ -1,21 +1,24 @@
 import { expect, test } from "@playwright/test";
 import { testimonials } from "../../src/lib/testimonials";
 
-test("the studio walkthrough is keyboard operable and page progress follows scrolling", async ({ page }) => {
+test("the homepage hero fills the first screen and page progress follows scrolling", async ({ page }) => {
   await page.emulateMedia({ reducedMotion: "reduce" });
   await page.goto("/");
   await page.getByRole("button", { name: "Essential only" }).click();
-  const walkthrough = page.getByRole("region", { name: "From first visit to first enquiry" });
-  await expect(walkthrough.getByRole("button", { name: "Website" })).toHaveAttribute("aria-pressed", "true");
-  const advertising = walkthrough.getByRole("button", { name: "Advertising" });
-  await advertising.press("Enter");
-  await expect(advertising).toHaveAttribute("aria-pressed", "true");
-  await expect(walkthrough.getByRole("heading", { name: "Reach people ready to enquire." })).toBeVisible();
-  await expect(walkthrough.getByRole("link", { name: "Explore advertising" })).toHaveAttribute(
-    "href", "/services/advertisement-creation",
-  );
-  await walkthrough.getByRole("button", { name: "Follow-up" }).click();
-  await expect(walkthrough.getByRole("heading", { name: "Get the details to your team." })).toBeVisible();
+
+  const hero = page.getByRole("region", { name: /Get seen\.\s*Get enquiries\./ });
+  await expect(hero.getByRole("heading", { level: 1 })).toBeInViewport();
+  await expect.poll(() => hero.evaluate((element) =>
+    element.getBoundingClientRect().height - window.innerHeight,
+  )).toBeGreaterThanOrEqual(-1);
+  await expect(hero.getByRole("link", { name: "Start a project" })).toHaveAttribute("href", "/contact");
+  await expect(page.getByRole("region", { name: "From first visit to first enquiry" })).toHaveCount(0);
+
+  const seeOurWork = hero.getByRole("link", { name: "See our work" });
+  await expect(seeOurWork).toBeInViewport();
+  await seeOurWork.press("Enter");
+  await expect(page).toHaveURL(/#selected-work$/);
+  await expect(page.locator("#selected-work")).toBeInViewport();
 
   const progress = page.getByRole("progressbar", { name: "Page reading progress", includeHidden: true });
   await page.evaluate(() => window.scrollTo({ top: document.documentElement.scrollHeight, behavior: "instant" }));
