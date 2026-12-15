@@ -27,8 +27,9 @@ export function Hero() {
         <div className={styles.visual}>
           <div className={styles.photo} aria-hidden="true">
             <div className={styles.photoFrame}>
+              {/* Elle Hughes, Pexels License: https://www.pexels.com/photo/5155218/ */}
               <Image
-                src="/images/kredance-studio.webp"
+                src="/images/elle-hughes-workspace.webp"
                 alt=""
                 fill
                 sizes="(max-width: 840px) calc(100vw - 3rem), (max-width: 1344px) 49vw, 640px"

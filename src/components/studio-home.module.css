@@ -79,13 +79,13 @@
 
 .photoFrame img {
   object-fit: cover;
-  object-position: 78% 43%;
+  object-position: 68% center;
 }
 
 .photoFrame::after {
   position: absolute;
   inset: 0;
-  background: linear-gradient(150deg, transparent 42%, #8e627340);
+  background: linear-gradient(150deg, transparent 42%, #8e627324);
   content: "";
 }
 
@@ -254,7 +254,10 @@
   .offerGrid, .closingGrid { grid-template-columns: 1fr; }
   .hero { padding-bottom: 2.65rem; }
   .photo { inset-inline-start: 0; }
-  .visual { padding-left: 0; padding-inline: .55rem; }
+  .visual {
+    padding-top: clamp(9rem, 40vw, 12rem);
+    padding-inline: .55rem;
+  }
   .walkthrough { border-radius: 1.2rem; }
 }
 @media (prefers-reduced-motion: reduce) {
