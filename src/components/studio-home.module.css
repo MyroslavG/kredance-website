@@ -5,7 +5,9 @@
   align-items: center;
   min-height: 100vh;
   min-height: 100svh;
-  padding-block: calc(var(--site-header-height) + 1.75rem) 1.75rem;
+  padding-block:
+    calc(var(--site-header-height) + 1.75rem)
+    calc(1.75rem + clamp(1.25rem, 5vh, 3rem));
   background:
     radial-gradient(ellipse at 82% 28%, #e9cadb 0, transparent 50%),
     radial-gradient(ellipse at 8% 8%, #f3e6d9 0, transparent 52%),
