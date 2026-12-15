@@ -143,6 +143,8 @@ export async function databaseRpc<T>(
       : "storage_unavailable";
     throw new StorageError(known, response.status);
   }
+  // Supabase sends an empty 204 for PostgreSQL functions that return void.
+  if (response.status === 204) return undefined as T;
   return response.json() as Promise<T>;
 }
 

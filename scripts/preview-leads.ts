@@ -9,6 +9,12 @@ import { projectTemplates, type AdWeeklyResult, type ProjectKind, type Reporting
 
 const fixturePort = Number(process.env.TEST_FIXTURE_PORT ?? "4317");
 const previewPort = Number(process.env.TEST_PREVIEW_PORT ?? "3000");
+const voidRpcs = new Set([
+  "dashboard_logout",
+  "portal_end_session",
+  "portal_preview_start_session",
+  "portal_preview_end_session",
+]);
 
 async function main() {
   const fixture = await createLeadDatabase();
@@ -173,7 +179,13 @@ async function main() {
         return;
       }
       const name = request.url.slice("/rest/v1/rpc/".length);
-      response.end(JSON.stringify(await fixture.rpc(testConfig, name, parsed)));
+      const result = await fixture.rpc(testConfig, name, parsed);
+      if (voidRpcs.has(name)) {
+        response.removeHeader("Content-Type");
+        response.writeHead(204).end();
+        return;
+      }
+      response.end(JSON.stringify(result));
     } catch (error) {
       response.statusCode = 400;
       response.end(
