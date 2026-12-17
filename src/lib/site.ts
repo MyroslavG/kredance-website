@@ -12,8 +12,8 @@ export const siteConfig = {
 } as const;
 
 export const defaultSocialImage = {
-  url: "/og-image.jpg",
+  url: "/og-image.jpg?v=2",
   width: 1200,
   height: 630,
-  alt: "Kredance — digital solutions that drive growth",
+  alt: "Kredance. Get seen. Get enquiries. Websites and advertising.",
 } as const;
