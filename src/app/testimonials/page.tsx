@@ -3,8 +3,8 @@ import { Testimonials } from "@/components/testimonials";
 
 export const metadata = createPageMetadata({
   path: "/testimonials",
-  title: "Testimonials | Kredance",
-  description: "Hear what our clients have to say about working with Kredance on their digital transformation projects.",
+  title: "Client Testimonials & Project Reviews | Kredance",
+  description: "Read client feedback on Kredance's website development, advertising and digital projects, with links to related work.",
 });
 
 export default function TestimonialsPage() {

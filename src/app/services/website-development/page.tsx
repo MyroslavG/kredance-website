@@ -4,18 +4,18 @@ import { WebsiteBuilderDemo } from "@/components/demos/website-builder-demo";
 
 export const metadata = createPageMetadata({
   path: "/services/website-development",
-  title: "Website Design & Development | Kredance",
+  title: "Custom Website Design & Development for Businesses | Kredance",
   description:
-    "Website design and development around your business, content, and customer journey. Discuss a new website or get three practical improvements for your current site.",
+    "Business website design and development, with mobile-friendly pages, enquiry forms and search setup. Serving Toronto, Ottawa and businesses beyond Ontario.",
 });
 
 export default function WebsiteDevelopmentPage() {
   return (
     <div className="flex-1 bg-white">
       <ServiceDetail
-        title="Website Development"
+        title="Website Design & Development"
         subtitle="Designed around your business. Built for your customers."
-        description="We plan, design, and build a website around your content and the action you want visitors to take. Pages, integrations, and launch support are agreed before work begins."
+        description="We design and develop websites for businesses that need a clearer way to attract customers, explain their services and receive enquiries. From Toronto and Ottawa service businesses to online stores, every project is scoped around your content, audience and next steps."
         primaryCtaLabel="Discuss my website"
         secondaryCta={{
           label: "Get a free website review",
@@ -86,6 +86,12 @@ export default function WebsiteDevelopmentPage() {
           { title: "Tamar Film Website", href: "/portfolio/tamar-film-website", image: "https://www.kredance.com/wp-content/uploads/2025/12/tamarfilm_logo-e1766688086840-495x400.jpg" },
           { title: "Fidan Construction", href: "/portfolio/fidan-construction", image: "https://www.kredance.com/wp-content/uploads/2025/03/fidan1-495x400.png" },
           { title: "ConsoleGroup", href: "/portfolio/consolegroup", image: "https://www.kredance.com/wp-content/uploads/2024/10/ss-495x400.png" },
+        ]}
+        relatedResources={[
+          { title: "Websites for contractors in Ontario", href: "/websites-for-contractors" },
+          { title: "Contractor website checklist", href: "/guides/contractor-website-checklist" },
+          { title: "Plan a website that turns visits into enquiries", href: "/guides/website-enquiry-checklist" },
+          { title: "Website SEO", href: "/services/website-seo" },
         ]}
         demo={<WebsiteBuilderDemo />}
       />

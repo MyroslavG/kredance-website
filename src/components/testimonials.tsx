@@ -20,7 +20,7 @@ export function Testimonials() {
             Trusted by <span className="text-neon-navy">Ambitious</span> Teams
           </h1>
           <p className="mt-6 text-lg text-wild-dove leading-relaxed">
-            Don&apos;t just take our word for it &mdash; here&apos;s what our clients have to say.
+            Hear from the businesses behind our websites, advertising campaigns and other digital projects. Explore the work alongside their feedback.
           </p>
         </motion.div>
 

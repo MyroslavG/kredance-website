@@ -4,18 +4,18 @@ import { SeoAdsDemo } from "@/components/demos/seo-ads-demo";
 
 export const metadata = createPageMetadata({
   path: "/services/google-ads",
-  title: "Google Ads Specialist | Kredance",
+  title: "Google Ads Management for Businesses | Kredance",
   description:
-    "Maximize your advertising ROI with Kredance's Google Ads management. Expert PPC campaigns, keyword research, ad optimization, conversion tracking, and remarketing strategies.",
+    "Google Ads campaign setup and management, with search keyword research, lead tracking and reporting. Discuss how to reach customers searching for your services.",
 });
 
 export default function GoogleAdsPage() {
   return (
     <div className="flex-1 bg-white">
       <ServiceDetail
-        title="Google Ads Specialist"
+        title="Google Ads Management"
         subtitle="Maximize Every Advertising Dollar"
-        description="Stop wasting ad spend on clicks that don't convert. Kredance's certified Google Ads specialists build, manage, and optimize PPC campaigns that deliver measurable results — driving qualified traffic, lowering cost per acquisition, and scaling your revenue predictably."
+        description="We build and manage Google Ads campaigns for businesses looking to reach people searching for their services. We agree on the scope and budget, set up conversion tracking, and review the enquiries and their quality as the campaign runs."
         features={[
           {
             title: "PPC Campaign Management",
@@ -79,6 +79,11 @@ export default function GoogleAdsPage() {
           { title: "Green-Agro", href: "/portfolio/green-agro", image: "https://www.kredance.com/wp-content/uploads/2024/10/greenagr-e1729533961289-495x400.png" },
           { title: "Fidan Construction", href: "/portfolio/fidan-construction", image: "https://www.kredance.com/wp-content/uploads/2025/03/fidan1-495x400.png" },
           { title: "ConsoleGroup", href: "/portfolio/consolegroup", image: "https://www.kredance.com/wp-content/uploads/2024/10/ss-495x400.png" },
+        ]}
+        relatedResources={[
+          { title: "Websites for Ontario contractors", href: "/websites-for-contractors" },
+          { title: "Facebook lead generation", href: "/services/facebook-lead-generation" },
+          { title: "Website enquiry checklist", href: "/guides/website-enquiry-checklist" },
         ]}
         demo={<SeoAdsDemo />}
       />

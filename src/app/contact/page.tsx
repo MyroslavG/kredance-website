@@ -3,8 +3,8 @@ import { Contact } from "@/components/contact";
 
 export const metadata = createPageMetadata({
   path: "/contact",
-  title: "Contact | Kredance",
-  description: "Tell Kredance about your project or request a free website review. We'll reply within one business day.",
+  title: "Contact Kredance — Website & Advertising Enquiries",
+  description: "Discuss a website, Facebook or Google Ads campaign, or request a free website review. Kredance replies within one business day.",
 });
 
 export default function ContactPage() {

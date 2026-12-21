@@ -64,10 +64,30 @@ const routes = [
   "/testimonials",
 ] as const;
 
+// Dates reflect substantive editorial changes to the pages themselves.
+const updatedPages = new Set<string>([
+  "",
+  "/services/website-development",
+  "/services/advertisement-creation",
+  "/services/facebook-lead-generation",
+  "/services/google-ads",
+  "/services/website-seo",
+  "/websites-for-contractors",
+  "/guides",
+  "/guides/website-enquiry-checklist",
+  "/portfolio/skyline-flow",
+  "/portfolio/white-beauty-space",
+]);
+
 export default function sitemap(): MetadataRoute.Sitemap {
   return [
     ...routes,
     ...guides.map(({ path }) => path),
     ...portfolioAdditions.map(({ slug }) => `/portfolio/${slug}`),
-  ].map((route) => ({ url: `${siteConfig.url}${route}` }));
+  ].map((route) => {
+    const lastModified = updatedPages.has(route)
+      ? "2026-12-21"
+      : guides.find(({ path }) => path === route)?.published;
+    return { url: `${siteConfig.url}${route}`, ...(lastModified ? { lastModified } : {}) };
+  });
 }

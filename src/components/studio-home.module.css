@@ -101,6 +101,7 @@
 }
 .offerLink h3 { font-size: clamp(1.45rem, 2.75vw, 2.4rem); font-weight: 670; letter-spacing: -.058em; }
 .offerLink p { max-width: 39ch; margin-top: .45rem; color: var(--studio-muted); line-height: 1.55; }
+.offerResources { display: flex; flex-wrap: wrap; gap: .75rem 1.5rem; margin-top: 1.2rem; color: var(--studio-pink-ink); }
 
 .work {
   width: min(calc(100% - 2 * clamp(.75rem, 2.8vw, 2.25rem)), calc(var(--studio-max) - 2rem));
