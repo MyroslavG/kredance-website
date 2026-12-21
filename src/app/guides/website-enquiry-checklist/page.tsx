@@ -102,6 +102,7 @@ export default function WebsiteEnquiryGuidePage() {
           <dt>Ownership</dt><dd>Who can approve copy, provide assets, and maintain the site?</dd>
         </dl></div>
         <p>Mark unknowns openly. An agency can help shape an offer or organise content, but that work needs to be part of the scope. Bring examples of websites you like and explain what is useful about them: the clarity, the photography, the navigation, or the way a service is explained.</p>
+        <p>Use our <Link href="/guides/website-cost-canada">website cost guide</Link> to estimate the first-year budget before requesting a quote.</p>
       </section>
 
       <section id="learn-after-launch" className={styles.section}>

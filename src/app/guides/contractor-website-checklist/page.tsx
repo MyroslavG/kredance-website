@@ -68,6 +68,7 @@ export default function ContractorWebsiteChecklistPage() {
         <p>Track completed quote requests and keep a record of the enquiries that fit your services and location. If the team runs <Link href="/services/facebook-lead-generation">Facebook lead generation campaigns</Link> alongside the website, compare the source and quality of the enquiries so you can decide what to improve.</p>
         <p>Review the data with the person who answers requests. A relevant enquiry, a booked consultation and a paying customer are separate milestones. Each helps you understand where the next improvement belongs.</p>
         <p>For a more detailed launch plan, see our <Link href="/guides/website-enquiry-checklist">website enquiry checklist</Link> and <Link href="/guides/facebook-lead-handoff-checklist">Facebook campaign handoff checklist</Link>.</p>
+        <p>Budgeting for the project? Our <Link href="/guides/website-cost-canada">Canadian website cost guide</Link> covers the build and ongoing expenses. Our <Link href="/guides/facebook-ads-cost-canada">Facebook Ads budget guide</Link> explains how to plan and measure advertising for a contracting business.</p>
       </section>
     </GuideArticle>
   );

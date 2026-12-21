@@ -1,4 +1,4 @@
-// Keep the public guide catalog small: analytics imports its known route list.
+// Analytics and the sitemap use this catalog as the list of public guides.
 export const guides = [
   {
     slug: "website-enquiry-checklist",
@@ -28,6 +28,26 @@ export const guides = [
     category: "Websites",
     summary: "A practical checklist for plumbers, roofers, HVAC teams and construction businesses planning a website that attracts the right enquiries.",
     outcome: "Leave with a checklist for your next website.",
+    published: "2026-12-21",
+  },
+  {
+    slug: "website-cost-canada",
+    path: "/guides/website-cost-canada",
+    title: "How much does a website cost in Canada?",
+    description: "Compare small-business website design costs in CAD, from a simple site to a custom build. Plan hosting, maintenance and your first-year budget.",
+    category: "Websites",
+    summary: "Understand what a small-business website costs, what changes the price, and what to include in your first-year budget.",
+    outcome: "Leave with a realistic website budget.",
+    published: "2026-12-21",
+  },
+  {
+    slug: "facebook-ads-cost-canada",
+    path: "/guides/facebook-ads-cost-canada",
+    title: "How much do Facebook ads cost in Canada?",
+    description: "Plan a Facebook Ads budget for roofing, plumbing and other contractors. Compare daily spend in CAD, lead costs and the cost to win a customer.",
+    category: "Advertising",
+    summary: "Work out how much to spend on Facebook ads for your contracting business and when a campaign is worth increasing.",
+    outcome: "Leave with a budget and a way to measure it.",
     published: "2026-12-21",
   },
 ] as const;

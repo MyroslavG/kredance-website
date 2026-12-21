@@ -75,6 +75,7 @@ const updatedPages = new Set<string>([
   "/websites-for-contractors",
   "/guides",
   "/guides/website-enquiry-checklist",
+  "/guides/facebook-lead-handoff-checklist",
   "/portfolio/skyline-flow",
   "/portfolio/white-beauty-space",
 ]);

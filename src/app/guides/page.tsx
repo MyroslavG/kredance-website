@@ -7,7 +7,7 @@ import styles from "./guides.module.css";
 
 export const metadata = createPageMetadata({
   title: "Practical Website & Campaign Guides | Kredance",
-  description: "Practical guides for planning a website, improving the enquiry journey, and connecting Facebook campaigns to your team. Start with a clearer project brief.",
+  description: "Practical guides to website costs, Facebook Ads budgets, contractor websites and turning visitors into enquiries. Plan your next project in Canada and beyond.",
   path: "/guides",
 });
 
@@ -32,7 +32,7 @@ export default function GuidesPage() {
       <section className={`${styles.container} ${styles.guideCollection}`} aria-labelledby="guide-list-title">
         <div className={styles.collectionHeading}><h2 id="guide-list-title">Start here.</h2><p>Plan a new website, improve an existing one, or prepare your next campaign.</p></div>
         <div className={styles.guideGrid}>
-          {guides.map((guide, index) => (
+          {[...guides].reverse().map((guide, index) => (
             <Link href={guide.path} key={guide.slug} className={styles.guideCard}>
               <div className={styles.cardTop}><span className={styles.eyebrow}>{guide.category}</span><span className={styles.cardNumber} aria-hidden="true">0{index + 1}</span></div>
               <h3>{guide.title}</h3>

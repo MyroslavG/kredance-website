@@ -194,7 +194,7 @@ export default function ContractorsPage() {
               We also built a <Link href="/portfolio/skyline-flow" className="font-medium text-neon-navy underline underline-offset-4">website for a Toronto plumbing business</Link>, with service information and a request form for customers.
             </p>
             <p className="mt-5 text-sm leading-relaxed text-nebulosity/75">
-              Planning a new site? Start with our <Link href="/guides/contractor-website-checklist" className="font-medium text-neon-navy underline underline-offset-4">contractor website checklist</Link>. If you&apos;re also looking to attract enquiries through ads, explore <Link href="/services/facebook-lead-generation" className="font-medium text-neon-navy underline underline-offset-4">Facebook lead generation</Link>.
+              Planning a new site? Start with our <Link href="/guides/contractor-website-checklist" className="font-medium text-neon-navy underline underline-offset-4">contractor website checklist</Link> and <Link href="/guides/website-cost-canada" className="font-medium text-neon-navy underline underline-offset-4">website cost guide</Link>. If you&apos;re also looking to attract enquiries through ads, explore <Link href="/services/facebook-lead-generation" className="font-medium text-neon-navy underline underline-offset-4">Facebook lead generation</Link>.
             </p>
           </div>
         </div>
