@@ -50,6 +50,16 @@ export const guides = [
     outcome: "Leave with a budget and a way to measure it.",
     published: "2026-12-21",
   },
+  {
+    slug: "facebook-ads-budget-calculator",
+    path: "/guides/facebook-ads-budget-calculator",
+    title: "Facebook Ads budget calculator",
+    description: "Estimate your 30-day Facebook Ads budget in CAD. Calculate lead volume, paying customers, daily spend and customer acquisition cost using your own assumptions.",
+    category: "Advertising",
+    summary: "Start with your advertising budget or customer goal, then see the projected enquiries, ad spend and cost per customer.",
+    outcome: "Calculate a 30-day campaign scenario.",
+    published: "2026-12-21",
+  },
 ] as const;
 
 export type Guide = (typeof guides)[number];

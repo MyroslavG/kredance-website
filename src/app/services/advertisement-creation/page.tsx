@@ -74,6 +74,8 @@ export default function AdvertisementCreationPage() {
           { title: "Skyline Flow Website & Ads", href: "/portfolio/skyline-flow" },
         ]}
         relatedResources={[
+          { title: "Facebook Ads for roofing companies", href: "/services/roofing-facebook-ads" },
+          { title: "Calculate a Facebook Ads budget", href: "/guides/facebook-ads-budget-calculator#calculator" },
           { title: "How much do Facebook ads cost in Canada?", href: "/guides/facebook-ads-cost-canada" },
           { title: "Facebook lead generation for service businesses", href: "/services/facebook-lead-generation" },
           { title: "Google Ads campaign management", href: "/services/google-ads" },

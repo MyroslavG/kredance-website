@@ -15,7 +15,7 @@ export default function RoofingLeadGenerationPage() {
       <section className={styles.hero}><div className={styles.container + " " + styles.heroGrid}>
         <div><h1>From a roofing ad<br />to a real<br /><em>conversation.</em></h1>
           <p className={styles.intro}>A Facebook campaign, a short enquiry form, and a direct handoff to the business owner. Built and tested as one connected experience.</p>
-          <div className={styles.actions}><Link href="/services/facebook-lead-generation#campaign-review" className={styles.primaryButton}>Plan a campaign like this <ArrowRight size={17} aria-hidden="true" /></Link></div>
+          <div className={styles.actions}><Link href="/services/roofing-facebook-ads#campaign-review" className={styles.primaryButton} data-track="service_click" data-service="facebook-lead-generation">Plan a roofing campaign like this <ArrowRight size={17} aria-hidden="true" /></Link><Link href="/guides/facebook-ads-budget-calculator#calculator" className={styles.textLink}>Calculate your ad budget <ArrowRight size={16} aria-hidden="true" /></Link></div>
         </div><div id="the-ad" className="scroll-mt-24"><CampaignHandoff /></div>
       </div></section>
       <section className={styles.section}><div className={styles.container}>
