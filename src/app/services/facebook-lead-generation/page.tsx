@@ -7,7 +7,7 @@ import { LeadFlow, LeadGenerationCta, CampaignHandoff } from "@/components/lead-
 import { CampaignReviewForm } from "@/components/campaign-review-form";
 import styles from "@/components/lead-generation.module.css";
 
-const description = "Facebook lead campaigns for service businesses. Reach potential customers, ask useful questions, and deliver enquiries to your team. Get a free campaign review.";
+const description = "Facebook lead generation and Meta Ads management for contractors and service businesses. Connect your ad, enquiry form and follow-up. Get a free campaign review.";
 export const metadata = createPageMetadata({
   title: "Facebook Lead Generation for Service Businesses | Kredance", description,
   path: "/services/facebook-lead-generation",
@@ -31,7 +31,7 @@ export default function FacebookLeadGenerationPage() {
         <div className={styles.container}><div className={styles.conversionGrid}>
           <div>
             <h1>Facebook ads<br />that start<br /><em>conversations.</em></h1>
-            <p className={styles.intro}>We help service businesses attract customer enquiries and get the details straight to the people who can respond.</p>
+            <p className={styles.intro}>We build Facebook lead generation campaigns for contractors and service businesses in Ontario and beyond. Reach people who need your service and get enquiries straight to your team.</p>
             <ul className={styles.heroBenefits}>
               <li><Check size={17} aria-hidden="true" />Reach people who need your service</li>
               <li><Check size={17} aria-hidden="true" />Ask the questions that help you qualify them</li>
@@ -54,6 +54,8 @@ export default function FacebookLeadGenerationPage() {
           <p className={styles.bodyText}>We connected a Facebook campaign to an Instant Form and automatic notifications. The owner receives contact and project details together, ready to follow up.</p>
           <p className={styles.bodyText}>We checked the complete journey with sample submissions before handoff.</p>
           <Link href="/portfolio/roofing-lead-generation" className={styles.textLink}>Read the case study <ArrowRight size={17} aria-hidden="true" /></Link>
+          <p className={styles.bodyText}>If customers need to explore your services first, our <Link className={styles.textLink} href="/websites-for-contractors">contractor website service</Link> can help connect the landing page and request a quote.</p>
+          <Link href="/guides/facebook-lead-handoff-checklist" className={styles.textLink}>Plan your campaign with our handoff checklist <ArrowRight size={17} aria-hidden="true" /></Link>
         </div><CampaignHandoff />
       </div></section>
       <section className={styles.section + " " + styles.faq}><div className={styles.container + " " + styles.scope}>

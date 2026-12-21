@@ -10,7 +10,7 @@ export function Hero() {
           <h1 id="home-title" className="studio-home-title">
             Get seen.<br /><span>Get <em>enquiries.</em></span>
           </h1>
-          <p>We design websites and run advertising that help businesses get noticed and give customers a clear way to reach out.</p>
+          <p>We design websites and run Facebook and Google Ads to help businesses get noticed and turn interest into real enquiries.</p>
           <div className={styles.actions}>
             <Link href="/contact" data-placement="hero" className="studio-button">
               Start a project

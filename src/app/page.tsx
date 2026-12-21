@@ -6,13 +6,13 @@ import Link from "next/link";
 import { ArrowUpRight, PanelsTopLeft, Megaphone } from "lucide-react";
 import styles from "@/components/studio-home.module.css";
 
-const title = "Kredance | Creative Websites & Advertising";
+const title = "Website Design & Digital Advertising | Kredance";
 
 export const metadata = createPageMetadata({
   path: "/",
   title,
   description:
-    "Websites that make an impression. Campaigns that start conversations. Kredance designs websites and creates advertising to help your business get noticed.",
+    "Custom website design, Facebook lead generation and Google Ads for businesses. Explore our work or request a free website or campaign review.",
 });
 
 export default function Home() {
@@ -40,6 +40,10 @@ export default function Home() {
                 <p>Creative and campaigns built around the inquiries you actually want to receive.</p>
               </div>
             </Link>
+          </div>
+          <div className={styles.offerResources}>
+            <Link href="/websites-for-contractors" className={styles.textLink}>Websites for contractors <ArrowUpRight size={15} aria-hidden="true" /></Link>
+            <Link href="/services/facebook-lead-generation" className={styles.textLink}>Facebook lead generation <ArrowUpRight size={15} aria-hidden="true" /></Link>
           </div>
         </div>
       </section>

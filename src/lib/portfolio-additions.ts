@@ -9,11 +9,14 @@ export const portfolioAdditions = [
     sections: [
       { heading: "Project Overview", content: "Skyline Flow provides residential, renovation and condo plumbing services across Toronto and the Greater Toronto Area. Kredance's work covers the business website and advertising." },
       { heading: "Website Experience", content: "The website introduces plumbing services, bathroom renovations, radiant floor heating and diagnostic work. Service information, contact options and a service request form help visitors describe their project and get in touch." },
+      { heading: "A Website Built for Plumbing Enquiries", content: "The site gives customers a place to check whether Skyline Flow handles their type of plumbing work, learn about the services and start a request. For a homeowner considering a renovation or a repair, the service pages and contact form provide a way to share the first project details with the team." },
     ],
     liveUrl: "https://skylineflow.ca/",
     liveLinkLabel: "Visit Live Site",
     relatedServices: [
       { title: "Website Development", href: "/services/website-development" },
+      { title: "Websites for Ontario Contractors", href: "/websites-for-contractors" },
+      { title: "Contractor Website Checklist", href: "/guides/contractor-website-checklist" },
       { title: "Advertisement Creation", href: "/services/advertisement-creation" },
     ],
   },
@@ -103,6 +106,7 @@ export const portfolioAdditions = [
     sections: [
       { heading: "Project Overview", content: "Kredance's work for White Beauty Space covers a website redesign and SEO. The Ottawa salon's website introduces its beauty services, team and location, with links to online appointment booking." },
       { heading: "Service Information", content: "Visitors can explore manicure, pedicure and laser hair removal services, read practical information and frequently asked questions, and find the salon's contact and booking details." },
+      { heading: "Connecting Service Research with Booking", content: "The site combines practical service information with the salon's location and booking links. A customer researching a treatment can review the relevant service details, find answers to common questions and choose the next step. The redesign and SEO scope focused on presenting those pages clearly." },
     ],
     liveUrl: "https://www.whitebeautyspace.ca/",
     liveLinkLabel: "Visit Live Site",

@@ -60,6 +60,7 @@ export default function WebsiteEnquiryGuidePage() {
         <p>Match the proof to the question. A buyer commissioning a website may want to see how services and contact information are organised. Someone commissioning a campaign may need to understand the creative and the enquiry journey. A testimonial can add the client’s perspective when you have permission to use it.</p>
         <div className={styles.example}><p className={styles.eyebrow}>In practice / Fidan Construction</p><p>Our <Link href="/portfolio/fidan-construction">Fidan Construction project</Link> brings website development, SEO, and Google Ads into one project story. The site organises the company’s services, projects, and contact information. That is a useful example of connecting a broad service offer to a navigable website.</p></div>
         <p>Separate what you delivered from what you measured. If you have reliable evidence of a business result, explain its context. If you do not, show the work itself and the problem it was designed to address. Specific, accurate detail is enough to make a case study useful.</p>
+        <p>If you run a plumbing, roofing, construction or other home service business, our <Link href="/guides/contractor-website-checklist">contractor website checklist</Link> includes practical questions about service areas, quote requests and project photos.</p>
       </section>
 
       <section id="make-contact-easy" className={styles.section}>

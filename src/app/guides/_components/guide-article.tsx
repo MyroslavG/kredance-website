@@ -37,6 +37,7 @@ type GuideArticleProps = {
 export function GuideArticle({ guide, intro, takeaway, contents, children, cta }: GuideArticleProps) {
   const url = `${siteConfig.url}${guide.path}`;
   const related = guides.find(({ slug }) => slug !== guide.slug)!;
+  const publishedDate = new Intl.DateTimeFormat("en-GB", { dateStyle: "long", timeZone: "UTC" }).format(new Date(guide.published));
   const schemas = [
     {
       "@context": "https://schema.org",
@@ -70,7 +71,7 @@ export function GuideArticle({ guide, intro, takeaway, contents, children, cta }
           <Link href="/guides" className={styles.backLink}><ArrowLeft size={15} aria-hidden="true" /> All guides</Link>
           <h1>{guide.title}</h1>
           <p className={styles.articleIntro}>{intro}</p>
-          <div className={styles.byline}><span>By Kredance</span><span aria-hidden="true">·</span><time dateTime={guide.published}>21 October 2026</time></div>
+          <div className={styles.byline}><span>By Kredance</span><span aria-hidden="true">·</span><time dateTime={guide.published}>{publishedDate}</time></div>
         </div>
       </header>
 

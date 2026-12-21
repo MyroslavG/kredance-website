@@ -4,9 +4,9 @@ import { SeoAdsDemo } from "@/components/demos/seo-ads-demo";
 
 export const metadata = createPageMetadata({
   path: "/services/website-seo",
-  title: "Website SEO | Kredance",
+  title: "Website SEO & Search Visibility Services | Kredance",
   description:
-    "Data-driven SEO services from Kredance - on-page optimization, technical SEO, link building, keyword strategy, analytics, and local SEO to grow your organic traffic.",
+    "Improve website search visibility with technical SEO, on-page content, Google Search Console and conversion tracking. Start with a website review.",
 });
 
 export default function WebsiteSeoPage() {
@@ -15,7 +15,7 @@ export default function WebsiteSeoPage() {
       <ServiceDetail
         title="Website SEO"
         subtitle="Rank Higher, Drive More Organic Traffic"
-        description="Kredance's SEO services go far beyond keyword stuffing. We combine technical expertise, content strategy, and data analysis to build sustainable organic growth - helping your site rank for the terms that actually drive revenue, not just vanity metrics."
+        description="We improve how businesses are found through search, starting with indexing, page content, internal links, and search performance. We use Google Search Console and analytics to identify useful improvements and measure enquiries over time."
         features={[
           {
             title: "On-Page Optimization",
@@ -75,12 +75,18 @@ export default function WebsiteSeoPage() {
           },
         ]}
         relatedProjects={[
+          { title: "White Beauty Space Website & SEO", href: "/portfolio/white-beauty-space" },
           { title: "CFMoto Kyiv", href: "/portfolio/cfmoto-kyiv", image: "https://www.kredance.com/wp-content/uploads/2026/02/cfmoto-495x400.jpg" },
           { title: "Tamar Film Website", href: "/portfolio/tamar-film-website", image: "https://www.kredance.com/wp-content/uploads/2025/12/tamarfilm_logo-e1766688086840-495x400.jpg" },
           { title: "ConsoleGroup", href: "/portfolio/consolegroup", image: "https://www.kredance.com/wp-content/uploads/2024/10/ss-495x400.png" },
           { title: "Beauty Stories", href: "/portfolio/beauty-stories", image: "https://www.kredance.com/wp-content/uploads/2026/01/logo-e1768229610282-495x400.jpg" },
           { title: "Talent Connect", href: "/portfolio/talent-connect", image: "https://www.kredance.com/wp-content/uploads/2024/10/screencapture-talent-connect-pro-en-2024-10-08-15_14_17-e1728389780496-495x400.png" },
           { title: "Green-Agro", href: "/portfolio/green-agro", image: "https://www.kredance.com/wp-content/uploads/2024/10/greenagr-e1729533961289-495x400.png" },
+        ]}
+        relatedResources={[
+          { title: "Custom website design and development", href: "/services/website-development" },
+          { title: "Websites for contractors", href: "/websites-for-contractors" },
+          { title: "Contractor website checklist", href: "/guides/contractor-website-checklist" },
         ]}
         demo={<SeoAdsDemo />}
       />

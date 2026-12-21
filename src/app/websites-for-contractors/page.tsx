@@ -15,9 +15,9 @@ import {
 
 export const metadata = createPageMetadata({
   path: "/websites-for-contractors",
-  title: "Websites for Ottawa Contractors | Kredance",
+  title: "Website Design for Ontario Contractors | Kredance",
   description:
-    "Make it easier for customers to request a quote. Kredance builds websites for Ottawa contractors. Get a free review with three practical improvements.",
+    "Website design for contractors in Toronto, Ottawa and Ontario. Show your services, project work and quote request form. Get a free website review.",
 });
 
 const included = [
@@ -42,9 +42,9 @@ export default function ContractorsPage() {
               <span className="text-[#ffabd3]">Your website should, too.</span>
             </h1>
             <p className="mt-7 max-w-xl text-lg leading-relaxed text-sunset/80">
-              We build websites for Ottawa contractors and home service
-              businesses, making it easier for homeowners to see what you do,
-              trust your business, and request a quote.
+              We design websites for contractors and home service businesses in Toronto,
+              Ottawa and across Ontario. Help homeowners find your services,
+              see your work and request a quote.
             </p>
             <div className="mt-9 flex flex-wrap items-center gap-6">
               <ReviewCTA
@@ -190,6 +190,12 @@ export default function ContractorsPage() {
               Explore the project
               <ArrowUpRight className="h-4 w-4" aria-hidden="true" />
             </Link>
+            <p className="mt-5 leading-relaxed text-nebulosity/75">
+              We also built a <Link href="/portfolio/skyline-flow" className="font-medium text-neon-navy underline underline-offset-4">website for a Toronto plumbing business</Link>, with service information and a request form for customers.
+            </p>
+            <p className="mt-5 text-sm leading-relaxed text-nebulosity/75">
+              Planning a new site? Start with our <Link href="/guides/contractor-website-checklist" className="font-medium text-neon-navy underline underline-offset-4">contractor website checklist</Link>. If you&apos;re also looking to attract enquiries through ads, explore <Link href="/services/facebook-lead-generation" className="font-medium text-neon-navy underline underline-offset-4">Facebook lead generation</Link>.
+            </p>
           </div>
         </div>
       </section>

@@ -8,6 +8,7 @@ import { cleanService } from "@/lib/engagement/shared";
 import { testimonials } from "@/lib/testimonials";
 import { ArrowRight, CheckCircle } from "lucide-react";
 import { BreadcrumbJsonLd } from "@/components/breadcrumb-json-ld";
+import { siteConfig } from "@/lib/site";
 
 interface Feature {
   title: string;
@@ -33,6 +34,7 @@ interface ServiceDetailProps {
   features: Feature[];
   process: ProcessStep[];
   relatedProjects?: RelatedProject[];
+  relatedResources?: { title: string; href: string }[];
   demo?: React.ReactNode;
   primaryCtaLabel?: string;
   secondaryCta?: { label: string; href: string };
@@ -44,11 +46,13 @@ export function ServiceDetail({
   features,
   process,
   relatedProjects,
+  relatedResources,
   demo,
   primaryCtaLabel,
   secondaryCta,
 }: ServiceDetailProps) {
-  const service = cleanService(usePathname().split("/").at(-1));
+  const pathname = usePathname();
+  const service = cleanService(pathname.split("/").at(-1));
   const contactHref = `/contact?service=${service}#inquiry-form`;
   const proofName: Record<string, string> = {
     "website-development": "Volodymyr",
@@ -68,6 +72,14 @@ export function ServiceDetail({
         sectionPath="/services"
         currentName={title}
       />
+      <script type="application/ld+json" dangerouslySetInnerHTML={{ __html: JSON.stringify({
+        "@context": "https://schema.org",
+        "@type": "Service",
+        name: title,
+        description,
+        url: `${siteConfig.url}${pathname}`,
+        provider: { "@id": `${siteConfig.url}/#organization` },
+      }).replace(/</g, "\\u003c") }} />
       <section className="editorial-band relative overflow-hidden pb-16 pt-28 sm:pb-24 sm:pt-36">
         <div className="relative z-10 mx-auto max-w-7xl px-6 lg:px-8">
           <motion.div
@@ -263,6 +275,21 @@ export function ServiceDetail({
                     <ArrowRight className="h-4 w-4 text-wild-dove group-hover:text-neon-navy group-hover:translate-x-1 transition-all" />
                   </Link>
                 </motion.div>
+              ))}
+            </div>
+          </div>
+        </section>
+      )}
+
+      {relatedResources && relatedResources.length > 0 && (
+        <section className="bg-white px-6 pb-12 pt-4 lg:px-8" aria-labelledby="related-resources-heading">
+          <div className="mx-auto max-w-7xl">
+            <h2 id="related-resources-heading" className="mb-5 text-xl font-semibold text-neon-navy">More ways to plan your project</h2>
+            <div className="flex flex-wrap gap-3">
+              {relatedResources.map((resource) => (
+                <Link key={resource.href} href={resource.href} className="inline-flex items-center gap-2 rounded-full border border-neon-navy/15 px-4 py-2 text-sm font-medium text-neon-navy hover:bg-sunset/40">
+                  {resource.title}<ArrowRight className="h-4 w-4" aria-hidden="true" />
+                </Link>
               ))}
             </div>
           </div>

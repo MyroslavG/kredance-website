@@ -30,7 +30,7 @@ export default function GuidesPage() {
         </div>
       </header>
       <section className={`${styles.container} ${styles.guideCollection}`} aria-labelledby="guide-list-title">
-        <div className={styles.collectionHeading}><h2 id="guide-list-title">Start here.</h2><p>Two guides. Useful questions. A practical next step.</p></div>
+        <div className={styles.collectionHeading}><h2 id="guide-list-title">Start here.</h2><p>Plan a new website, improve an existing one, or prepare your next campaign.</p></div>
         <div className={styles.guideGrid}>
           {guides.map((guide, index) => (
             <Link href={guide.path} key={guide.slug} className={styles.guideCard}>

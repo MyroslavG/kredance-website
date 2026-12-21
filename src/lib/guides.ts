@@ -20,6 +20,16 @@ export const guides = [
     outcome: "Leave with a campaign handoff checklist.",
     published: "2026-10-21",
   },
+  {
+    slug: "contractor-website-checklist",
+    path: "/guides/contractor-website-checklist",
+    title: "Contractor website design: an Ontario business checklist",
+    description: "Plan a contractor website with clear service areas, project photos, mobile quote requests, search visibility and enquiry tracking. Examples from Toronto and Ottawa projects.",
+    category: "Websites",
+    summary: "A practical checklist for plumbers, roofers, HVAC teams and construction businesses planning a website that attracts the right enquiries.",
+    outcome: "Leave with a checklist for your next website.",
+    published: "2026-12-21",
+  },
 ] as const;
 
 export type Guide = (typeof guides)[number];

@@ -170,6 +170,8 @@ export function WebsiteBuilderDemo() {
                   <button
                     key={t.name}
                     onClick={() => setThemeIndex(i)}
+                    aria-label={`${t.name} theme`}
+                    aria-pressed={themeIndex === i}
                     className={`flex items-center gap-1.5 px-3 py-2 rounded-lg border text-xs font-medium transition-all ${
                       themeIndex === i
                         ? "border-neon-navy bg-neon-navy/5 text-neon-navy"

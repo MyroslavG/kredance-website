@@ -3,18 +3,18 @@ import { ServiceDetail } from "@/components/service-detail";
 
 export const metadata = createPageMetadata({
   path: "/services/advertisement-creation",
-  title: "Advertising — Facebook, Google Ads & Creative | Kredance",
+  title: "Digital Advertising — Facebook & Google Ads | Kredance",
   description:
-    "Facebook lead campaigns, Google Ads, and ad creative built around your offer. Explore our work and discuss your campaign with Kredance.",
+    "Facebook and Google Ads management for businesses, with campaign creative, enquiry forms and conversion tracking. Discuss a campaign with Kredance.",
 });
 
 export default function AdvertisementCreationPage() {
   return (
     <div className="flex-1 bg-white">
       <ServiceDetail
-        title="Advertising"
+        title="Digital Advertising"
         subtitle="The right message. A clear next step."
-        description="Facebook lead campaigns, Google Ads, and creative made around your offer. We connect the ad to a clear next step, whether that’s an enquiry form or your website."
+        description="We plan and manage Facebook and Google Ads for businesses that want more relevant customer enquiries. From construction and home services to beauty and other service businesses, we connect the campaign, creative and enquiry process around your offer."
         primaryCtaLabel="Discuss my campaign"
         secondaryCta={{
           label: "See a campaign we built",
@@ -72,6 +72,12 @@ export default function AdvertisementCreationPage() {
           { title: "Roofing Lead Generation", href: "/portfolio/roofing-lead-generation", image: "/images/lead-generation-flow.svg" },
           { title: "Fidan Construction — Website & Google Ads", href: "/portfolio/fidan-construction" },
           { title: "Skyline Flow Website & Ads", href: "/portfolio/skyline-flow" },
+        ]}
+        relatedResources={[
+          { title: "Facebook lead generation for service businesses", href: "/services/facebook-lead-generation" },
+          { title: "Google Ads campaign management", href: "/services/google-ads" },
+          { title: "Facebook campaign handoff checklist", href: "/guides/facebook-lead-handoff-checklist" },
+          { title: "Websites for contractors", href: "/websites-for-contractors" },
         ]}
       />
     </div>
