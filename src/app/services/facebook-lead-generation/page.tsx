@@ -56,6 +56,7 @@ export default function FacebookLeadGenerationPage() {
           <Link href="/portfolio/roofing-lead-generation" className={styles.textLink}>Read the case study <ArrowRight size={17} aria-hidden="true" /></Link>
           <p className={styles.bodyText}>If customers need to explore your services first, our <Link className={styles.textLink} href="/websites-for-contractors">contractor website service</Link> can help connect the landing page and request a quote.</p>
           <Link href="/guides/facebook-lead-handoff-checklist" className={styles.textLink}>Plan your campaign with our handoff checklist <ArrowRight size={17} aria-hidden="true" /></Link>
+          <p className={styles.bodyText}>Working out your first campaign budget? Our <Link className={styles.textLink} href="/guides/facebook-ads-cost-canada">Facebook Ads cost guide</Link> includes test budgets and a worked cost-per-lead example in CAD.</p>
         </div><CampaignHandoff />
       </div></section>
       <section className={styles.section + " " + styles.faq}><div className={styles.container + " " + styles.scope}>

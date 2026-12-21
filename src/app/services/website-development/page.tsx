@@ -88,6 +88,7 @@ export default function WebsiteDevelopmentPage() {
           { title: "ConsoleGroup", href: "/portfolio/consolegroup", image: "https://www.kredance.com/wp-content/uploads/2024/10/ss-495x400.png" },
         ]}
         relatedResources={[
+          { title: "How much does a website cost in Canada?", href: "/guides/website-cost-canada" },
           { title: "Websites for contractors in Ontario", href: "/websites-for-contractors" },
           { title: "Contractor website checklist", href: "/guides/contractor-website-checklist" },
           { title: "Plan a website that turns visits into enquiries", href: "/guides/website-enquiry-checklist" },

@@ -74,6 +74,7 @@ export default function AdvertisementCreationPage() {
           { title: "Skyline Flow Website & Ads", href: "/portfolio/skyline-flow" },
         ]}
         relatedResources={[
+          { title: "How much do Facebook ads cost in Canada?", href: "/guides/facebook-ads-cost-canada" },
           { title: "Facebook lead generation for service businesses", href: "/services/facebook-lead-generation" },
           { title: "Google Ads campaign management", href: "/services/google-ads" },
           { title: "Facebook campaign handoff checklist", href: "/guides/facebook-lead-handoff-checklist" },
