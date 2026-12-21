@@ -54,9 +54,10 @@ export default function FacebookLeadGenerationPage() {
           <p className={styles.bodyText}>We connected a Facebook campaign to an Instant Form and automatic notifications. The owner receives contact and project details together, ready to follow up.</p>
           <p className={styles.bodyText}>We checked the complete journey with sample submissions before handoff.</p>
           <Link href="/portfolio/roofing-lead-generation" className={styles.textLink}>Read the case study <ArrowRight size={17} aria-hidden="true" /></Link>
+          <p className={styles.bodyText}>Run a roofing business? See our <Link className={styles.textLink} href="/services/roofing-facebook-ads" data-track="service_click" data-service="facebook-lead-generation">Facebook Ads service for roofers</Link>, including estimate requests and campaign planning for roofing contractors.</p>
           <p className={styles.bodyText}>If customers need to explore your services first, our <Link className={styles.textLink} href="/websites-for-contractors">contractor website service</Link> can help connect the landing page and request a quote.</p>
           <Link href="/guides/facebook-lead-handoff-checklist" className={styles.textLink}>Plan your campaign with our handoff checklist <ArrowRight size={17} aria-hidden="true" /></Link>
-          <p className={styles.bodyText}>Working out your first campaign budget? Our <Link className={styles.textLink} href="/guides/facebook-ads-cost-canada">Facebook Ads cost guide</Link> includes test budgets and a worked cost-per-lead example in CAD.</p>
+          <p className={styles.bodyText}>Working out your first campaign budget? Our <Link className={styles.textLink} href="/guides/facebook-ads-cost-canada">Facebook Ads cost guide</Link> includes test budgets in CAD, and the <Link className={styles.textLink} href="/guides/facebook-ads-budget-calculator#calculator">interactive budget calculator</Link> lets you estimate your own scenario.</p>
         </div><CampaignHandoff />
       </div></section>
       <section className={styles.section + " " + styles.faq}><div className={styles.container + " " + styles.scope}>

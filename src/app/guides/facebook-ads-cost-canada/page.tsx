@@ -41,6 +41,10 @@ export default function FacebookAdsCostCanadaPage() {
         <p>Actual costs are determined through Meta’s advertising auction. Daily budgets are averages and spending can vary by day. A lifetime budget lets you plan spending across a scheduled campaign period. Check the account currency, taxes, schedule and available controls before launching. <a href="https://www.facebook.com/business/help/214319341922580">Meta’s advertising budget guidance</a>.</p>
         <p>If you have a limited budget, resist spreading it across different trades, cities and offers at once. Concentrate the test on an audience and service you can realistically serve.</p>
         <p>Need help choosing an offer and starting budget? <Link href="/services/facebook-lead-generation#campaign-review">Request a free campaign review.</Link></p>
+        <div className={styles.example}>
+          <h3>Try your own advertising budget</h3>
+          <p>Use the <Link href="/guides/facebook-ads-budget-calculator#calculator">interactive Facebook Ads budget calculator</Link> to start with a monthly spend or customer goal and calculate enquiries, ad spend and acquisition cost in CAD.</p>
+        </div>
       </section>
 
       <section id="campaign-cost" className={styles.section}>
@@ -75,7 +79,7 @@ export default function FacebookAdsCostCanadaPage() {
         <h2>Facebook ads for roofers, plumbers and other contractors</h2>
         <p>One budget will suit a different mix of work depending on what your business sells. Choose the service that has demand, sufficient margin and room in the schedule.</p>
         <ul>
-          <li><strong>Roofing.</strong> Consider an inspection or roof replacement estimate, with genuine project photos or short videos and questions about the property’s location and work needed.</li>
+          <li><strong>Roofing.</strong> Consider an inspection or roof replacement estimate, with genuine project photos or short videos and questions about the property’s location and work needed. See our <Link href="/services/roofing-facebook-ads">Facebook Ads service for roofing companies</Link>.</li>
           <li><strong>Plumbing.</strong> Promote a specific service such as a bathroom renovation or an installation. Include the service area. Emergency work may also benefit from a search campaign that reaches people already looking for immediate help.</li>
           <li><strong>Renovation and HVAC.</strong> Advertise the project type you want to book and ask about timing, location and relevant job details.</li>
         </ul>

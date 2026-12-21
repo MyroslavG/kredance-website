@@ -7,11 +7,13 @@
         "http://localhost:4173/",
         "http://localhost:4173/services/website-development",
         "http://localhost:4173/services/facebook-lead-generation",
+        "http://localhost:4173/services/roofing-facebook-ads",
         "http://localhost:4173/portfolio/roofing-lead-generation",
         "http://localhost:4173/portfolio",
         "http://localhost:4173/websites-for-contractors",
         "http://localhost:4173/guides",
-        "http://localhost:4173/guides/website-enquiry-checklist"
+        "http://localhost:4173/guides/website-enquiry-checklist",
+        "http://localhost:4173/guides/facebook-ads-budget-calculator"
       ],
       "numberOfRuns": 1,
       "settings": {
@@ -34,7 +36,7 @@
           }
         },
         {
-          "matchingUrlPattern": "(services/website-development|services/facebook-lead-generation|portfolio/roofing-lead-generation|portfolio|websites-for-contractors|guides|guides/website-enquiry-checklist)$",
+          "matchingUrlPattern": "(services/website-development|services/facebook-lead-generation|services/roofing-facebook-ads|portfolio/roofing-lead-generation|portfolio|websites-for-contractors|guides|guides/website-enquiry-checklist|guides/facebook-ads-budget-calculator)$",
           "assertions": {
             "categories:performance": ["error", { "minScore": 0.6 }]
           }

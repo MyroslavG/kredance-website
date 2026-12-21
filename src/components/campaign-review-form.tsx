@@ -5,10 +5,10 @@ import { trackSite } from "@/lib/engagement/client";
 import { useLeadForm } from "@/lib/leads/use-lead-form";
 import styles from "./lead-generation.module.css";
 const service = "facebook-lead-generation";
-export function CampaignReviewForm() {
+export function CampaignReviewForm({ subject = "Free Facebook campaign review" }: { subject?: string }) {
   const started = useRef(false);
   const { submit, onInput, status, error } = useLeadForm({
-    kind: "contact", service, subject: "Free Facebook campaign review",
+    kind: "contact", service, subject,
     placement: "hero", location: "campaign",
   });
   return (

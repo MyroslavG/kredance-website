@@ -14,11 +14,12 @@ test.beforeEach(async ({ page, request }) => {
 
 const publicForms = [
   { path: "/services/facebook-lead-generation", form: "Request a free campaign review", website: false, details: "message", success: "Your request is in." },
+  { path: "/services/roofing-facebook-ads", form: "Request a free campaign review", website: false, details: "message", success: "Your request is in.", subject: "Free roofing Facebook campaign review" },
   { path: "/contact", form: "Project inquiry", website: false, details: "message", success: "Your message is in." },
   { path: "/contact?intent=review", form: "Request a website review", website: true, details: "message", success: "Your review request is in." },
   { path: "/websites-for-contractors", form: "Request a free website review", website: true, details: "problem", success: "Your review request is in." },
 ];
-for (const item of publicForms) test(`${item.form}: required fields, saved enquiry and captured notification`, async ({ page, request }) => {
+for (const item of publicForms) test(`${item.subject ?? item.form}: required fields, saved enquiry and captured notification`, async ({ page, request }) => {
   await page.goto(item.path + (item.path.includes("?") ? "&" : "?") + "utm_source=browser-test&utm_campaign=workflow");
   const form = page.getByRole("form", { name: item.form, exact: true });
   const submit = form.getByRole("button", { name: /send|get my|request/i });
@@ -34,7 +35,40 @@ for (const item of publicForms) test(`${item.form}: required fields, saved enqui
   const saved = await state(request);
   expect(saved.leads).toHaveLength(1); expect(saved.emails).toHaveLength(1);
   expect(saved.leads[0].attribution.utm.utm_source).toBe("browser-test");
+  if (item.subject) {
+    expect(saved.leads[0].subject).toBe(item.subject);
+    expect(saved.leads[0].attribution.landingPath).toBe(item.path);
+  }
   expect(saved.siteEvents.filter((event: { event_name: string }) => event.event_name === "lead_saved")).toHaveLength(1);
+  expect(await page.evaluate(() => document.documentElement.scrollWidth <= document.documentElement.clientWidth)).toBe(true);
+});
+
+test("roofing budget calculator updates spend and goal estimates without submitting an enquiry", async ({ page, request }) => {
+  await page.goto("/services/roofing-facebook-ads");
+  await page.getByRole("button", { name: "Essential only" }).click();
+  await page.getByRole("link", { name: "Calculate your ad budget" }).click();
+  await expect(page).toHaveURL(/\/guides\/facebook-ads-budget-calculator#calculator$/);
+
+  const valueFor = (label: string) => page.getByText(label, { exact: true }).locator("..").locator("dd");
+  await expect(valueFor("Total campaign budget")).toHaveText("$800");
+  await expect(valueFor("Estimated enquiries")).toHaveText("20");
+  await page.getByLabel("Monthly ad spend (CAD)", { exact: true }).fill("900");
+  await expect(valueFor("Estimated paying customers")).toHaveText("3");
+  await expect(valueFor("Cost per acquired customer")).toHaveText("$366.67");
+
+  await page.getByRole("button", { name: "Start with a goal" }).click();
+  await page.getByLabel("Enquiry-to-customer rate (%)", { exact: true }).fill("15");
+  await expect(valueFor("Enquiries to aim for")).toHaveText("14");
+  await expect(valueFor("Required ad spend")).toHaveText("$420");
+  await expect(valueFor("Total campaign budget")).toHaveText("$620");
+
+  const cost = page.getByLabel("Estimated cost per lead (CAD)", { exact: true });
+  await cost.fill("0");
+  await expect(cost).toHaveAttribute("aria-invalid", "true");
+  await expect(valueFor("Total campaign budget")).toHaveCount(0);
+  await page.getByRole("button", { name: "Reset example numbers" }).click();
+  await expect(valueFor("Total campaign budget")).toHaveText("$800");
+  expect((await state(request)).leads).toHaveLength(0);
   expect(await page.evaluate(() => document.documentElement.scrollWidth <= document.documentElement.clientWidth)).toBe(true);
 });
 

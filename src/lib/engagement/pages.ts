@@ -14,6 +14,7 @@ export const publicAnalyticsPages = new Set([
   "/insights",
   "/ai-automation",
   "/websites-for-contractors",
+  "/services/roofing-facebook-ads",
   "/privacy",
   "/terms",
   ...serviceOptions.filter(([slug]) => slug !== "news").map(([slug]) => `/services/${slug}`),

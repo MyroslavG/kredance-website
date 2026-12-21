@@ -106,7 +106,7 @@ export default function FacebookLeadHandoffGuidePage() {
           <dt>After launch</dt><dd>Monitoring, reporting, maintenance, and creative changes included in the agreement.</dd>
         </dl></div>
         <p>A launched campaign and ongoing management involve different work. Confirm who checks delivery, reviews enquiry quality, and authorises changes after launch. Additional destinations or a new CRM should be assessed before they become part of the promise.</p>
-        <p>Our <Link href="/guides/facebook-ads-cost-canada">Facebook Ads budget guide for contractors</Link> shows how to calculate an initial test budget and measure the cost of acquiring a paying customer.</p>
+        <p>Our <Link href="/guides/facebook-ads-cost-canada">Facebook Ads budget guide for contractors</Link> shows how to plan an initial test. Use the <Link href="/guides/facebook-ads-budget-calculator#calculator">budget calculator</Link> to estimate spending and acquisition cost using your own assumptions.</p>
       </section>
 
       <section id="review-real-enquiries" className={styles.section}>
