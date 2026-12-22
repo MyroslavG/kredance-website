@@ -51,7 +51,7 @@ export default function OntarioContractorWebsiteStudy() {
           {metrics.map(({ label, count, detail }) => (
             <div key={label} className={researchStyles.metric}>
               <h3>{label}</h3>
-              <div className={researchStyles.value}><strong>{Math.round(count / totals.websites * 100)}%</strong><span>{count} of {totals.websites}</span></div>
+              <div className={researchStyles.value}><strong>{count * 100 / totals.websites}%</strong><span>{count} of {totals.websites}</span></div>
               <div className={researchStyles.track} aria-hidden="true"><span style={{ width: `${count / totals.websites * 100}%` }} /></div>
               <p>{detail}</p>
             </div>
