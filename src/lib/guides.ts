@@ -60,6 +60,16 @@ export const guides = [
     outcome: "Calculate a 30-day campaign scenario.",
     published: "2026-12-21",
   },
+  {
+    slug: "ontario-contractor-website-study",
+    path: "/guides/ontario-contractor-website-study",
+    title: "Ontario contractor website study: 40 websites reviewed",
+    description: "Original research from Kredance on 40 Ontario contractor websites. Compare phone links, quote and booking actions, and enquiry forms across four trades.",
+    category: "Research",
+    summary: "A study of how roofing, plumbing, HVAC and general contracting websites help potential customers get in touch.",
+    outcome: "See the findings and research methodology.",
+    published: "2026-12-22",
+  },
 ] as const;
 
 export type Guide = (typeof guides)[number];

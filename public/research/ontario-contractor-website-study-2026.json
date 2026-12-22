@@ -1,0 +1,110 @@
+{
+  "title": "Ontario contractor website study",
+  "publisher": "Kredance",
+  "observedDate": "2026-12-22",
+  "samplingSource": "https://ontariobusinessdirectory.ca/",
+  "sampleMethod": "Non-random directory-based convenience sample: two accessible, unique company websites per city/trade listing group.",
+  "attemptedWebsites": 42,
+  "secondaryPagesChecked": 15,
+  "metricDefinitions": {
+    "phoneLink": "Homepage anchor with a North American telephone link (tel:).",
+    "quoteOrBookingAction": "Labeled homepage link or button offering an estimate, quote, service request, consultation or booking.",
+    "formPattern": "HTML form containing contact fields and enquiry details, or both phone and email, on the homepage or up to two linked same-site contact/quote pages.",
+    "homepageFormPattern": "Same form pattern detected on the homepage.",
+    "bothPhoneAndAction": "Both a telephone link and a quote or booking action detected on the homepage."
+  },
+  "limitations": "Only returned HTML examined; JavaScript-only widgets, styling, form delivery, visibility, traffic and conversion rates were not tested. The sample is not representative of all Ontario contractors.",
+  "totals": {
+    "websites": 40,
+    "phoneLink": 32,
+    "quoteOrBookingAction": 23,
+    "formPattern": 33,
+    "homepageFormPattern": 24,
+    "bothPhoneAndAction": 19
+  },
+  "byTrade": [
+    {
+      "trade": "Roofing",
+      "websites": 10,
+      "phoneLink": 7,
+      "quoteOrBookingAction": 7,
+      "formPattern": 9,
+      "homepageFormPattern": 8,
+      "bothPhoneAndAction": 5
+    },
+    {
+      "trade": "Plumbing",
+      "websites": 10,
+      "phoneLink": 8,
+      "quoteOrBookingAction": 5,
+      "formPattern": 7,
+      "homepageFormPattern": 6,
+      "bothPhoneAndAction": 5
+    },
+    {
+      "trade": "HVAC",
+      "websites": 10,
+      "phoneLink": 9,
+      "quoteOrBookingAction": 8,
+      "formPattern": 10,
+      "homepageFormPattern": 6,
+      "bothPhoneAndAction": 7
+    },
+    {
+      "trade": "General contracting",
+      "websites": 10,
+      "phoneLink": 8,
+      "quoteOrBookingAction": 3,
+      "formPattern": 7,
+      "homepageFormPattern": 4,
+      "bothPhoneAndAction": 2
+    }
+  ],
+  "byDirectoryCity": [
+    {
+      "city": "Ottawa",
+      "websites": 8,
+      "phoneLink": 8,
+      "quoteOrBookingAction": 4,
+      "formPattern": 7,
+      "homepageFormPattern": 5,
+      "bothPhoneAndAction": 4
+    },
+    {
+      "city": "Toronto",
+      "websites": 8,
+      "phoneLink": 4,
+      "quoteOrBookingAction": 4,
+      "formPattern": 7,
+      "homepageFormPattern": 3,
+      "bothPhoneAndAction": 3
+    },
+    {
+      "city": "Guelph",
+      "websites": 8,
+      "phoneLink": 6,
+      "quoteOrBookingAction": 5,
+      "formPattern": 6,
+      "homepageFormPattern": 5,
+      "bothPhoneAndAction": 4
+    },
+    {
+      "city": "London",
+      "websites": 8,
+      "phoneLink": 7,
+      "quoteOrBookingAction": 5,
+      "formPattern": 7,
+      "homepageFormPattern": 6,
+      "bothPhoneAndAction": 4
+    },
+    {
+      "city": "Kingston",
+      "websites": 8,
+      "phoneLink": 7,
+      "quoteOrBookingAction": 5,
+      "formPattern": 6,
+      "homepageFormPattern": 5,
+      "bothPhoneAndAction": 4
+    }
+  ]
+}

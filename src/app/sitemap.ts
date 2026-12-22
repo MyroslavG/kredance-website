@@ -74,8 +74,6 @@ const updatedPages = new Set<string>([
   "/services/roofing-facebook-ads",
   "/services/google-ads",
   "/services/website-seo",
-  "/websites-for-contractors",
-  "/guides",
   "/guides/website-enquiry-checklist",
   "/guides/facebook-lead-handoff-checklist",
   "/portfolio/roofing-lead-generation",
@@ -83,13 +81,17 @@ const updatedPages = new Set<string>([
   "/portfolio/white-beauty-space",
 ]);
 
+const december22Updates = new Set(["/websites-for-contractors", "/guides", "/guides/contractor-website-checklist"]);
+
 export default function sitemap(): MetadataRoute.Sitemap {
   return [
     ...routes,
     ...guides.map(({ path }) => path),
     ...portfolioAdditions.map(({ slug }) => `/portfolio/${slug}`),
   ].map((route) => {
-    const lastModified = updatedPages.has(route)
+    const lastModified = december22Updates.has(route)
+      ? "2026-12-22"
+      : updatedPages.has(route)
       ? "2026-12-21"
       : guides.find(({ path }) => path === route)?.published;
     return { url: `${siteConfig.url}${route}`, ...(lastModified ? { lastModified } : {}) };
