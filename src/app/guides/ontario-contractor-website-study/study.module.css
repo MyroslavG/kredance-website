@@ -1,0 +1,57 @@
+.sampleDetails {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 12px 24px;
+  margin-bottom: 22px;
+  font-size: 14px;
+  color: var(--studio-muted);
+}
+
+.sampleDetails strong { color: var(--studio-ink); font-size: 19px; }
+
+.metrics {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 16px;
+  margin: 20px 0 28px;
+}
+
+.metric {
+  display: flex;
+  flex-direction: column;
+  justify-content: space-between;
+  gap: 14px;
+  min-height: 184px;
+  padding: 22px;
+  border: 1px solid #c9b7c5;
+  border-radius: 1.4rem;
+  background: linear-gradient(145deg, #fff, #f8eef4);
+  box-shadow: 0 8px 22px -12px #5f31494d;
+}
+
+.metric h3 { margin: 0; font-size: 16px; line-height: 1.4; }
+.metric p { margin: 0; color: var(--studio-muted); font-size: 12px; line-height: 1.5; }
+.value { display: flex; align-items: baseline; flex-wrap: wrap; gap: 6px 14px; font-variant-numeric: tabular-nums; }
+.value strong { color: var(--studio-ink); font-size: clamp(32px, 4.8vw, 48px); line-height: 1; letter-spacing: -.055em; font-weight: 600; }
+.value span { color: var(--studio-muted); font-size: 13px; }
+.track { overflow: hidden; height: 7px; border-radius: 8px; background: #eadce5; }
+.track span { display: block; height: 100%; border-radius: inherit; background: #89446c; }
+.note { font-size: 13px !important; }
+
+.tableWrap { margin: 22px 0; border: 1px solid #c9b7c5; border-radius: 1rem; overflow: hidden; }
+.table { width: 100%; border-collapse: collapse; text-align: left; font-size: 14px; font-variant-numeric: tabular-nums; }
+.table caption { padding: 13px 16px; color: var(--studio-muted); text-align: left; font-size: 12px; }
+.table thead { background: #f0e2eb; color: var(--studio-ink); }
+.table td, .table th { padding: 14px 12px; border-top: 1px solid #dccdd7; overflow-wrap: anywhere; }
+.table tbody th { font-weight: 500; color: var(--studio-ink); }
+.table th:not(:first-child), .table td { text-align: center; }
+.table tbody tr:nth-child(even) { background: #fcf8fa; }
+.download { display: inline-flex; align-items: center; gap: 10px; margin-top: 20px; font-size: 14px; font-weight: 500; }
+.download svg { flex-shrink: 0; }
+
+@media (max-width: 520px) {
+  .metrics { grid-template-columns: 1fr; gap: 12px; }
+  .metric { min-height: 150px; padding: 18px; }
+  .table { font-size: 12px; }
+  .table td, .table th { padding: 10px 6px; }
+}

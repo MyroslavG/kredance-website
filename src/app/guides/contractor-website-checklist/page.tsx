@@ -69,6 +69,7 @@ export default function ContractorWebsiteChecklistPage() {
         <p>Review the data with the person who answers requests. A relevant enquiry, a booked consultation and a paying customer are separate milestones. Each helps you understand where the next improvement belongs.</p>
         <p>For a more detailed launch plan, see our <Link href="/guides/website-enquiry-checklist">website enquiry checklist</Link> and <Link href="/guides/facebook-lead-handoff-checklist">Facebook campaign handoff checklist</Link>.</p>
         <p>Budgeting for the project? Our <Link href="/guides/website-cost-canada">Canadian website cost guide</Link> covers the build and ongoing expenses. Our <Link href="/guides/facebook-ads-cost-canada">Facebook Ads budget guide</Link> explains how to plan and measure advertising for a contracting business.</p>
+        <p>See how other businesses approach enquiries in our <Link href="/guides/ontario-contractor-website-study">study of 40 Ontario contractor websites</Link>.</p>
       </section>
     </GuideArticle>
   );

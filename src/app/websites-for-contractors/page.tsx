@@ -196,6 +196,9 @@ export default function ContractorsPage() {
             <p className="mt-5 text-sm leading-relaxed text-nebulosity/75">
               Planning a new site? Start with our <Link href="/guides/contractor-website-checklist" className="font-medium text-neon-navy underline underline-offset-4">contractor website checklist</Link> and <Link href="/guides/website-cost-canada" className="font-medium text-neon-navy underline underline-offset-4">website cost guide</Link>. If you&apos;re also looking to attract enquiries through ads, explore <Link href="/services/facebook-lead-generation" className="font-medium text-neon-navy underline underline-offset-4">Facebook lead generation</Link> or our <Link href="/services/roofing-facebook-ads" className="font-medium text-neon-navy underline underline-offset-4" data-track="service_click" data-service="facebook-lead-generation">campaigns for roofers</Link>.
             </p>
+            <p className="mt-4 text-sm leading-relaxed text-nebulosity/75">
+              Read our <Link href="/guides/ontario-contractor-website-study" className="font-medium text-neon-navy underline underline-offset-4">research on 40 Ontario contractor websites</Link> to see how often phone links, quote actions and enquiry forms appear in a four-trade sample.
+            </p>
           </div>
         </div>
       </section>
