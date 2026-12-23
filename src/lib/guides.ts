@@ -70,6 +70,16 @@ export const guides = [
     outcome: "See the findings and research methodology.",
     published: "2026-12-22",
   },
+  {
+    slug: "website-audit-tool",
+    path: "/guides/website-audit-tool",
+    title: "Free website audit tool",
+    description: "Check eight features of your business website, from mobile usability and enquiry forms to search visibility. Get a free, personalised website action plan.",
+    category: "Websites",
+    summary: "Assess your own website in a few minutes, find what needs attention and get a practical plan to improve the customer journey.",
+    outcome: "Get your personalised website checklist.",
+    published: "2026-12-22",
+  },
 ] as const;
 
 export type Guide = (typeof guides)[number];

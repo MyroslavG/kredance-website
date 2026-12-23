@@ -72,6 +72,53 @@ test("roofing budget calculator updates spend and goal estimates without submitt
   expect(await page.evaluate(() => document.documentElement.scrollWidth <= document.documentElement.clientWidth)).toBe(true);
 });
 
+test("Ottawa website page leads into a self-assessment with editable answers and a tailored action plan", async ({ page, request }) => {
+  await page.goto("/ottawa-website-design");
+  await page.getByRole("button", { name: "Essential only" }).click();
+  await expect(page.getByRole("heading", { level: 1 })).toHaveText("Website design in Ottawa.");
+  await page.getByRole("link", { name: "Take the free website audit" }).click();
+  await expect(page).toHaveURL(/\/guides\/website-audit-tool#audit$/);
+
+  const next = page.getByRole("button", { name: "Next question" });
+  await expect(next).toBeDisabled();
+  await page.getByRole("radio", { name: "Yes, I checked this" }).check();
+  await next.click();
+  await page.getByRole("radio", { name: "Not sure yet" }).check();
+  await next.click();
+  await page.getByRole("radio", { name: "Needs work" }).check();
+  await page.getByRole("button", { name: "Back", exact: true }).click();
+  await expect(page.getByRole("radio", { name: "Not sure yet" })).toBeChecked();
+  await next.click();
+  await expect(page.getByRole("radio", { name: "Needs work" })).toBeChecked();
+  await next.click();
+
+  for (const answer of ["Needs work", "Yes, I checked this", "Not sure yet", "Yes, I checked this"]) {
+    await page.getByRole("radio", { name: answer }).check();
+    await next.click();
+  }
+  await page.getByRole("radio", { name: "Yes, I checked this" }).check();
+  await page.getByRole("button", { name: "See my results" }).click();
+
+  const audit = page.getByRole("region", { name: "Interactive website audit" });
+  await expect(audit.getByRole("heading", { name: "Your website audit" })).toBeVisible();
+  const count = (label: string) => audit.getByText(label, { exact: true }).locator("..").locator("dd");
+  await expect(count("Confirmed")).toHaveText("4");
+  await expect(count("Needs work")).toHaveText("2");
+  await expect(count("Still to verify")).toHaveText("2");
+  await expect(audit.getByRole("region", { name: "Fix first" }).getByRole("listitem").first()).toContainText("Enquiry delivery");
+  await expect(audit.getByRole("region", { name: "Verify next" }).getByRole("listitem").first()).toContainText("Mobile experience");
+  await expect(audit.getByRole("link", { name: "Get a free website review" })).toHaveAttribute("href", "/contact?service=website-development&intent=review#inquiry-form");
+  expect(await page.evaluate(() => document.documentElement.scrollWidth <= document.documentElement.clientWidth)).toBe(true);
+  await page.getByRole("button", { name: "Change answers" }).click();
+  await page.getByRole("radio", { name: "Not sure yet" }).check();
+  await page.getByRole("button", { name: "See my results" }).click();
+  await expect(count("Confirmed")).toHaveText("3");
+  await page.getByRole("button", { name: "Start again" }).click();
+  await expect(next).toBeDisabled();
+  await expect(page.getByRole("radio", { name: "Yes, I checked this" })).not.toBeChecked();
+  expect((await state(request)).leads).toHaveLength(0);
+});
+
 test("public form honeypots are excluded from autofill without blocking a real enquiry", async ({ page, request }) => {
   await page.goto("/contact");
   const form = page.getByRole("form", { name: "Project inquiry", exact: true });

@@ -78,6 +78,7 @@ export default function WebsiteEnquiryGuidePage() {
       <section id="test-the-journey" className={styles.section}>
         <h2>5. Test the whole journey before launch.</h2>
         <p>Review the site on a real phone as well as a larger screen. Open it as a first-time visitor, including any consent banner. Then complete the same task you expect a customer to complete. A polished page is only part of the check.</p>
+        <p>For a guided review of your existing website, use our <Link href="/guides/website-audit-tool">free website audit tool</Link> to identify priority improvements.</p>
         <ul className={styles.checklist}>
           <li>The offer and primary action are readable without dismissing something that covers them.</li>
           <li>Menus, buttons, and form labels work with touch and keyboard navigation.</li>

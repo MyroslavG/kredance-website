@@ -10,6 +10,7 @@ const routes = [
   "/ai-automation",
   "/contact",
   "/guides",
+  "/ottawa-website-design",
   "/websites-for-contractors",
   "/portfolio",
   "/portfolio/roofing-lead-generation",
@@ -81,7 +82,16 @@ const updatedPages = new Set<string>([
   "/portfolio/white-beauty-space",
 ]);
 
-const december22Updates = new Set(["/websites-for-contractors", "/guides", "/guides/contractor-website-checklist"]);
+const december22Updates = new Set([
+  "",
+  "/ottawa-website-design",
+  "/services/website-development",
+  "/websites-for-contractors",
+  "/guides",
+  "/guides/contractor-website-checklist",
+  "/guides/website-enquiry-checklist",
+  "/guides/ontario-contractor-website-study",
+]);
 
 export default function sitemap(): MetadataRoute.Sitemap {
   return [

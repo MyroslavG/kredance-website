@@ -42,6 +42,7 @@ export default function Home() {
             </Link>
           </div>
           <div className={styles.offerResources}>
+            <Link href="/ottawa-website-design" className={styles.textLink} data-track="service_click" data-service="website-development">Ottawa website design <ArrowUpRight size={15} aria-hidden="true" /></Link>
             <Link href="/websites-for-contractors" className={styles.textLink}>Websites for contractors <ArrowUpRight size={15} aria-hidden="true" /></Link>
             <Link href="/services/facebook-lead-generation" className={styles.textLink}>Facebook lead generation <ArrowUpRight size={15} aria-hidden="true" /></Link>
           </div>

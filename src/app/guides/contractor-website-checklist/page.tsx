@@ -70,6 +70,7 @@ export default function ContractorWebsiteChecklistPage() {
         <p>For a more detailed launch plan, see our <Link href="/guides/website-enquiry-checklist">website enquiry checklist</Link> and <Link href="/guides/facebook-lead-handoff-checklist">Facebook campaign handoff checklist</Link>.</p>
         <p>Budgeting for the project? Our <Link href="/guides/website-cost-canada">Canadian website cost guide</Link> covers the build and ongoing expenses. Our <Link href="/guides/facebook-ads-cost-canada">Facebook Ads budget guide</Link> explains how to plan and measure advertising for a contracting business.</p>
         <p>See how other businesses approach enquiries in our <Link href="/guides/ontario-contractor-website-study">study of 40 Ontario contractor websites</Link>.</p>
+        <p>Start with our <Link href="/guides/website-audit-tool">free interactive website audit</Link> to check your own website and identify which features need attention.</p>
       </section>
     </GuideArticle>
   );

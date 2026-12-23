@@ -1,0 +1,134 @@
+.audit {
+  color: var(--studio-ink);
+  margin: 0 auto;
+  scroll-margin-top: 110px;
+}
+
+.questionLayout, .resultsLayout {
+  display: grid;
+  grid-template-columns: minmax(0, 1.6fr) minmax(0, 1fr);
+  align-items: start;
+  gap: 20px;
+}
+
+.questionCard, .overview, .actionPlan, .scoreCard {
+  min-width: 0;
+  border-radius: 1.75rem;
+  padding: clamp(20px, 3.2vw, 36px);
+}
+
+.questionCard, .overview, .actionPlan {
+  background: linear-gradient(145deg, #fff, #f8f0f5);
+  border: 1px solid #c9b7c5;
+  box-shadow: 0 12px 33px -24px #5f314966;
+}
+
+.progressHeader {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 12px;
+  color: var(--studio-muted);
+  font-size: 13px;
+  font-weight: 500;
+  font-variant-numeric: tabular-nums;
+}
+
+.progressTrack {
+  margin: 12px 0 28px;
+  height: 7px;
+  overflow: hidden;
+  background: #e8dce4;
+  border-radius: 999px;
+}
+
+.progressTrack span { display: block; height: 100%; border-radius: inherit; background: #89446c; transition: width 180ms ease; }
+
+.question, .scoreCard h2 {
+  font-size: clamp(24px, 3.3vw, 36px);
+  line-height: 1.2;
+  font-weight: 650;
+  letter-spacing: -.035em;
+  scroll-margin-top: 124px;
+}
+.question:focus, .scoreCard h2:focus { outline: none; }
+.help { color: var(--studio-muted); font-size: 15px; line-height: 1.65; margin: 12px 0 24px; }
+.options { display: grid; gap: 10px; min-width: 0; }
+.option {
+  display: flex;
+  align-items: center;
+  gap: 11px;
+  min-height: 54px;
+  padding: 14px 16px;
+  border: 1px solid #d5c3d0;
+  border-radius: 15px;
+  color: var(--studio-ink);
+  background: #fff;
+  font-size: 15px;
+  font-weight: 500;
+  cursor: pointer;
+  transition: border-color 150ms ease, background 150ms ease;
+}
+.option:hover { background: #f9eaf3; }
+.option:has(input:checked) { border-color: #89446c; background: #f5e5ef; }
+.option:has(input:focus-visible) { outline: 2px solid var(--studio-pink-ink); outline-offset: 3px; }
+.option input { accent-color: #773956; width: 18px; height: 18px; flex-shrink: 0; }
+.controls { display: flex; justify-content: space-between; align-items: center; gap: 10px; margin-top: 26px; }
+.secondary { display: inline-flex; align-items: center; gap: 8px; min-height: 44px; font-size: 14px; font-weight: 600; padding: 0 8px; color: #713252; cursor: pointer; }
+.next { color: #fff; border-color: transparent; background: #44263b; cursor: pointer; }
+.next:enabled:hover { background: #60334e; }
+.secondary:disabled, .next:disabled { opacity: .48; cursor: not-allowed; translate: none; }
+.next:disabled:hover { background: #44263b; }
+
+.overview { background: #fff; }
+.overview h3, .actionPlan h3 { font-size: 21px; font-weight: 650; letter-spacing: -.035em; margin-bottom: 20px; }
+.overview ol { display: grid; gap: 4px; margin: 0; padding: 0; list-style: none; }
+.overview li { display: flex; align-items: center; gap: 11px; padding: 10px 5px; color: var(--studio-muted); font-size: 14px; }
+.overview li[aria-current="step"] { font-weight: 650; color: var(--studio-ink); }
+.checkMarker { display: grid; width: 25px; height: 25px; place-items: center; border-radius: 50%; background: #f2e8ef; font-size: 12px; color: #774565; flex-shrink: 0; }
+.overview li[aria-current="step"] .checkMarker { color: #fff; background: #6e3657; }
+
+.resultsLayout { grid-template-columns: minmax(0, .9fr) minmax(0, 1.4fr); }
+.scoreCard { background: var(--studio-night); color: #fff; border: 1px solid #75506a; }
+.scoreCard h2 { font-size: clamp(25px, 3vw, 34px); }
+.score { font-size: clamp(55px, 7vw, 80px); font-weight: 700; line-height: 1; letter-spacing: -.05em; margin-top: 24px; font-variant-numeric: tabular-nums; }
+.score span { font-size: .45em; color: #edc6e0; font-weight: 500; letter-spacing: -.02em; }
+.scoreLabel { color: #f0d9e8; font-size: 14px; margin: 6px 0 18px; }
+.breakdown { margin: 0; }
+.breakdown > div { display: flex; justify-content: space-between; align-items: baseline; gap: 16px; border-top: 1px solid #ffffff33; padding: 12px 0; }
+.breakdown dt { color: #f2deeb; font-size: 14px; }
+.breakdown dd { font-size: 22px; font-weight: 650; font-variant-numeric: tabular-nums; }
+.resultNote { color: #ebd7e6; margin: 16px 0 20px; font-size: 13px; line-height: 1.6; }
+.resultButtons { display: flex; flex-wrap: wrap; gap: 12px 16px; align-items: center; }
+.copyButton { background: var(--studio-pink); color: #301d2a; border-color: transparent; cursor: pointer; }
+.copyButton:hover { background: #ffd5e8; color: #301d2a; }
+.resultButtons > .lightTextButton { display: inline-flex; align-items: center; gap: 5px; min-height: 36px; font-size: 13px; font-weight: 600; color: #fff; text-decoration: underline; text-underline-offset: 4px; cursor: pointer; }
+.scoreCard button:focus-visible { outline-color: var(--studio-pink); }
+.copyStatus { margin: 10px 0 0; font-size: 13px; color: #f8e6f2; line-height: 1.6; }
+.copyStatus:empty { display: none; }
+.actionPlan { background: #fff; }
+.actionPlan section + section { margin-top: 24px; }
+.actionPlan h4 { font-size: 13px; font-weight: 650; color: #773956; margin: 0 0 8px; }
+.actionPlan ol { list-style: decimal; padding-left: 20px; }
+.actionPlan li { padding: 13px 0 12px 5px; border-top: 1px solid var(--studio-line); font-size: 14px; }
+.actionPlan li strong { font-weight: 650; }
+.actionPlan li p { color: var(--studio-muted); margin-top: 5px; line-height: 1.65; }
+.completeMessage { color: var(--studio-muted); font-size: 15px; line-height: 1.7; }
+.reviewCallout { border: 1px solid #c9b7c5; border-radius: 1rem; background: #f9f0f6; padding: 20px; margin-top: 24px; }
+.reviewCallout p { color: var(--studio-muted); font-size: 14px; line-height: 1.65; margin: 8px 0 16px; }
+
+@media (max-width: 760px) {
+  .questionLayout, .resultsLayout { grid-template-columns: 1fr; }
+  .overview { display: none; }
+  .breakdown { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 10px; border-block: 1px solid #ffffff33; }
+  .breakdown > div { flex-direction: column; align-items: start; justify-content: start; border-top: 0; padding: 12px 0; gap: 5px; }
+  .breakdown dt { font-size: 12px; }
+}
+@media (max-width: 400px) {
+  .progressHeader { font-size: 12px; }
+  .controls { gap: 5px; }
+  .next { padding-inline: 14px; font-size: 13px; }
+}
+@media (prefers-reduced-motion: reduce) {
+  .progressTrack span, .option { transition: none; }
+}
