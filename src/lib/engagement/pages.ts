@@ -14,6 +14,7 @@ export const publicAnalyticsPages = new Set([
   "/insights",
   "/ai-automation",
   "/websites-for-contractors",
+  "/ottawa-website-design",
   "/services/roofing-facebook-ads",
   "/privacy",
   "/terms",

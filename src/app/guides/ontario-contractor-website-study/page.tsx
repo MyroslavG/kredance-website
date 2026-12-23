@@ -90,6 +90,7 @@ export default function OntarioContractorWebsiteStudy() {
           <li><strong>Test the complete enquiry journey.</strong> Submit a test on your own website, check that it reaches your team, and record whether the resulting enquiries turn into consultations or jobs.</li>
         </ol>
         <p>Our <Link href="/guides/contractor-website-checklist">contractor website checklist</Link> covers service pages, project photos, quote requests and measuring enquiries in more detail.</p>
+        <p>Try our <Link href="/guides/website-audit-tool">free website audit tool</Link> to apply eight practical checks to your own site and get a personalised plan.</p>
       </section>
 
       <section id="methodology" className={styles.section}>

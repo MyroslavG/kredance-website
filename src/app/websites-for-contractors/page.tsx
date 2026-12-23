@@ -199,6 +199,9 @@ export default function ContractorsPage() {
             <p className="mt-4 text-sm leading-relaxed text-nebulosity/75">
               Read our <Link href="/guides/ontario-contractor-website-study" className="font-medium text-neon-navy underline underline-offset-4">research on 40 Ontario contractor websites</Link> to see how often phone links, quote actions and enquiry forms appear in a four-trade sample.
             </p>
+            <p className="mt-4 text-sm leading-relaxed text-nebulosity/75">
+              In Ottawa? Explore our <Link href="/ottawa-website-design" className="font-medium text-neon-navy underline underline-offset-4">Ottawa website design services</Link> or check your current site with our <Link href="/guides/website-audit-tool" className="font-medium text-neon-navy underline underline-offset-4">free website audit tool</Link>.
+            </p>
           </div>
         </div>
       </section>
