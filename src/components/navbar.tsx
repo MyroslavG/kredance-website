@@ -140,8 +140,8 @@ export function Navbar() {
           </div>
 
           <div className="flex items-center gap-1.5 sm:gap-3">
-            <Link href="/contact" aria-current={pathname === "/contact" ? "page" : undefined} data-placement="nav" className="studio-button whitespace-nowrap !px-2.5 sm:!px-4">
-              Start a project
+            <Link href="/contact?intent=quote" data-placement="nav" className="studio-button whitespace-nowrap !px-2.5 sm:!px-4">
+              Get a quote
             </Link>
             <div className="lg:hidden">
             <Sheet
@@ -218,11 +218,11 @@ export function Navbar() {
                   </div>
                   <div className="p-4">
                     <Link
-                      href="/contact"
+                      href="/contact?intent=quote"
                       onClick={closeMobile}
                       className="studio-button w-full"
                     >
-                      Get in Touch
+                      Get a quote
                     </Link>
                   </div>
                 </div>

@@ -6,19 +6,41 @@ test("the homepage hero fills the first screen and page progress follows scrolli
   await page.goto("/");
   await page.getByRole("button", { name: "Essential only" }).click();
 
-  const hero = page.getByRole("region", { name: /Get seen\.\s*Get enquiries\./ });
+  const hero = page.getByRole("region", { name: /Get more calls\.\s*Book more jobs\./ });
   await expect(hero.getByRole("heading", { level: 1 })).toBeInViewport();
   await expect.poll(() => hero.evaluate((element) =>
     element.getBoundingClientRect().height - window.innerHeight,
   )).toBeGreaterThanOrEqual(-1);
-  await expect(hero.getByRole("link", { name: "Start a project" })).toHaveAttribute("href", "/contact");
+  await expect(hero.getByRole("link", { name: "Get more leads" })).toHaveAttribute("href", "/contact?intent=quote");
   await expect(page.getByRole("region", { name: "From first visit to first enquiry" })).toHaveCount(0);
 
-  const seeOurWork = hero.getByRole("link", { name: "See our work" });
-  await expect(seeOurWork).toBeInViewport();
-  await seeOurWork.press("Enter");
-  await expect(page).toHaveURL(/#selected-work$/);
-  await expect(page.locator("#selected-work")).toBeInViewport();
+  const seeResults = hero.getByRole("link", { name: "See how we get you more leads" });
+  await expect(seeResults).toBeInViewport();
+  await seeResults.press("Enter");
+  await expect(page).toHaveURL(/#client-results$/);
+  await expect(page.locator("#client-results")).toBeInViewport();
+
+  const results = page.getByRole("region", { name: "What changed for our clients" });
+  for (const project of ["/portfolio/skyline-flow", "/portfolio/white-beauty-space"]) {
+    const review = testimonials.find(({ projectHref }) => projectHref === project)!;
+    const example = results.getByRole("article").filter({ hasText: review.role });
+    await expect(example.locator("blockquote")).toHaveText(`“${review.content}”`);
+    await expect(example.getByRole("link")).toHaveAttribute("href", project);
+  }
+
+  const demo = page.locator("#selected-work");
+  await demo.getByRole("combobox").selectOption("Roof inspection");
+  await demo.getByRole("button", { name: "Preview the owner’s alert" }).click();
+  await expect(demo.getByText("New roofing enquiry")).toBeVisible();
+  await expect(demo.getByText("Roof inspection · Ottawa")).toBeVisible();
+  await demo.getByRole("button", { name: "Show the form again" }).click();
+  await expect(demo.getByText("Facebook quote form", { exact: true })).toBeVisible();
+
+  // Returning to the hero leaves the fragment in the URL.
+  await page.evaluate(() => window.scrollTo({ top: 0, behavior: "instant" }));
+  await expect(results).not.toBeInViewport();
+  await seeResults.click();
+  await expect(results.getByRole("heading", { level: 2 })).toBeInViewport();
 
   const progress = page.getByRole("progressbar", { name: "Page reading progress", includeHidden: true });
   await page.evaluate(() => window.scrollTo({ top: document.documentElement.scrollHeight, behavior: "instant" }));
@@ -57,7 +79,7 @@ test("homepage testimonials bring each neighboring review into focus", async ({ 
   const leftPreview = section.locator('[data-slot="-1"]');
   const rightPreview = section.locator('[data-slot="1"]');
   await expect(page.getByRole("heading", { level: 1 })).toBeVisible();
-  await expect(section.locator("xpath=preceding-sibling::*[1]").getByRole("heading", { level: 1 })).toBeVisible();
+  await expect(section.locator("xpath=preceding-sibling::*[1]").getByRole("heading", { name: "Our services" })).toBeVisible();
   await expect(section.getByRole("link", { name: "Read all testimonials" })).toHaveAttribute("href", "/testimonials");
   await expect(activeSlide).toHaveCount(1);
   await expect(activeSlide).toContainText("Hezekiah Francois");

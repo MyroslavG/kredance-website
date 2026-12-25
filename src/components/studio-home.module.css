@@ -23,7 +23,7 @@
 
 .intro h1 {
   font-size: clamp(2.35rem, 6.2vw, 5.6rem);
-  font-size: clamp(2.35rem, 15.6cqi, 5.6rem);
+  font-size: clamp(2.35rem, 13.8cqi, 5.6rem);
   line-height: .95;
   font-weight: 690;
   letter-spacing: -.077em;
@@ -37,7 +37,7 @@
 }
 
 .intro p {
-  max-width: 41ch;
+  max-width: 46ch;
   margin-inline: auto;
   margin-top: clamp(1.75rem, 2.9vw, 2.375rem);
   color: var(--studio-muted);
@@ -55,7 +55,37 @@
   margin-top: clamp(2rem, 3.2vw, 2.625rem);
 }
 
-.offering { padding-block: clamp(3.2rem, 6vw, 6rem); }
+.results {
+  scroll-margin-top: var(--site-header-height);
+  padding-block: clamp(2rem, 4vw, 4rem);
+  background: linear-gradient(180deg, var(--studio-paper), #f8eef3);
+}
+.results .heading { max-width: none; font-size: clamp(2.25rem, 4.5vw, 4.65rem); text-wrap: balance; }
+.example {
+  display: flex;
+  flex-direction: column;
+  align-items: start;
+  padding: clamp(1.35rem, 3vw, 2.6rem);
+}
+.example:nth-child(2) { background: linear-gradient(145deg, #fff, #f7eaf3); }
+.example h3 {
+  font-size: clamp(1.45rem, 2.3vw, 2.15rem);
+  font-weight: 670;
+  line-height: 1.12;
+  letter-spacing: -.05em;
+  text-wrap: balance;
+}
+.example p { margin-bottom: 1.25rem; color: var(--studio-muted); line-height: 1.55; }
+.example figure {
+  margin-block: 1.35rem;
+  border-left: 2px solid var(--studio-pink-ink);
+  padding-left: 1rem;
+}
+.example blockquote { font-size: clamp(1.1rem, 1.5vw, 1.38rem); line-height: 1.4; letter-spacing: -.025em; }
+.example figcaption { margin-top: .8rem; font-size: .9rem; font-weight: 620; color: var(--studio-pink-ink); }
+.example a { margin-top: auto; color: var(--studio-pink-ink); text-decoration: underline; text-underline-offset: .24em; }
+
+.offering { scroll-margin-top: var(--site-header-height); padding-block: clamp(3.2rem, 6vw, 6rem); }
 .heading {
   max-width: 17ch;
   font-size: clamp(2.45rem, 5vw, 5rem);
@@ -80,7 +110,7 @@
 }
 .offerLink:nth-child(2) { background: linear-gradient(145deg, #fff, #f7eaf3); }
 .offerLink:hover { translate: 0 -4px; border-color: #ebc9dc; box-shadow: 0 22px 44px -33px #72466291; }
-.offerIcon, .offerArrow { display: grid; place-items: center; color: var(--studio-pink-ink); }
+.offerIcon { display: grid; place-items: center; color: var(--studio-pink-ink); }
 .offerIcon {
   width: 3.15rem;
   height: 3.15rem;
@@ -88,16 +118,6 @@
   border-radius: 1.1rem;
   background: linear-gradient(150deg, #fff1f7, #efd4e4);
   box-shadow: inset 0 1px 0 #fff;
-}
-.offerArrow {
-  position: absolute;
-  top: clamp(1.25rem, 3.35vw, 2.75rem);
-  right: clamp(1.25rem, 3.35vw, 2.75rem);
-  width: 2.55rem;
-  height: 2.55rem;
-  border: 1px solid #ead9e4;
-  border-radius: 50%;
-  background: #fff9;
 }
 .offerLink h3 { font-size: clamp(1.45rem, 2.75vw, 2.4rem); font-weight: 670; letter-spacing: -.058em; }
 .offerLink p { max-width: 39ch; margin-top: .45rem; color: var(--studio-muted); line-height: 1.55; }
@@ -114,6 +134,35 @@
   padding-block: clamp(2.6rem, 6vw, 5.5rem);
 }
 .workGrid { display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, .78fr); gap: clamp(2rem, 6vw, 6rem); align-items: center; }
+.demo {
+  padding: clamp(1rem, 2.5vw, 2rem);
+  border: 1px solid #ffffff38;
+  border-radius: var(--studio-radius);
+  background: linear-gradient(140deg, #ffffff1f, #ffffff0b);
+}
+.demoLine { display: flex; align-items: center; gap: .55rem; font-weight: 620; }
+.message {
+  margin-block: 1rem;
+  padding: 1.25rem;
+  min-height: 13rem;
+  background: var(--studio-paper);
+  border-radius: 1.35rem;
+  color: var(--studio-ink);
+  line-height: 1.5;
+}
+.message strong { font-size: 1.25rem; letter-spacing: -.035em; }
+.message p, .message label { display: block; margin-top: .55rem; }
+.message select {
+  display: block;
+  width: 100%;
+  margin-top: .4rem;
+  padding: .6rem;
+  border: 1px solid #cdb9c6;
+  border-radius: .75rem;
+  background: white;
+  color: #251c26;
+}
+.demo small { display: block; margin-top: .85rem; color: #e5d9e3; line-height: 1.5; }
 .workDescription { margin-top: 1.15rem; max-width: 44ch; font-size: 1.05rem; line-height: 1.6; color: #e5d9e3; }
 .work :is(a, button):focus-visible { outline-color: var(--studio-pink); }
 .textLink {
@@ -146,10 +195,12 @@
 @media (max-width: 52.5rem) {
   .intro h1 {
     font-size: clamp(2.35rem, 12.2vw, 5.2rem);
-    font-size: clamp(2.35rem, 15.6cqi, 5.2rem);
+    font-size: clamp(2.35rem, 13.8cqi, 5.2rem);
   }
 }
 @media (max-width: 35rem) {
+  .intro .actions { flex-direction: column; }
+  .intro .actions a { width: min(100%, 16rem); }
   .offerGrid, .closingGrid { grid-template-columns: 1fr; }
 }
 @media (max-height: 32rem) and (orientation: landscape) {

@@ -16,6 +16,7 @@ const publicForms = [
   { path: "/services/facebook-lead-generation", form: "Request a free campaign review", website: false, details: "message", success: "Your request is in." },
   { path: "/services/roofing-facebook-ads", form: "Request a free campaign review", website: false, details: "message", success: "Your request is in.", subject: "Free roofing Facebook campaign review" },
   { path: "/contact", form: "Project inquiry", website: false, details: "message", success: "Your message is in." },
+  { path: "/contact?intent=quote", form: "Request a free quote", website: false, details: "message", success: "Your quote request is in.", subject: "Free quote request" },
   { path: "/contact?intent=review", form: "Request a website review", website: true, details: "message", success: "Your review request is in." },
   { path: "/websites-for-contractors", form: "Request a free website review", website: true, details: "problem", success: "Your review request is in." },
 ];
@@ -27,6 +28,9 @@ for (const item of publicForms) test(`${item.subject ?? item.form}: required fie
   expect((await state(request)).leads).toHaveLength(0);
   await form.locator('[name="name"]').fill("Synthetic Browser Enquiry");
   await form.locator('[name="email"]').fill("browser@example.com");
+  if (item.path === "/contact?intent=quote") {
+    await expect(form.getByRole("textbox")).toHaveCount(3);
+  }
   if (item.website) await form.locator('[name="website"]').fill("example.com");
   await form.locator(`[name="${item.details}"]`).fill("Synthetic request for a website and advertising review.");
   await submit.click();
@@ -37,7 +41,7 @@ for (const item of publicForms) test(`${item.subject ?? item.form}: required fie
   expect(saved.leads[0].attribution.utm.utm_source).toBe("browser-test");
   if (item.subject) {
     expect(saved.leads[0].subject).toBe(item.subject);
-    expect(saved.leads[0].attribution.landingPath).toBe(item.path);
+    expect(saved.leads[0].attribution.landingPath).toBe(item.path.split("?")[0]);
   }
   expect(saved.siteEvents.filter((event: { event_name: string }) => event.event_name === "lead_saved")).toHaveLength(1);
   expect(await page.evaluate(() => document.documentElement.scrollWidth <= document.documentElement.clientWidth)).toBe(true);
