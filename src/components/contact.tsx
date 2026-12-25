@@ -29,26 +29,29 @@ export function Contact() {
 
 function ContactWithParams() {
   const params = useSearchParams();
-  const review = params.get("intent") === "review";
+  const intent = params.get("intent");
   const initialService = cleanService(params.get("service"));
   return (
     <ContactForm
-      key={`${review}:${initialService}`}
-      review={review}
+      key={`${intent}:${initialService}`}
+      intent={intent}
       initialService={initialService}
     />
   );
 }
 function ContactForm({
-  review,
+  intent,
   initialService,
 }: {
-  review: boolean;
+  intent: string | null;
   initialService: string;
 }) {
+  const review = intent === "review";
+  const quote = intent === "quote";
   const started = useRef(false);
   const { submit, onInput, status, error } = useLeadForm({
     kind: review ? "website_review" : "contact", service: initialService,
+    subject: quote ? "Free quote request" : undefined,
     placement: "contact", location: "contact",
   });
   return (
@@ -60,12 +63,14 @@ function ContactForm({
         <div className="mx-auto grid max-w-6xl gap-8 lg:gap-x-16 lg:grid-cols-2">
           <div className="text-sunset">
             <h1 className="text-4xl sm:text-5xl font-bold leading-tight">
-              {review
+              {quote ? "Get a free quote." : review
                 ? "Get three ideas for a better website."
                 : "What would you like to build?"}
             </h1>
             <p className="mt-6 text-lg text-sunset/70">
-              {review
+              {quote
+                ? "Tell us about your business and whether you need a website, ads or both. We’ll email you within one business day with an estimate or a few questions to work out the price. No call required."
+                : review
                 ? "Share your website. We’ll send three practical improvements within one business day. No call required."
                 : "Tell us a little about your project. We’ll reply within one business day with a useful next step."}
             </p>
@@ -76,7 +81,7 @@ function ContactForm({
               className="studio-glass-dark h-fit p-8 text-sunset"
             >
               <h2 className="text-2xl font-semibold">
-                Your {review ? "review request" : "message"} is in.
+                Your {quote ? "quote request" : review ? "review request" : "message"} is in.
               </h2>
               <p className="mt-4">
                 We’ve saved your request and will reply within one business day.
@@ -98,7 +103,7 @@ function ContactForm({
               }}
               data-clarity-mask="true"
               aria-label={
-                review ? "Request a website review" : "Project inquiry"
+                quote ? "Request a free quote" : review ? "Request a website review" : "Project inquiry"
               }
               className="studio-glass-dark p-6 text-sunset sm:p-8"
             >
@@ -127,7 +132,7 @@ function ContactForm({
                     />
                   </label>
                 </div>
-                {review ? (
+                {quote ? null : review ? (
                   <input type="hidden" name="service" value={initialService || "website-development"} />
                 ) : <label className="block text-sm">
                   Service
@@ -145,7 +150,7 @@ function ContactForm({
                     ))}
                   </select>
                 </label>}
-                <label className="block text-sm">
+                {!quote && <label className="block text-sm">
                   Website {review ? "" : "(optional — leave blank if you don’t have one)"}
                   <input
                     className={inputClass}
@@ -157,9 +162,9 @@ function ContactForm({
                     maxLength={500}
                     placeholder="yourbusiness.ca"
                   />
-                </label>
+                </label>}
                 <label className="block text-sm">
-                  {review
+                  {quote ? "What would you like a quote for?" : review
                     ? "Anything you’d like us to look at? (optional)"
                     : "Tell us about your project"}
                   <textarea
@@ -170,7 +175,7 @@ function ContactForm({
                     minLength={10}
                     maxLength={2000}
                     placeholder={
-                      review
+                      quote ? "I run a plumbing business in Ottawa and need a website where customers can book a visit." : review
                         ? "For example: help visitors request a quote."
                         : "What do you need, and when would you like to start?"
                     }
@@ -198,7 +203,7 @@ function ContactForm({
                 >
                   {status === "sending"
                     ? "Saving your request…"
-                    : review
+                    : quote ? "Request my free quote" : review
                       ? "Get my free website review"
                       : "Send message"}
                 </button>

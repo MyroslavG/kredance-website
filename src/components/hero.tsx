@@ -1,5 +1,4 @@
 import Link from "next/link";
-import { ArrowDownRight, ArrowUpRight } from "lucide-react";
 import styles from "./studio-home.module.css";
 
 export function Hero() {
@@ -8,18 +7,16 @@ export function Hero() {
       <div className="studio-container">
         <div className={styles.intro}>
           <h1 id="home-title" className="studio-home-title">
-            Get seen.<br /><span>Get <em>enquiries.</em></span>
+            Get more calls.<br /><span>Book <em>more jobs.</em></span>
           </h1>
-          <p>We design websites and run Facebook and Google Ads to help businesses get noticed and turn interest into real enquiries.</p>
+          <p>We build websites, run Google and Facebook ads, and automate follow-ups so you can respond to new leads faster.</p>
           <div className={styles.actions}>
-            <Link href="/contact" data-placement="hero" className="studio-button">
-              Start a project
-              <ArrowUpRight size={16} aria-hidden="true" />
+            <Link href="/contact?intent=quote" data-placement="hero" className="studio-button">
+              Get more leads
             </Link>
-            <Link href="#selected-work" className="studio-button studio-button--outline">
-              See our work
-              <ArrowDownRight size={16} aria-hidden="true" />
-            </Link>
+            <a href="#client-results" className="studio-button studio-button--outline">
+              See how we get you more leads
+            </a>
           </div>
         </div>
       </div>
