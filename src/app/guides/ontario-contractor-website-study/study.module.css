@@ -46,8 +46,13 @@
 .table tbody th { font-weight: 500; color: var(--studio-ink); }
 .table th:not(:first-child), .table td { text-align: center; }
 .table tbody tr:nth-child(even) { background: #fcf8fa; }
-.download { display: inline-flex; align-items: center; gap: 10px; margin-top: 20px; font-size: 14px; font-weight: 500; }
+.preview { display: block; border: 1px solid #c9b7c5; border-radius: 1rem; overflow: hidden; cursor: zoom-in; }
+.preview img { display: block; width: 100%; height: auto; }
+.caption { margin-top: 12px; color: var(--studio-muted); font-size: 14px; line-height: 1.6; }
+.downloads { display: flex; flex-wrap: wrap; gap: 0 22px; margin-top: 12px; }
+.download { display: inline-flex; align-items: center; gap: 8px; min-height: 44px; font-size: 14px; font-weight: 500; }
 .download svg { flex-shrink: 0; }
+.citation { overflow-wrap: anywhere; }
 
 @media (max-width: 520px) {
   .metrics { grid-template-columns: 1fr; gap: 12px; }

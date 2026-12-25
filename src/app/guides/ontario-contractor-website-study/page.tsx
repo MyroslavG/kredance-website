@@ -1,6 +1,8 @@
+import Image from "next/image";
 import Link from "next/link";
 import { Download } from "lucide-react";
 import { guides } from "@/lib/guides";
+import { siteConfig } from "@/lib/site";
 import study from "../../../../public/research/ontario-contractor-website-study-2026.json";
 import { createGuideMetadata, GuideArticle } from "../_components/guide-article";
 import styles from "../guides.module.css";
@@ -10,6 +12,12 @@ const guide = guides.find(({ slug }) => slug === "ontario-contractor-website-stu
 export const metadata = createGuideMetadata(guide);
 
 const { totals, byTrade } = study;
+const chart = "/research/Kredance-Ontario-contractor-websites";
+const studyUrl = `${siteConfig.url}${guide.path}`;
+const citationDate = new Intl.DateTimeFormat("en-GB", {
+  dateStyle: "long",
+  timeZone: "UTC",
+}).format(new Date(guide.published));
 const metrics = [
   { label: "Clickable phone link", count: totals.phoneLink, detail: "On the homepage" },
   { label: "Quote or booking action", count: totals.quoteOrBookingAction, detail: "On the homepage" },
@@ -20,6 +28,7 @@ const metrics = [
 const contents = [
   { id: "findings", title: "Key findings" },
   { id: "by-trade", title: "Results by trade" },
+  { id: "chart", title: "Chart and citation" },
   { id: "improvements", title: "What to check on your site" },
   { id: "methodology", title: "Methodology and limitations" },
 ] as const;
@@ -79,7 +88,39 @@ export default function OntarioContractorWebsiteStudy() {
           </table>
         </div>
         <p>In this sample, eight HVAC homepages and three general contracting homepages had an explicit quote or booking action. Different trade websites may serve different customer needs, including emergency calls, longer planning cycles or commercial work. Ten observations per trade are too few to infer a province-wide ranking.</p>
-        <a href="/research/ontario-contractor-website-study-2026.json" download className={researchStyles.download}><Download size={18} aria-hidden="true" /> Download aggregate research data (JSON)</a>
+      </section>
+
+      <section id="chart" className={styles.section}>
+        <h2>Chart and citation</h2>
+        <figure>
+          <a href={`${chart}.png`} className={researchStyles.preview} aria-label="Open the full-size contractor website chart">
+            <Image
+              src={`${chart}.png`}
+              alt="Contact options on Ontario contractor homepages, overall and by trade"
+              width={1836}
+              height={2376}
+              sizes="(max-width: 800px) 94vw, 740px"
+            />
+          </a>
+          <figcaption className={researchStyles.caption}>
+            Of {totals.websites} homepages, {totals.bothPhoneAndAction} had both a phone link and a quote or booking option,{" "}
+            {totals.phoneLink - totals.bothPhoneAndAction} had only a phone link,{" "}
+            {totals.quoteOrBookingAction - totals.bothPhoneAndAction} had only a quote or booking option and{" "}
+            {totals.websites - totals.phoneLink - totals.quoteOrBookingAction + totals.bothPhoneAndAction} had neither.
+            We checked the HTML only, so we may have missed options loaded by JavaScript.
+            This small, non-random sample cannot represent all Ontario contractors.
+          </figcaption>
+        </figure>
+        <div className={researchStyles.downloads}>
+          <a href={`${chart}.png`} download className={researchStyles.download}><Download size={17} aria-hidden="true" /> Download chart (PNG)</a>
+          <a href={`${chart}.pdf`} download className={researchStyles.download}><Download size={17} aria-hidden="true" /> Download chart (PDF)</a>
+          <a href="/research/ontario-contractor-website-study-2026.json" download className={researchStyles.download}><Download size={17} aria-hidden="true" /> Aggregate data (JSON)</a>
+        </div>
+        <h3>Suggested citation</h3>
+        <p className={researchStyles.citation}>
+          {study.publisher}. <cite>{guide.title}</cite>. {citationDate}.{" "}
+          <a href={studyUrl}>{studyUrl}</a>
+        </p>
       </section>
 
       <section id="improvements" className={styles.section}>
@@ -105,7 +146,6 @@ export default function OntarioContractorWebsiteStudy() {
         </ul>
         <p>We examined the HTML returned by the websites. Client-side widgets may be missed, and a detected element may be hidden by styling. We did not submit enquiries, check message delivery, assess screen layouts, measure traffic or establish conversion rates. The sample was non-random, so these findings should be read as a snapshot of the reviewed websites.</p>
         <p>Results are aggregated to avoid identifying individual businesses. Kredance provides website and lead-generation services and conducted this study as its own research. The company-level observations and source records were retained for verification.</p>
-        <p><strong>Suggested citation.</strong> Kredance, <em>Ontario contractor website study: 40 websites reviewed</em>, 22 December 2026.</p>
       </section>
     </GuideArticle>
   );
