@@ -1,5 +1,7 @@
 // Sources and scope: docs/portfolio-sources.md (reviewed 2026-10-17).
 // Describe published work without inferring technologies or performance results.
+import { salonConversations } from "./salon-results";
+
 export const portfolioAdditions = [
   {
     slug: "skyline-flow",
@@ -99,20 +101,23 @@ export const portfolioAdditions = [
     relatedServices: [{ title: "Mobile App Development", href: "/services/mobile-app-development" }],
   },
   {
-    slug: "white-beauty-space",
-    title: "White Beauty Space Website & SEO",
+    slug: "ottawa-beauty-salon",
+    title: "Website, SEO & Ads for an Ottawa Salon",
     category: "Website",
-    description: "Website redesign and SEO for an Ottawa beauty salon, presenting its services and online booking options.",
+    description: "We redesigned the salon’s website for local search and online booking. We also run Meta ads so people in Ottawa can message the salon directly.",
     sections: [
-      { heading: "Project Overview", content: "Kredance's work for White Beauty Space covers a website redesign and SEO. The Ottawa salon's website introduces its beauty services, team and location, with links to online appointment booking." },
-      { heading: "Service Information", content: "Visitors can explore manicure, pedicure and laser hair removal services, read practical information and frequently asked questions, and find the salon's contact and booking details." },
-      { heading: "Connecting Service Research with Booking", content: "The site combines practical service information with the salon's location and booking links. A customer researching a treatment can review the relevant service details, find answers to common questions and choose the next step. The redesign and SEO scope focused on presenting those pages clearly." },
+      { heading: "Project Overview", content: "This Ottawa salon offers manicures, pedicures and laser hair removal. Clients can book online or message the team if they have questions before choosing a treatment." },
+      { heading: "Website Redesign & SEO", content: "We organised the site around the treatments people search for. Visitors can read answers to common questions and find the booking link next to the treatment details." },
+      { heading: "Meta Ads", content: "We run Meta ads for the salon’s laser hair removal and nail services. Someone interested in a treatment can message the salon directly from the ad to ask about pricing or availability." },
+      {
+        heading: "Conversations before and after launch",
+        content: `In the 30 days before the ads launched, people started ${salonConversations.before} conversations with the salon on Facebook and Instagram. In the first 30 days with ads, that number rose to ${salonConversations.after}. Meta attributed ${salonConversations.paid} of those conversations to ads and classified the other ${salonConversations.organic} as organic.`,
+      },
     ],
-    liveUrl: "https://www.whitebeautyspace.ca/",
-    liveLinkLabel: "Visit Live Site",
     relatedServices: [
       { title: "Website Development", href: "/services/website-development" },
       { title: "Website SEO", href: "/services/website-seo" },
+      { title: "Meta Ads", href: "/services/facebook-lead-generation" },
     ],
   },
   {

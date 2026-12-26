@@ -1,10 +1,12 @@
+import { roofingResults } from "@/lib/roofing-results";
+import { salonConversations } from "@/lib/salon-results";
 import { testimonials } from "@/lib/testimonials";
 import { Hero } from "@/components/hero";
 import { HomeCampaignFeature } from "@/components/home-campaign-feature";
 import { HomeTestimonials } from "@/components/home-testimonials";
 import { createPageMetadata } from "@/lib/metadata";
 import Link from "next/link";
-import { PanelsTopLeft, Megaphone, Search, Workflow } from "lucide-react";
+import { ArrowRight, ArrowUpRight, PanelsTopLeft, Megaphone, Search, Workflow } from "lucide-react";
 import styles from "@/components/studio-home.module.css";
 
 const title = "Website Design & Digital Advertising | Kredance";
@@ -16,20 +18,78 @@ export const metadata = createPageMetadata({
     "Kredance builds websites and runs Google and Facebook ads for service businesses. See our work and get a free quote for a website, ads or both.",
 });
 
-const clientExamples = [
-  {
-    project: "/portfolio/skyline-flow",
-    title: "Plumbing quotes in Toronto",
-    story: "We paired Skyline Flow’s ads with a website that lets homeowners describe a repair or renovation. The plumber has the job details before calling back.",
-    link: "View the Skyline Flow project",
-  },
-  {
-    project: "/portfolio/white-beauty-space",
-    title: "Salon bookings in Ottawa",
-    story: "We put the booking link next to the treatment details. A customer reading about laser hair removal can go straight to the salon’s calendar without calling for availability.",
-    link: "View the White Beauty Space project",
-  },
-] as const;
+function RoofingResult() {
+  const { formLeads, days, costPerLeadCad } = roofingResults;
+
+  return (
+    <article className={`studio-glass ${styles.example}`}>
+      <h3>Metal roofing in the GTA</h3>
+      <p className={styles.servicesProvided}>Facebook ads &amp; automated lead delivery</p>
+      <dl className={`${styles.metrics} ${styles.leadMetrics}`}>
+        <div>
+          <dt>Form leads in {days} days</dt>
+          <dd>{formLeads}</dd>
+        </div>
+        <div>
+          <dt>Cost per lead</dt>
+          <dd><small>C$</small>{costPerLeadCad}</dd>
+        </div>
+      </dl>
+      <p className={styles.resultSummary}>
+        When someone requests a roofing estimate on Facebook, the roofer gets their contact and property details in one message on their phone.
+      </p>
+      <Link href="/portfolio/roofing-lead-generation" className="studio-button" aria-label="View project for metal roofing in the GTA">
+        View project <ArrowRight size={18} aria-hidden="true" />
+      </Link>
+    </article>
+  );
+}
+
+function SalonResult() {
+  const project = "/portfolio/ottawa-beauty-salon";
+  const review = testimonials.find(({ projectHref }) => projectHref === project);
+  if (!review) return null;
+
+  const { before, after } = salonConversations;
+  const comparison = [
+    { label: "Before", count: before },
+    { label: "After", count: after },
+  ];
+  const change = Math.round(((after - before) / before) * 100);
+  const peak = Math.max(before, after);
+
+  return (
+    <article className={`studio-glass ${styles.example}`}>
+      <h3>Beauty salon in Ottawa</h3>
+      {review.services && <p className={styles.servicesProvided}>{review.services}</p>}
+      <div className={styles.metrics}>
+        <div className={styles.growth}>
+          <strong><ArrowUpRight aria-hidden="true" />+{change}%</strong>
+          <span>Total conversations in 30 days</span>
+        </div>
+        <dl className={styles.bars} aria-label="Facebook and Instagram conversations in the 30 days before and after ads launched">
+          {comparison.map(({ label, count }) => (
+            <div key={label}>
+              <dt>{label}</dt>
+              <dd>
+                <span className={styles.track} aria-hidden="true">
+                  <span style={{ width: `${(count / peak) * 100}%` }} />
+                </span>
+                {count}
+              </dd>
+            </div>
+          ))}
+        </dl>
+      </div>
+      <figure>
+        <blockquote>“{review.content}”</blockquote>
+      </figure>
+      <Link href={project} className="studio-button" aria-label={`View project for ${review.role}`}>
+        View project <ArrowRight size={18} aria-hidden="true" />
+      </Link>
+    </article>
+  );
+}
 
 const services = [
   {
@@ -66,21 +126,8 @@ export default function Home() {
         <div className="studio-container">
           <h2 id="results-title" className={styles.heading}>What changed for our clients</h2>
           <div className={styles.offerGrid}>
-            {clientExamples.map(({ project, title, story, link }) => {
-              const review = testimonials.find(({ projectHref }) => projectHref === project);
-              if (!review) return null;
-              return (
-                <article key={project} className={`studio-glass ${styles.example}`}>
-                  <h3>{title}</h3>
-                  <figure>
-                    <blockquote>“{review.content}”</blockquote>
-                    <figcaption>{review.name}, {review.role}</figcaption>
-                  </figure>
-                  <p>{story}</p>
-                  <Link href={project} className={styles.textLink}>{link}</Link>
-                </article>
-              );
-            })}
+            <RoofingResult />
+            <SalonResult />
           </div>
         </div>
       </section>

@@ -79,7 +79,7 @@ const updatedPages = new Set<string>([
   "/guides/facebook-lead-handoff-checklist",
   "/portfolio/roofing-lead-generation",
   "/portfolio/skyline-flow",
-  "/portfolio/white-beauty-space",
+  "/portfolio/ottawa-beauty-salon",
 ]);
 
 const december22Updates = new Set([

@@ -75,7 +75,7 @@ export default function WebsiteSeoPage() {
           },
         ]}
         relatedProjects={[
-          { title: "White Beauty Space Website & SEO", href: "/portfolio/white-beauty-space" },
+          { title: "Website, SEO & Ads for an Ottawa Salon", href: "/portfolio/ottawa-beauty-salon" },
           { title: "CFMoto Kyiv", href: "/portfolio/cfmoto-kyiv", image: "https://www.kredance.com/wp-content/uploads/2026/02/cfmoto-495x400.jpg" },
           { title: "Tamar Film Website", href: "/portfolio/tamar-film-website", image: "https://www.kredance.com/wp-content/uploads/2025/12/tamarfilm_logo-e1766688086840-495x400.jpg" },
           { title: "ConsoleGroup", href: "/portfolio/consolegroup", image: "https://www.kredance.com/wp-content/uploads/2024/10/ss-495x400.png" },

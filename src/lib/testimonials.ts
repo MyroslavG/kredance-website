@@ -1,7 +1,8 @@
 export interface Testimonial {
-  name: string;
+  name?: string;
   role: string;
   content: string;
+  services?: string;
   paraphrased?: boolean;
   rating?: number;
   projectHref?: `/portfolio/${string}`;
@@ -12,6 +13,7 @@ export const testimonials: Testimonial[] = [
   {
     name: "Volodymyr",
     role: "Skyline Flow",
+    services: "Website design & Meta ads",
     projectHref: "/portfolio/skyline-flow",
     content:
       "The site explains our plumbing services clearly and gives customers an easy way to request a quote. Myroslav also took care of the advertising.",
@@ -31,9 +33,9 @@ export const testimonials: Testimonial[] = [
       "We wanted people to understand the kinds of events we organise. The website brings everything together without making it complicated.",
   },
   {
-    name: "Katya Boiko",
-    role: "White Beauty Space",
-    projectHref: "/portfolio/white-beauty-space",
+    role: "Ottawa beauty salon",
+    services: "Website redesign, SEO & Meta ads",
+    projectHref: "/portfolio/ottawa-beauty-salon",
     content:
       "The redesign makes our services easier to explore and booking easy to find. I also appreciated the work on SEO.",
   },

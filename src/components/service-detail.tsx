@@ -56,7 +56,7 @@ export function ServiceDetail({
   const contactHref = `/contact?service=${service}#inquiry-form`;
   const proofName: Record<string, string> = {
     "website-development": "Volodymyr",
-    "website-seo": "Katya Boiko",
+    "website-seo": "Ottawa beauty salon",
     ecommerce: "Olha Hylevych",
     "google-ads": "Seyfullah Fidan",
     "advertisement-creation": "Volodymyr",
@@ -64,7 +64,7 @@ export function ServiceDetail({
     "mobile-app-development": "Oleksa Voznyak",
     "ai-integration": "Emmanuel Akintayo",
   };
-  const proof = testimonials.find((item) => item.name === proofName[service]);
+  const proof = testimonials.find((item) => (item.name ?? item.role) === proofName[service]);
   return (
     <>
       <BreadcrumbJsonLd
@@ -317,7 +317,8 @@ export function ServiceDetail({
                     “{proof.content}”
                   </blockquote>
                   <figcaption className="mt-4 text-sm text-white/60">
-                    {proof.name} · {proof.role}
+                    {proof.name && `${proof.name} · `}{proof.role}
+                    {proof.services && <span className="mt-1 block">{proof.services}</span>}
                   </figcaption>
                 </figure>
               )}
