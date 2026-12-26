@@ -55,6 +55,12 @@
   margin-top: clamp(2rem, 3.2vw, 2.625rem);
 }
 
+.intro .actions a {
+  min-height: 3.5rem;
+  padding-inline: clamp(1rem, 4vw, 1.75rem);
+  font-size: 1rem;
+}
+
 .results {
   scroll-margin-top: var(--site-header-height);
   padding-block: clamp(2rem, 4vw, 4rem);
@@ -200,7 +206,7 @@
 }
 @media (max-width: 35rem) {
   .intro .actions { flex-direction: column; }
-  .intro .actions a { width: min(100%, 16rem); }
+  .intro .actions a { width: min(100%, 18rem); }
   .offerGrid, .closingGrid { grid-template-columns: 1fr; }
 }
 @media (max-height: 32rem) and (orientation: landscape) {
