@@ -2,7 +2,8 @@
 
 import { motion } from "framer-motion";
 import Link from "next/link";
-import { testimonials, type Testimonial } from "@/lib/testimonials";
+import { Quote } from "lucide-react";
+import { testimonials } from "@/lib/testimonials";
 import { TestimonialRating } from "./testimonial-rating";
 
 export function Testimonials() {
@@ -27,7 +28,7 @@ export function Testimonials() {
         <div className="mt-20 grid md:grid-cols-2 gap-6">
           {testimonials.map((testimonial, i) => (
             <motion.div
-              key={testimonial.name}
+              key={testimonial.name ?? testimonial.role}
               initial={{ opacity: 0, y: 20 }}
               whileInView={{ opacity: 1, y: 0 }}
               viewport={{ once: true, margin: "-50px" }}
@@ -49,19 +50,23 @@ export function Testimonials() {
                 &ldquo;{testimonial.content}&rdquo;
               </p>
               <div className="mt-6 flex items-center gap-3">
-                <div className="h-10 w-10 rounded-full bg-neon-navy flex items-center justify-center">
-                  <span className="text-sm font-semibold text-sunset">
-                    {testimonial.name
-                      .split(" ")
-                      .map((n) => n[0])
-                      .join("")}
-                  </span>
+                <div aria-hidden="true" className="h-10 w-10 shrink-0 rounded-full bg-neon-navy flex items-center justify-center text-sunset">
+                  {testimonial.name ? (
+                    <span className="text-sm font-semibold">
+                      {testimonial.name.split(" ").map((n) => n[0]).join("")}
+                    </span>
+                  ) : (
+                    <Quote size={18} />
+                  )}
                 </div>
                 <div>
                   <div className="text-sm font-semibold text-nebulosity">
-                    {testimonial.name}
+                    {testimonial.name ?? testimonial.role}
                   </div>
-                  <div className="text-xs text-wild-dove">{testimonial.role}</div>
+                  {testimonial.name && <div className="text-xs text-wild-dove">{testimonial.role}</div>}
+                  {testimonial.services && (
+                    <div className="mt-1 text-sm text-nebulosity">{testimonial.services}</div>
+                  )}
                   {testimonial.projectHref && (
                     <Link
                       href={testimonial.projectHref}

@@ -81,7 +81,7 @@ export default function WebsiteDevelopmentPage() {
         ]}
         relatedProjects={[
           { title: "Skyline Flow Website & Ads", href: "/portfolio/skyline-flow" },
-          { title: "White Beauty Space Website & SEO", href: "/portfolio/white-beauty-space" },
+          { title: "Website, SEO & Ads for an Ottawa Salon", href: "/portfolio/ottawa-beauty-salon" },
           { title: "Neon Vibez Website", href: "/portfolio/neon-vibez", image: "https://www.kredance.com/wp-content/uploads/2026/01/Neon-Vibez-Logo-411x400.png" },
           { title: "Tamar Film Website", href: "/portfolio/tamar-film-website", image: "https://www.kredance.com/wp-content/uploads/2025/12/tamarfilm_logo-e1766688086840-495x400.jpg" },
           { title: "Fidan Construction", href: "/portfolio/fidan-construction", image: "https://www.kredance.com/wp-content/uploads/2025/03/fidan1-495x400.png" },

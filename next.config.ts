@@ -5,7 +5,9 @@ const nextConfig: NextConfig = {
   async redirects() {
     return [
       { source: "/clients", destination: "/dashboard", permanent: true },
-      { source: "/portfolio/prime-metal-roofing", destination: "/portfolio/roofing-lead-generation", permanent: true },
+      // Keep former named URLs separate from anonymous campaign results.
+      { source: "/portfolio/prime-metal-roofing", destination: "/portfolio", permanent: true },
+      { source: "/portfolio/white-beauty-space", destination: "/portfolio", permanent: true },
       { source: "/services/news", destination: "/guides", permanent: true },
       ...legacyRedirects.map(([source, destination]) => ({
         source,

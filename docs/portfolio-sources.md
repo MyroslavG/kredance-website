@@ -27,13 +27,13 @@ overlapping entries keep their existing URLs. All 30 existing projects remain.
 | Help Me Study App | `/portfolio/help-me-study` | https://www.linkedin.com/feed/update/urn:li:activity:7253804103191924737/ | Added |
 | Kredance Website | `/portfolio/kredance-website` | https://www.kredance.com/ | Added |
 | Frequo App | `/portfolio/frequo-app` | https://apps.apple.com/ca/app/frequo/id6759203714 | Added |
-| White Beauty Space Website Redesign & SEO | `/portfolio/white-beauty-space` | https://www.whitebeautyspace.ca/ | Added |
+| Ottawa beauty salon | `/portfolio/ottawa-beauty-salon` | Withheld for anonymity | Added |
 | Care By Vikki Website | `/portfolio/care-by-vikki` | https://carebyvikki.com/ | Added |
 
 ## Content boundaries
 
 - The public Skyline Flow and Queen Cookie sites and Kolo App Store listing
-  were inspected in the browser. Frequo, White Beauty Space and Care By Vikki
+  were inspected in the browser. Frequo, the Ottawa salon and Care By Vikki
   were checked through their published pages. FeFa's summary comes from the
   description attached to the Kredance experience.
 - Help Me Study's attached entry is a preview/waitlist announcement. Its new

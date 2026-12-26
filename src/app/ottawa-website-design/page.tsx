@@ -23,7 +23,7 @@ const features = [
 
 const projects = [
   { name: "Fidan Construction", industry: "Ottawa · Construction", description: "A website with organised services, project information and contact options, supported by SEO and Google Ads.", href: "/portfolio/fidan-construction" },
-  { name: "White Beauty Space", industry: "Ottawa · Beauty & wellness", description: "A website redesign and SEO scope presenting treatment information and online appointment booking.", href: "/portfolio/white-beauty-space" },
+  { name: "Beauty salon", industry: "Ottawa · Beauty & wellness", description: "A redesigned salon website with online booking, plus SEO and Meta ads that let people message the salon.", href: "/portfolio/ottawa-beauty-salon" },
 ];
 
 const questions = [

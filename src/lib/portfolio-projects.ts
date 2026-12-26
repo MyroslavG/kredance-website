@@ -212,7 +212,7 @@ const linkedinOrder = [
   "help-me-study",
   "kredance-website",
   "frequo-app",
-  "white-beauty-space",
+  "ottawa-beauty-salon",
   "care-by-vikki"
 ];
 
@@ -228,7 +228,7 @@ export const portfolioProjects: PortfolioProject[] = [
   {
     title: "Roofing lead generation",
     category: "Advertising",
-    description: "A Facebook video ad, a higher-intent instant form, and a tested Make-to-Telegram handoff for an Ontario roofing business.",
+    description: "A Facebook video ad, a higher-intent instant form, and a tested Make-to-Telegram handoff for a metal roofer serving the Greater Toronto Area.",
     link: "/portfolio/roofing-lead-generation",
     image: {
       src: "/images/lead-generation-flow.svg",

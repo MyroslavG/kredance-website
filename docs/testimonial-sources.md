@@ -10,18 +10,37 @@ these entries were added to the website.
 | Skyline Flow | Volodymyr |
 | Queen Cookie | Olha Hylevych |
 | FeFa Event Agency | Daryna Khraniuk |
-| White Beauty Space | Katya Boiko |
+| Ottawa beauty salon | Attribution withheld |
 | Care By Vikki | Viktoria Siran |
 | Fidan Construction | Seyfullah Fidan |
 
-The published text matches the six approved drafts. Only company names are
-used below the author names because job titles were not supplied. No numerical
+The published text matches the six approved drafts. The salon review uses
+a generic description at the site owner’s request. No numerical
 star ratings were provided for these entries, so their cards show the quote
 and attribution without stars.
 
 Frequo is excluded at the site owner's request. Existing testimonials are
 retained. These are client testimonials, not LinkedIn colleague recommendations.
 
-## Roofing case study — 24 October 2026
+## Advertising services — 26 December 2026
 
-The site owner confirmed publication permission is not established and requested an anonymous case study. The named roofing testimonial and branded media have been removed from the current site. The earlier testimonial was an editorial rendering of owner-supplied feedback, not a client transcript or publication approval. No quantitative campaign results are published. Reinstating client identity, attributed feedback, or performance figures requires the corresponding approval. Earlier Git history and third-party caches may still contain previously published material.
+The site owner confirmed ongoing advertising for the Ottawa salon.
+Service summaries for the salon and Skyline Flow are Kredance’s
+descriptions of the work. Both client quotations remain as approved.
+
+## Anonymous campaign results
+
+The salon comparison uses Meta Business Suite’s conversations started on
+Facebook and Instagram. It compares the 30 days before advertising began
+with the first 30 days of advertising. The total rose from 105 to 339,
+including 182 conversations attributed to ads and 157 organic conversations
+in the second period. These counts include repeat conversations.
+
+The roofing case study reports 84 Facebook form submissions over 30 days.
+C$33.52 per lead is the average ad spend per submission across the two
+campaigns. The figure excludes service fees. No bookings or sales are
+inferred from these results.
+
+The roofing company and salon are anonymous. Keep the client names,
+personal attributions, live site links, branded media and source exports
+out of the case studies. The roofing project has no client testimonial.

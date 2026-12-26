@@ -21,20 +21,45 @@ test("the homepage hero fills the first screen and page progress follows scrolli
   await expect(page.locator("#client-results")).toBeInViewport();
 
   const results = page.getByRole("region", { name: "What changed for our clients" });
-  for (const project of ["/portfolio/skyline-flow", "/portfolio/white-beauty-space"]) {
-    const review = testimonials.find(({ projectHref }) => projectHref === project)!;
-    const example = results.getByRole("article").filter({ hasText: review.role });
-    await expect(example.locator("blockquote")).toHaveText(`“${review.content}”`);
-    await expect(example.getByRole("link")).toHaveAttribute("href", project);
+  const cards = results.getByRole("article");
+  await expect(cards).toHaveCount(2);
+  await expect(results).not.toContainText(/Nov 16|Dec 7|2026|Week [14]|Skyline Flow|Plumbing in Toronto/);
+  const roofing = cards.first();
+  await expect(roofing.getByRole("heading", { name: "Metal roofing in the GTA" })).toBeVisible();
+  await expect(roofing.locator("dt")).toHaveText(["Form leads in 30 days", "Cost per lead"]);
+  await expect(roofing.locator("dd")).toHaveText(["84", "C$33.52"]);
+  await expect(roofing.locator("blockquote, figcaption")).toHaveCount(0);
+  await expect(roofing).toContainText("When someone requests a roofing estimate");
+
+  const salon = cards.last();
+  const review = testimonials.find(({ projectHref }) => projectHref === "/portfolio/ottawa-beauty-salon")!;
+  await expect(salon.locator("figcaption")).toHaveCount(0);
+  await expect(salon.locator("blockquote")).toHaveText(`“${review.content}”`);
+  await expect(salon.getByText("Website redesign, SEO & Meta ads", { exact: true })).toBeVisible();
+  await expect(salon.getByText("+223%", { exact: true })).toBeVisible();
+  await expect(salon.getByText("Total conversations in 30 days")).toBeVisible();
+  await expect(salon.locator("dl")).toHaveAccessibleName(/Facebook and Instagram.*before and after ads launched/);
+  await expect(salon.locator("dt")).toHaveText(["Before", "After"]);
+  await expect(salon.locator("dd")).toHaveText(["105", "339"]);
+
+  for (const [name, href] of [
+    ["metal roofing in the GTA", "/portfolio/roofing-lead-generation"],
+    ["Ottawa beauty salon", "/portfolio/ottawa-beauty-salon"],
+  ]) {
+    const projectLink = results.getByRole("link", { name: `View project for ${name}` });
+    await expect(projectLink).toHaveText("View project");
+    await expect(projectLink).toHaveAttribute("href", href);
+    expect((await projectLink.boundingBox())!.height).toBeGreaterThanOrEqual(44);
   }
 
-  const demo = page.locator("#selected-work");
-  await demo.getByRole("combobox").selectOption("Roof inspection");
-  await demo.getByRole("button", { name: "Preview the owner’s alert" }).click();
-  await expect(demo.getByText("New roofing enquiry")).toBeVisible();
-  await expect(demo.getByText("Roof inspection · Ottawa")).toBeVisible();
-  await demo.getByRole("button", { name: "Show the form again" }).click();
-  await expect(demo.getByText("Facebook quote form", { exact: true })).toBeVisible();
+  const demo = page.getByRole("region", { name: "Quote requests on your phone" });
+  const alert = demo.getByRole("complementary", { name: "Example phone notification" });
+  await expect(alert).toContainText("New quote request");
+  await expect(alert).toContainText("Roof repair in Ottawa");
+  await expect(alert).toContainText("Alex · (613) 555-0142");
+  await expect(demo.getByRole("combobox")).toHaveCount(0);
+  await expect(demo.getByRole("link", { name: "See how it works" })).toHaveAttribute("href", "/portfolio/roofing-lead-generation");
+  await expect(demo.getByRole("link", { name: "Get a free quote" })).toHaveAttribute("href", "/contact?intent=quote");
 
   // Returning to the hero leaves the fragment in the URL.
   await page.evaluate(() => window.scrollTo({ top: 0, behavior: "instant" }));
@@ -49,6 +74,41 @@ test("the homepage hero fills the first screen and page progress follows scrolli
   await expect(progress).toHaveAttribute("aria-valuenow", "0");
   await page.evaluate(() => window.scrollTo({ top: document.documentElement.scrollHeight, behavior: "instant" }));
   await expect(progress).toHaveAttribute("aria-valuenow", "100");
+});
+
+test("the roofing card opens an anonymous case study with the same results", async ({ page }) => {
+  await page.goto("/");
+  await page.getByRole("button", { name: "Essential only" }).click();
+  await page.getByRole("link", { name: "View project for metal roofing in the GTA" }).click();
+  await expect(page).toHaveURL(/\/portfolio\/roofing-lead-generation$/);
+  await expect(page.getByRole("heading", { level: 1 })).toHaveText("84 roofing leads in 30 days.");
+  await expect(page.getByText(/C\$33\.52 in ad spend per form lead/)).toBeVisible();
+  await expect(page.locator('meta[name="description"]')).toHaveAttribute("content", /84 roofing form leads in 30 days at C\$33\.52/);
+  await expect(page.getByText(/campaign figures are private/)).toHaveCount(0);
+});
+
+test("project headers retain the title and back link without a separate category label", async ({ page }) => {
+  for (const slug of ["skyline-flow", "ottawa-beauty-salon"]) {
+    await page.goto(`/portfolio/${slug}`);
+    const header = page.locator("section").filter({ has: page.getByRole("heading", { level: 1 }) });
+    await expect(header.getByRole("link", { name: "All Projects" })).toHaveAttribute("href", "/portfolio");
+    await expect(header.getByText("Website", { exact: true })).toHaveCount(0);
+  }
+});
+
+test("the anonymous salon review links to the case study without identifying the business", async ({ page }) => {
+  await page.goto("/testimonials");
+  await page.getByRole("button", { name: "Essential only" }).click();
+  const card = page.locator(".studio-glass").filter({ hasText: "Ottawa beauty salon" });
+  await expect(card.getByText("Website redesign, SEO & Meta ads", { exact: true })).toBeVisible();
+  await expect(card.locator("p")).not.toContainText(/ads/i);
+  await card.getByRole("link", { name: "View the project for Ottawa beauty salon" }).click();
+  await expect(page).toHaveURL(/\/portfolio\/ottawa-beauty-salon$/);
+  await expect(page.getByRole("heading", { level: 1 })).toHaveText("Website, SEO & Ads for an Ottawa Salon");
+  await expect(page.getByRole("link", { name: "Visit Live Site" })).toHaveCount(0);
+  await expect(page.getByRole("heading", { name: "Meta Ads", exact: true })).toBeVisible();
+  await expect(page.getByText(/105 conversations.*Facebook and Instagram.*339.*182.*ads.*157.*organic/)).toBeVisible();
+  await expect(page.getByRole("link", { name: "Meta Ads", exact: true })).toHaveAttribute("href", "/services/facebook-lead-generation");
 });
 
 test("the new homepage and menu fit a 320px viewport", async ({ page }) => {
@@ -121,4 +181,7 @@ test("homepage testimonials bring each neighboring review into focus", async ({ 
   }
 
   expect(seen.size).toBe(total);
+  const salon = section.locator('[aria-roledescription="slide"]').filter({ hasText: "Ottawa beauty salon" });
+  await expect(salon.locator("figcaption")).toContainText("Website redesign, SEO & Meta ads");
+  await expect(salon.locator("blockquote")).not.toContainText(/ads/i);
 });

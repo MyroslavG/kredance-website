@@ -28,7 +28,6 @@ interface PortfolioDetailProps {
 
 export function PortfolioDetail({
   title,
-  category,
   description,
   sections,
   technologies,
@@ -60,14 +59,6 @@ export function PortfolioDetail({
               <ArrowLeft className="h-3.5 w-3.5" />
               All Projects
             </Link>
-            <motion.p
-              initial={{ opacity: 0, x: -20 }}
-              animate={{ opacity: 1, x: 0 }}
-              transition={{ duration: 0.5, delay: 0.1 }}
-              className="mb-4 font-mono text-xs text-[#ffabd3]"
-            >
-              {category}
-            </motion.p>
             <motion.h1
               initial={{ opacity: 0, y: 20 }}
               animate={{ opacity: 1, y: 0 }}

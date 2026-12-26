@@ -32,7 +32,11 @@ describe("canonical URLs and legacy redirects", () => {
       redirects.map(({ source, destination, permanent }) => [source, { destination, permanent }]),
     );
     assert.deepEqual(primaryRedirects.get("/portfolio/prime-metal-roofing"), {
-      destination: "/portfolio/roofing-lead-generation",
+      destination: "/portfolio",
+      permanent: true,
+    });
+    assert.deepEqual(primaryRedirects.get("/portfolio/white-beauty-space"), {
+      destination: "/portfolio",
       permanent: true,
     });
     assert.deepEqual(primaryRedirects.get("/services/news"), {

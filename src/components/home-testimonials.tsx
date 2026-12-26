@@ -53,7 +53,7 @@ export function HomeTestimonials() {
 
             return (
               <div
-                key={testimonial.name}
+                key={testimonial.name ?? testimonial.role}
                 role="group"
                 aria-roledescription="slide"
                 aria-label={`${position + 1} of ${entries.length}`}
@@ -72,7 +72,7 @@ export function HomeTestimonials() {
                     {testimonial.paraphrased ? testimonial.content : <>“{testimonial.content}”</>}
                   </blockquote>
                   <figcaption className={styles.byline}>
-                    <span className={styles.person}>{testimonial.name}</span>
+                    {testimonial.name && <span className={styles.person}>{testimonial.name}</span>}
                     {testimonial.projectHref ? (
                       <Link href={testimonial.projectHref} className={styles.company}>
                         {testimonial.role}
@@ -82,6 +82,7 @@ export function HomeTestimonials() {
                         {testimonial.role}{testimonial.paraphrased && " · Paraphrased feedback"}
                       </span>
                     )}
+                    {testimonial.services && <span className={styles.company}>{testimonial.services}</span>}
                   </figcaption>
                 </figure>
               </div>
@@ -103,7 +104,7 @@ export function HomeTestimonials() {
             {String(index + 1).padStart(2, "0")} / {String(entries.length).padStart(2, "0")}
           </span>
           <p className="sr-only" aria-live="polite" aria-atomic="true">
-            Testimonial {index + 1} of {entries.length}. {active.name}, {active.role}. {active.content}
+            Testimonial {index + 1} of {entries.length}. {active.name && `${active.name}, `}{active.role}. {active.services && `${active.services}. `}{active.content}
           </p>
           <button
             type="button"
