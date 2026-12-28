@@ -1,7 +1,7 @@
 "use client";
 
 import { useState } from "react";
-import { Check, Link as LinkIcon } from "lucide-react";
+import { CopyFeedback } from "./copy-feedback";
 
 export function SharePage({ className }: { className?: string }) {
   const [status, setStatus] = useState<"idle" | "copied" | "error">("idle");
@@ -21,7 +21,7 @@ export function SharePage({ className }: { className?: string }) {
   return (
     <div>
       <button type="button" onClick={copyLink} className={className}>
-        {status === "copied" ? <Check size={16} aria-hidden="true" /> : <LinkIcon size={16} aria-hidden="true" />}
+        <CopyFeedback copied={status === "copied"} size={16} />
         {status === "copied" ? "Link copied" : "Copy page link"}
       </button>
       <span role="status" className={status === "error" ? "mt-2 block text-sm" : "sr-only"}>

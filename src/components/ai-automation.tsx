@@ -1,7 +1,9 @@
 "use client";
 
+import { useSelectionTrack } from "./use-selection-track";
+
 import { useState } from "react";
-import { motion } from "framer-motion";
+import { motion, MotionConfig } from "framer-motion";
 import { Bot, Cpu, BarChart3, Workflow, ArrowRight, Play, Mail, FileText, FolderOpen } from "lucide-react";
 import Link from "next/link";
 import { GmailAutomationDemo } from "./demos/gmail-automation-demo";
@@ -45,6 +47,7 @@ type DemoTab = (typeof DEMO_TABS)[number]["id"];
 
 export function AIAutomation() {
   const [activeDemo, setActiveDemo] = useState<DemoTab>("gmail");
+  const tabsRef = useSelectionTrack<HTMLDivElement>(activeDemo);
 
   return (
     <section className="editorial-band pt-32 pb-24 relative overflow-hidden">
@@ -85,13 +88,15 @@ export function AIAutomation() {
 
         {/* Demo Selector Tabs */}
         <div id="try-it" className="scroll-mt-32">
-          <div className="mt-16 flex flex-wrap justify-center gap-2 sm:gap-3">
+          <div ref={tabsRef} data-track-selection="demo" className="mt-16 flex flex-wrap justify-center gap-2 sm:gap-3">
             {DEMO_TABS.map((tab) => {
               const Icon = tab.icon;
               const isActive = activeDemo === tab.id;
               return (
                 <button
                   key={tab.id}
+                  aria-label={tab.label}
+                  aria-pressed={isActive}
                   onClick={() => setActiveDemo(tab.id)}
                   className={`flex items-center gap-2 px-4 sm:px-5 py-2.5 rounded-full text-sm font-medium transition-all ${
                     isActive
@@ -107,14 +112,16 @@ export function AIAutomation() {
           </div>
 
           {/* Active Demo */}
-          <section aria-labelledby="ai-automation-demo-heading">
-            <h2 id="ai-automation-demo-heading" className="sr-only">
-              AI Automation Demos
-            </h2>
-            {activeDemo === "gmail" && <GmailAutomationDemo />}
-            {activeDemo === "statements" && <StatementsAutomationDemo />}
-            {activeDemo === "files" && <FileOrganizerDemo />}
-          </section>
+          <MotionConfig reducedMotion="user">
+            <section key={activeDemo} className="demo-panel" aria-labelledby="ai-automation-demo-heading">
+              <h2 id="ai-automation-demo-heading" className="sr-only">
+                AI Automation Demos
+              </h2>
+              {activeDemo === "gmail" && <GmailAutomationDemo />}
+              {activeDemo === "statements" && <StatementsAutomationDemo />}
+              {activeDemo === "files" && <FileOrganizerDemo />}
+            </section>
+          </MotionConfig>
         </div>
 
         {/* Services */}

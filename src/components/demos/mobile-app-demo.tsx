@@ -1,7 +1,8 @@
 "use client";
 
 import { useState, useCallback, useRef } from "react";
-import { motion, AnimatePresence, Reorder } from "framer-motion";
+import { MoveControls, restoreAt, useDemoUndo } from "./demo-actions";
+import { motion, AnimatePresence, Reorder, useReducedMotion } from "framer-motion";
 import {
   Smartphone,
   ArrowRight,
@@ -210,12 +211,21 @@ export function MobileAppDemo() {
     }));
   }, [currentScreenId]);
 
-  const removeComponent = useCallback((id: string) => {
-    setScreenComponents((prev) => ({
-      ...prev,
-      [currentScreenId]: (prev[currentScreenId] || []).filter((c) => c.id !== id),
-    }));
-  }, [currentScreenId]);
+  const reducedMotion = useReducedMotion();
+  const { remember, dismiss, feedback } = useDemoUndo();
+
+  function removeComponent(id: string) {
+    const index = currentComponents.findIndex((component) => component.id === id);
+    const component = currentComponents[index];
+    reorderComponents(currentComponents.filter((item) => item.id !== id));
+    remember(() => {
+      setActiveScreen(activeScreen);
+      setScreenComponents((prev) => ({
+        ...prev,
+        [currentScreenId]: restoreAt(prev[currentScreenId] ?? [], component, index),
+      }));
+    });
+  }
 
   const reorderComponents = useCallback((newOrder: DroppedComponent[]) => {
     setScreenComponents((prev) => ({
@@ -225,6 +235,7 @@ export function MobileAppDemo() {
   }, [currentScreenId]);
 
   const reset = useCallback(() => {
+    dismiss();
     setScreenComponents({
       home: [],
       search: [],
@@ -233,12 +244,13 @@ export function MobileAppDemo() {
       profile: [],
     });
     dropCounter.current = 0;
-  }, []);
+  }, [dismiss]);
 
   const totalComponents = Object.values(screenComponents).reduce((sum, arr) => sum + arr.length, 0);
 
   return (
     <section className="py-20 bg-white">
+      {feedback}
       <div className="mx-auto max-w-7xl px-6 lg:px-8">
         <motion.div
           initial={{ opacity: 0, y: 20 }}
@@ -292,7 +304,7 @@ export function MobileAppDemo() {
               {UI_COMPONENTS.map((comp) => {
                 const Icon = comp.icon;
                 return (
-                  <div
+                  <button type="button" onClick={() => addComponent(comp)}
                     key={comp.id}
                     draggable
                     onDragStart={(e) => handleDragStart(e, comp)}
@@ -305,7 +317,7 @@ export function MobileAppDemo() {
                   >
                     <Icon className="h-5 w-5 text-neon-navy/60" />
                     <span className="text-[10px] font-medium text-nebulosity">{comp.label}</span>
-                  </div>
+                  </button>
                 );
               })}
             </div>
@@ -351,13 +363,13 @@ export function MobileAppDemo() {
 
                 {/* Content area */}
                 <div className="flex-1 px-3 py-3 overflow-y-auto relative">
-                  <AnimatePresence mode="wait">
+                  <AnimatePresence initial={false}>
                     {currentComponents.length === 0 ? (
                       <motion.div
                         key="empty"
                         initial={{ opacity: 0 }}
                         animate={{ opacity: 1 }}
-                        exit={{ opacity: 0 }}
+                        exit={{ opacity: 0, position: "absolute", pointerEvents: "none" }}
                         className={`h-full flex flex-col items-center justify-center border-2 border-dashed rounded-2xl transition-colors ${
                           dragOver ? "border-blue-400 bg-blue-50/50" : "border-gray-200"
                         }`}
@@ -375,7 +387,7 @@ export function MobileAppDemo() {
                         key="content"
                         initial={{ opacity: 0 }}
                         animate={{ opacity: 1 }}
-                        exit={{ opacity: 0 }}
+                        exit={{ opacity: 0, position: "absolute", pointerEvents: "none" }}
                       >
                         <Reorder.Group
                           axis="y"
@@ -383,32 +395,40 @@ export function MobileAppDemo() {
                           onReorder={reorderComponents}
                           className="space-y-2"
                         >
-                          {currentComponents.map((comp) => (
-                            <Reorder.Item
-                              key={comp.id}
-                              value={comp}
-                              className="relative group"
-                            >
-                              <motion.div
-                                initial={{ opacity: 0, scale: 0.9 }}
-                                animate={{ opacity: 1, scale: 1 }}
-                                className="relative cursor-grab active:cursor-grabbing"
+                          <AnimatePresence initial={false}>
+                            {currentComponents.map((comp) => (
+                              <Reorder.Item
+                                exit={reducedMotion ? undefined : { opacity: 0, height: 0, overflow: "hidden", paddingBlock: 0, marginBlock: 0 }}
+                                transition={{ duration: 0.16 }}
+                                key={comp.id}
+                                value={comp}
+                                className="relative group pr-8"
                               >
-                                {/* Remove button */}
-                                <button
-                                  onClick={() => removeComponent(comp.id)}
-                                  className="absolute -top-1 -right-1 z-10 h-5 w-5 rounded-full bg-red-500 text-white flex items-center justify-center opacity-0 group-hover:opacity-100 transition-opacity shadow-sm"
+                                <div className="absolute -right-8 top-1/2 -translate-y-1/2">
+                                    <MoveControls vertical item={comp} items={currentComponents} onReorder={reorderComponents} />
+                                  </div>
+                                <motion.div
+                                  initial={reducedMotion ? false : { opacity: 0, scale: .96 }}
+                                  animate={{ opacity: 1, scale: 1 }}
+                                  className="relative cursor-grab active:cursor-grabbing"
                                 >
-                                  <X className="h-3 w-3" />
-                                </button>
-                                {/* Drag handle */}
-                                <div className="absolute left-0 top-1/2 -translate-y-1/2 -translate-x-0.5 opacity-0 group-hover:opacity-40 transition-opacity">
-                                  <GripVertical className="h-3 w-3 text-gray-400" />
-                                </div>
-                                <RenderedComponent component={comp} color={colorScheme} />
-                              </motion.div>
-                            </Reorder.Item>
-                          ))}
+
+                                  <button
+                                    aria-label={`Remove ${comp.label}`}
+                                    onClick={() => removeComponent(comp.id)}
+                                    className="absolute -top-1 -right-1 z-10 h-5 w-5 rounded-full bg-red-500 text-white flex items-center justify-center opacity-0 group-hover:opacity-100 group-focus-within:opacity-100 [@media(hover:none)]:opacity-100 transition-opacity shadow-sm"
+                                  >
+                                    <X className="h-3 w-3" />
+                                  </button>
+                                  {/* Drag handle */}
+                                  <div className="absolute left-0 top-1/2 -translate-y-1/2 -translate-x-0.5 opacity-0 group-hover:opacity-40 transition-opacity">
+                                    <GripVertical className="h-3 w-3 text-gray-400" />
+                                  </div>
+                                  <RenderedComponent component={comp} color={colorScheme} />
+                                </motion.div>
+                              </Reorder.Item>
+                            ))}
+                          </AnimatePresence>
                         </Reorder.Group>
                       </motion.div>
                     )}

@@ -98,3 +98,14 @@
   .modeSwitch button { font-size: 11px; }
 }
 @media (prefers-reduced-motion: reduce) { .modeSwitch button { transition: none; } }
+
+.totalWindow {
+  position: relative;
+  display: block;
+  overflow: clip;
+  font-variant-numeric: tabular-nums;
+}
+.totalWindow > span { display: block; }
+
+.totalWindow > [aria-hidden] { position: absolute; inset: 0; opacity: 0; }
+.totalWindow > [aria-hidden]::before { content: attr(data-amount); }

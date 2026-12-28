@@ -334,3 +334,169 @@ html {
   .studio-button { transition: none; }
   .studio-button:hover { translate: none; }
 }
+
+/* Keep the touch target still while the control responds to the press. */
+@media (prefers-reduced-motion: no-preference) {
+  :is(button, .studio-button, [role="button"], [data-slot="button"], summary):not(:disabled, [aria-disabled="true"], [role="switch"]) {
+    transition: background-color 160ms, border-color 160ms, color 160ms, box-shadow 160ms, opacity 150ms, translate 180ms, scale 140ms cubic-bezier(.2, .8, .3, 1);
+  }
+  :is(button, .studio-button, [role="button"], [data-slot="button"], summary):not(:disabled, [aria-disabled="true"], [role="switch"]):active {
+    scale: .97;
+    transition-duration: 100ms;
+  }
+  @supports (interpolate-size: allow-keywords) {
+    details::details-content {
+      overflow: clip;
+      interpolate-size: allow-keywords;
+      block-size: 0;
+      opacity: 0;
+      transition: block-size 185ms ease-out, opacity 140ms, content-visibility 185ms allow-discrete;
+    }
+    details[open]::details-content { block-size: auto; opacity: 1; }
+  }
+}
+
+@media (hover: hover) and (pointer: fine) and (prefers-reduced-motion: no-preference) {
+  [data-effect="magnet"] [data-placement="hero"]:is(:hover, :active) {
+    translate: var(--pointer-x, 0px) var(--pointer-y, 0px);
+    transition-duration: 100ms;
+  }
+  [data-effect="spotlight"] { position: relative; isolation: isolate; }
+  [data-effect="spotlight"]::before {
+    content: "";
+    position: absolute;
+    inset: 0;
+    z-index: -1;
+    pointer-events: none;
+    border-radius: inherit;
+    background: radial-gradient(20rem circle at var(--pointer-x) var(--pointer-y), #ef98c21c, transparent);
+    opacity: 0;
+    transition: opacity 150ms;
+  }
+  [data-effect="spotlight"][data-tracking]::before { opacity: 1; }
+}
+
+[data-track-selection="feature"] { --highlight: var(--color-neon-navy); }
+[data-track-selection="demo"] { --highlight: #ff6ab4; }
+
+/* A single moving background, scoped to each control group. */
+[data-track-selection="nav"] { --highlight: #f6dfec; }
+[data-track-selection="filter"] { --highlight: var(--color-neon-navy); }
+[data-track-selection="mode"] { --highlight: #44263b; }
+[data-track-selection="dashboard"] { --highlight: #f3e0ec; }
+[data-track-selection="chart"] { --highlight: white; --highlight-shadow: 0 2px 6px #60274416; }
+
+@media (max-width: 52.5rem) {
+  [data-track-selection="dashboard"] { --highlight: var(--dashboard-plum); }
+}
+
+@media (prefers-reduced-motion: no-preference) {
+  [data-track-selection] { position: relative; isolation: isolate; }
+  [data-track-selection]::before {
+    content: "";
+    position: absolute;
+    top: 0;
+    left: 0;
+    z-index: -1;
+    pointer-events: none;
+    width: var(--selection-width);
+    height: var(--selection-height);
+    translate: var(--selection-x) var(--selection-y);
+    border-radius: var(--selection-radius, 99px);
+    background: var(--highlight);
+    box-shadow: var(--highlight-shadow, none);
+    opacity: 0;
+    transition: translate 190ms cubic-bezier(.2,.85,.25,1), width 180ms, height 180ms, opacity 110ms;
+  }
+  [data-tracking-selection]::before { opacity: 1; }
+  [data-track-selection][data-tracking-selection] > :is(button[aria-pressed="true"], a[aria-current="page"]) {
+    background: transparent;
+    box-shadow: none;
+  }
+  [data-track-selection] > :is(button, a) { position: relative; }
+}
+
+.menu-glyph path { transform-origin: center; transition: transform .18s ease, opacity .12s; }
+.menu-glyph[data-open="true"] path:first-child { transform: rotate(45deg) translateY(5px); }
+.menu-glyph[data-open="true"] path:nth-child(2) { opacity: 0; transform: scaleX(0); }
+.menu-glyph[data-open="true"] path:last-child { transform: rotate(-45deg) translateY(-5px); }
+
+@media (prefers-reduced-motion: reduce) {
+  .menu-glyph path, [data-slot="sheet-content"], [data-slot="sheet-overlay"],
+  .site-header button svg, #main-content :is(button, .studio-button, summary) {
+    transition: none;
+    animation: none;
+  }
+}
+
+.copy-feedback { display: inline-grid; align-items: center; }
+.copy-feedback svg { grid-area: 1 / 1; }
+.copy-feedback svg:last-child { opacity: 0; transform: rotate(-30deg) scale(.5); }
+.copy-feedback[data-copied="true"] svg:first-child { opacity: 0; transform: rotate(30deg) scale(.5); }
+.copy-feedback[data-copied="true"] svg:last-child { opacity: 1; transform: none; }
+@media (prefers-reduced-motion: no-preference) {
+  .copy-feedback svg { transition: transform .16s ease-out, opacity .12s; }
+}
+
+/* Demo controls stay reachable with a keyboard or a single tap. */
+.demo-feedback {
+  position: fixed;
+  inset-inline: 0;
+  bottom: calc(1rem + env(safe-area-inset-bottom));
+  display: flex;
+  justify-content: center;
+  z-index: 80;
+  pointer-events: none;
+}
+.demo-feedback button {
+  display: flex;
+  gap: .55rem;
+  align-items: center;
+  background: var(--color-nebulosity);
+  border: 1px solid #ffffff35;
+  color: white;
+  border-radius: 99px;
+  padding: .65rem 1rem;
+  box-shadow: 0 5px 20px #31162c26;
+  pointer-events: auto;
+}
+.demo-move { display: inline-flex; }
+.demo-move button {
+  display: grid;
+  place-items: center;
+  width: 1.65rem;
+  height: 1.65rem;
+  color: var(--color-nebulosity);
+  border-radius: .45rem;
+}
+.demo-move button:disabled { opacity: .25; }
+.demo-move button:enabled:hover { background: #f8ebf3; }
+.demo-move[data-vertical] { flex-direction: column; }
+.workflow-node:focus-visible { outline: 2px solid currentColor; outline-offset: 4px; }
+
+@media (prefers-reduced-motion: no-preference) {
+  .demo-feedback button, .demo-panel {
+    animation: confirm-action 155ms ease-out;
+  }
+  @keyframes confirm-action {
+    from { opacity: 0; transform: translateY(5px) scale(.985); }
+    to { opacity: 1; transform: none; }
+  }
+  .site-header [aria-expanded] + [id$="-desktop"] {
+    transition: opacity 140ms, translate 165ms ease-out, display 165ms allow-discrete;
+    @starting-style { opacity: 0; translate: 0 -.35rem; }
+  }
+  .site-header [aria-expanded] + [id$="-desktop"][hidden] {
+    opacity: 0;
+    translate: 0 -.35rem;
+    pointer-events: none;
+  }
+
+  /* Keep selected text readable as the highlight crosses a long or wrapped row. */
+  [data-tracking-selection]:is([data-track-selection="filter"], [data-track-selection="mode"], [data-track-selection="feature"]) > button[aria-pressed="true"] {
+    background: color-mix(in srgb, var(--highlight) 82%, transparent);
+  }
+  @starting-style {
+    .menu-glyph[data-open="true"] path { transform: none; opacity: 1; }
+  }
+}

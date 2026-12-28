@@ -1,6 +1,7 @@
 "use client";
 
-import { useState } from "react";
+import { useSelectionTrack } from "./use-selection-track";
+import { useLayoutEffect, useRef, useState } from "react";
 import { estimateAdBudget } from "@/lib/ad-budget";
 import styles from "./ad-budget-calculator.module.css";
 
@@ -43,6 +44,7 @@ function displayCurrency(value: number) {
 
 export function AdBudgetCalculator() {
   const [mode, setMode] = useState<"spend" | "goal">("spend");
+  const selectionRef = useSelectionTrack<HTMLDivElement>(mode);
   const [values, setValues] = useState(example);
 
   const fields: CalculatorField[] = [
@@ -74,7 +76,7 @@ export function AdBudgetCalculator() {
   return (
     <div className={styles.calculator} data-clarity-mask="true">
       <div className={styles.controls}>
-        <div className={styles.modeSwitch} role="group" aria-label="Budget calculation method">
+        <div ref={selectionRef} data-track-selection="mode" className={styles.modeSwitch} role="group" aria-label="Budget calculation method">
           <button type="button" aria-pressed={mode === "spend"} onClick={() => setMode("spend")}>Start with a budget</button>
           <button type="button" aria-pressed={mode === "goal"} onClick={() => setMode("goal")}>Start with a goal</button>
         </div>
@@ -119,7 +121,7 @@ export function AdBudgetCalculator() {
           <>
             <dl className={styles.primaryResult}>
               <dt>Total campaign budget</dt>
-              <dd>{displayCurrency(estimate.totalBudget)}</dd>
+              <dd><BudgetTotal value={estimate.totalBudget} /></dd>
             </dl>
             <dl className={styles.resultList}>
               <div><dt>{mode === "goal" ? "Required ad spend" : "Ad spend"}</dt><dd>{displayCurrency(estimate.monthlySpend)}</dd></div>
@@ -138,5 +140,47 @@ export function AdBudgetCalculator() {
         <p className={styles.disclaimer}>Illustrative estimates before taxes. Actual enquiries, sales and campaign costs vary.</p>
       </div>
     </div>
+  );
+}
+
+// Only the final amount is exposed to the live region, even during rapid edits.
+function BudgetTotal({ value }: { value: number }) {
+  const amount = displayCurrency(value);
+  const current = useRef<HTMLSpanElement>(null);
+  const outgoing = useRef<HTMLSpanElement>(null);
+  const previous = useRef(value);
+
+  useLayoutEffect(() => {
+    const old = previous.current;
+    previous.current = value;
+    const before = displayCurrency(old);
+    const prior = outgoing.current;
+    const next = current.current;
+    if (!prior || !next || before === amount || matchMedia("(prefers-reduced-motion: reduce)").matches) return;
+
+    // The previous amount is decorative and never enters the live region.
+    const direction = value < old ? -1 : 1;
+    const timing = { duration: 170, easing: "cubic-bezier(.2,.8,.25,1)" };
+    prior.dataset.amount = before;
+    const leave = prior.animate([
+      { translate: "0 0", opacity: 1 },
+      { translate: `0 ${-direction * 100}%`, opacity: 0 },
+    ], timing);
+    const enter = next.animate([
+      { translate: `0 ${direction * 100}%`, opacity: .4 },
+      { translate: "0 0", opacity: 1 },
+    ], timing);
+    return () => {
+      leave.cancel();
+      enter.cancel();
+      delete prior.dataset.amount;
+    };
+  }, [amount, value]);
+
+  return (
+    <span className={styles.totalWindow}>
+      <span aria-hidden="true" ref={outgoing} />
+      <span ref={current}>{amount}</span>
+    </span>
   );
 }

@@ -132,3 +132,19 @@
 @media (prefers-reduced-motion: reduce) {
   .progressTrack span, .option { transition: none; }
 }
+
+@media (prefers-reduced-motion: no-preference) {
+  :is(.stepContent, .resultsLayout)[data-direction="1"] { --travel: 16px; }
+  :is(.stepContent, .resultsLayout)[data-direction="-1"] { --travel: -16px; }
+  :is(.stepContent, .resultsLayout):not([data-direction="0"]) {
+    animation: advance 180ms cubic-bezier(.2,.8,.2,1);
+  }
+
+}
+
+@keyframes advance {
+  from { translate: calc(var(--travel) * var(--reading-order, 1)) 0; opacity: .65; }
+}
+
+.audit:dir(rtl) { --reading-order: -1; }
+.controls svg:dir(rtl) { scale: -1 1; }
