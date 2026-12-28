@@ -41,7 +41,7 @@
 
 .carousel {
   --slide-width: min(66%, 46rem);
-  --slide-duration: .48s;
+  --slide-duration: 320ms;
   --slide-ease: cubic-bezier(.22, .8, .25, 1);
   width: min(100%, var(--studio-max));
   margin-inline: auto;
@@ -287,3 +287,6 @@ a.company:focus-visible {
     transition: none;
   }
 }
+
+.slide:dir(rtl) { translate: calc(var(--position) * -1 * (93% + .5rem)); }
+.controls:dir(rtl) svg { scale: -1 1; }

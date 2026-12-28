@@ -1,5 +1,6 @@
 "use client";
 
+import { useSelectionTrack } from "./use-selection-track";
 import { useRef, useState, type FormEvent } from "react";
 import Link from "next/link";
 import { Activity, ArrowRight, ChartNoAxesColumn, Check, ChevronRight, CircleHelp, Clock3, Inbox, LayoutDashboard, ListChecks, LogOut } from "lucide-react";
@@ -23,6 +24,7 @@ export function PortalWorkspace({ snapshot, busy, error, notice, select, selectC
   select: (id: string) => void; selectClient?: (id: string) => void; signOut: () => void; respond?: Respond;
 }) {
   const [view, setView] = useState<View>("overview");
+  const selectionRef = useSelectionTrack<HTMLElement>(view);
   const [showClientView, setShowClientView] = useState(false);
   const [taskId, setTaskId] = useState<string>();
   const content = useRef<HTMLDivElement>(null);
@@ -45,7 +47,7 @@ export function PortalWorkspace({ snapshot, busy, error, notice, select, selectC
   return (
     <div className={styles.workspace}>
       <aside className={styles.sidebar}>
-        <nav className={styles.navigation} aria-label="Client dashboard">
+        <nav ref={selectionRef} data-track-selection="dashboard" className={styles.navigation} aria-label="Client dashboard">
           {views.map(({ key, title, icon: Icon }) => (
             <button type="button" key={key} aria-pressed={view === key} disabled={!project && key !== "overview"} onClick={() => navigate(key)}>
               <Icon size={18} aria-hidden="true" />

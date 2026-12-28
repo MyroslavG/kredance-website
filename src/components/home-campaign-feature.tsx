@@ -1,10 +1,11 @@
+import { HomePointer } from "./home-pointer";
 import Link from "next/link";
 import { RoofingDemo } from "./roofing-demo";
 import styles from "./studio-home.module.css";
 
 export function HomeCampaignFeature() {
   return (
-    <section id="selected-work" className={styles.work} aria-labelledby="work-title">
+    <HomePointer effect="spotlight" id="selected-work" className={styles.work} aria-labelledby="work-title">
       <div className={`studio-container ${styles.workGrid}`}>
         <div>
           <h2 id="work-title" className={styles.heading}>Quote requests on your phone</h2>
@@ -18,6 +19,6 @@ export function HomeCampaignFeature() {
           <Link href="/contact?intent=quote" className={styles.textLink}>Get a free quote</Link>
         </div>
       </div>
-    </section>
+    </HomePointer>
   );
 }

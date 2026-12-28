@@ -1,8 +1,9 @@
 "use client";
 
 import { useEffect, useRef, useState } from "react";
+import { CopyFeedback } from "./copy-feedback";
 import Link from "next/link";
-import { ArrowLeft, ArrowRight, Check, Clipboard, RotateCcw } from "lucide-react";
+import { ArrowLeft, ArrowRight, Check, RotateCcw } from "lucide-react";
 import { siteConfig } from "@/lib/site";
 import {
   websiteAuditChecks,
@@ -21,6 +22,7 @@ const answerOptions: { value: AuditAnswer; label: string }[] = [
 export function WebsiteAudit() {
   const [answers, setAnswers] = useState<WebsiteAuditAnswers>({});
   const [step, setStep] = useState(0);
+  const [direction, setDirection] = useState(0);
   const [copyStatus, setCopyStatus] = useState("");
   const heading = useRef<HTMLHeadingElement>(null);
   const focusHeading = useRef(false);
@@ -37,6 +39,7 @@ export function WebsiteAudit() {
   function goToStep(nextStep: number) {
     focusHeading.current = true;
     setCopyStatus("");
+    setDirection(Math.sign(nextStep - step));
     setStep(nextStep);
   }
 
@@ -83,23 +86,25 @@ export function WebsiteAudit() {
             >
               <span style={{ width: `${summary.answered * 100 / summary.total}%` }} />
             </div>
-            <h2 ref={heading} tabIndex={-1} className={styles.question}>{check.question}</h2>
-            <p id="audit-question-help" className={styles.help}>{check.help}</p>
-            <fieldset className={styles.options} aria-describedby="audit-question-help">
-              <legend className="sr-only">{check.question}</legend>
-              {answerOptions.map((option) => (
-                <label key={option.value} className={styles.option}>
-                  <input
-                    type="radio"
-                    name={`audit-${check.id}`}
-                    value={option.value}
-                    checked={answers[check.id] === option.value}
-                    onChange={() => setAnswers((current) => ({ ...current, [check.id]: option.value }))}
-                  />
-                  <span>{option.label}</span>
-                </label>
-              ))}
-            </fieldset>
+            <div key={check.id} className={styles.stepContent} data-direction={direction}>
+              <h2 ref={heading} tabIndex={-1} className={styles.question}>{check.question}</h2>
+              <p id="audit-question-help" className={styles.help}>{check.help}</p>
+              <fieldset className={styles.options} aria-describedby="audit-question-help">
+                <legend className="sr-only">{check.question}</legend>
+                {answerOptions.map((option) => (
+                  <label key={option.value} className={styles.option}>
+                    <input
+                      type="radio"
+                      name={`audit-${check.id}`}
+                      value={option.value}
+                      checked={answers[check.id] === option.value}
+                      onChange={() => setAnswers((current) => ({ ...current, [check.id]: option.value }))}
+                    />
+                    <span>{option.label}</span>
+                  </label>
+                ))}
+              </fieldset>
+            </div>
             <div className={styles.controls}>
               <button type="button" className={styles.secondary} disabled={step === 0} onClick={() => goToStep(step - 1)}>
                 <ArrowLeft size={17} aria-hidden="true" /> Back
@@ -124,7 +129,7 @@ export function WebsiteAudit() {
           </aside>
         </div>
       ) : (
-        <div className={styles.resultsLayout}>
+        <div className={styles.resultsLayout} data-direction={direction}>
           <div className={styles.scoreCard}>
             <h2 ref={heading} tabIndex={-1}>Your website audit</h2>
             <p className={styles.score}>{summary.confirmed}<span> / {summary.total}</span></p>
@@ -136,7 +141,7 @@ export function WebsiteAudit() {
             </dl>
             <p className={styles.resultNote}>Your answers determine this checklist. A score is simply the number of checks you confirmed.</p>
             <div className={styles.resultButtons}>
-              <button type="button" className={`studio-button ${styles.copyButton}`} onClick={copyPlan}><Clipboard size={17} aria-hidden="true" /> Copy action plan</button>
+              <button type="button" className={`studio-button ${styles.copyButton}`} onClick={copyPlan}><CopyFeedback copied={copyStatus === "Action plan copied."} size={17} clipboard /> Copy action plan</button>
               <button type="button" className={styles.lightTextButton} onClick={() => goToStep(summary.total - 1)}>Change answers</button>
               <button type="button" className={styles.lightTextButton} onClick={restart}><RotateCcw size={15} aria-hidden="true" /> Start again</button>
             </div>

@@ -27,7 +27,8 @@ export function HomeTestimonials() {
     if (event.key !== "ArrowLeft" && event.key !== "ArrowRight") return;
 
     event.preventDefault();
-    advance(event.key === "ArrowLeft" ? -1 : 1);
+    const rtl = event.currentTarget.matches(":dir(rtl)");
+    advance((event.key === "ArrowLeft") !== rtl ? -1 : 1);
   }
 
   return (

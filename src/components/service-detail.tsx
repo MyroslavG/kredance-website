@@ -1,7 +1,9 @@
 "use client";
 
+import { useSelectionTrack } from "./use-selection-track";
+
 import { useState } from "react";
-import { motion, AnimatePresence } from "framer-motion";
+import { motion, MotionConfig } from "framer-motion";
 import Link from "next/link";
 import { usePathname } from "next/navigation";
 import { cleanService } from "@/lib/engagement/shared";
@@ -141,7 +143,7 @@ export function ServiceDetail({
           <h2 id="interactive-demo-heading" className="sr-only">
             Interactive {title} Demo
           </h2>
-          {demo}
+          <MotionConfig reducedMotion="user">{demo}</MotionConfig>
         </section>
       )}
 
@@ -374,6 +376,7 @@ function FeaturesSection({
   ctaLabel?: string;
 }) {
   const [active, setActive] = useState(0);
+  const featuresRef = useSelectionTrack<HTMLDivElement>(String(active));
 
   return (
     <section className="py-24 bg-white">
@@ -392,20 +395,13 @@ function FeaturesSection({
 
         <div className="grid lg:grid-cols-[1fr_1.2fr] gap-10">
           {/* Left — card list */}
-          <div className="flex flex-col gap-3">
+          <div ref={featuresRef} data-track-selection="feature" className="flex flex-col gap-3">
             {features.map((feature, i) => (
-              <motion.button
+              <button type="button"
                 key={feature.title}
-                initial={{ opacity: 0, x: -20 }}
-                whileInView={{ opacity: 1, x: 0 }}
-                viewport={{ once: true, margin: "-50px" }}
-                transition={{
-                  duration: 0.4,
-                  delay: i * 0.06,
-                  ease: [0.22, 1, 0.36, 1],
-                }}
+                aria-pressed={active === i}
                 onClick={() => setActive(i)}
-                className={`group relative text-left p-5 rounded-2xl border transition-all duration-300 cursor-pointer ${
+                className={`group relative text-left p-5 rounded-2xl border transition-colors duration-150 cursor-pointer ${
                   active === i
                     ? "bg-neon-navy border-neon-navy shadow-lg shadow-neon-navy/10"
                     : "bg-white border-black/5 hover:border-neon-navy/15 hover:bg-neon-navy/[0.02]"
@@ -427,20 +423,13 @@ function FeaturesSection({
                     {feature.title}
                   </h3>
                 </div>
-              </motion.button>
+              </button>
             ))}
           </div>
 
           {/* Right — expanded detail */}
           <div className="relative min-h-[280px] flex items-center">
-            <AnimatePresence mode="wait">
-              <motion.div
-                key={active}
-                initial={{ opacity: 0, y: 12 }}
-                animate={{ opacity: 1, y: 0 }}
-                exit={{ opacity: 0, y: -12 }}
-                transition={{ duration: 0.3, ease: [0.22, 1, 0.36, 1] }}
-                className="p-8 sm:p-10 rounded-3xl bg-sunset/30 border border-black/5 w-full"
+            <div key={active} className="demo-panel p-8 sm:p-10 rounded-3xl bg-sunset/30 border border-black/5 w-full"
               >
                 <div className="flex items-center gap-3 mb-4">
                   <div className="h-10 w-10 rounded-xl bg-neon-navy flex items-center justify-center">
@@ -463,8 +452,7 @@ function FeaturesSection({
                     <ArrowRight className="h-4 w-4 group-hover:translate-x-1 transition-transform" />
                   </Link>
                 </div>
-              </motion.div>
-            </AnimatePresence>
+            </div>
           </div>
         </div>
       </div>

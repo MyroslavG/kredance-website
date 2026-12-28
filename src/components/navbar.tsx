@@ -1,11 +1,12 @@
 "use client";
 
+import { useSelectionTrack } from "./use-selection-track";
 import { useState, useEffect, useId, useRef } from "react";
 import Link from "next/link";
 import Image from "next/image";
 import { usePathname } from "next/navigation";
-import { Menu, ChevronDown } from "lucide-react";
-import { Sheet, SheetContent, SheetTitle, SheetTrigger } from "@/components/ui/sheet";
+import { ChevronDown } from "lucide-react";
+import { Sheet, SheetClose, SheetContent, SheetTitle, SheetTrigger } from "@/components/ui/sheet";
 
 const services = [
   { name: "Facebook Lead Generation", href: "/services/facebook-lead-generation" },
@@ -36,6 +37,7 @@ export function Navbar() {
   const desktopTriggerRef = useRef<HTMLButtonElement>(null);
   const menuId = useId();
   const pathname = usePathname();
+  const selectionRef = useSelectionTrack<HTMLDivElement>(pathname);
   const activeLink = (href: string) => pathname === href ||
     ((href === "/guides" || href === "/portfolio") && pathname.startsWith(`${href}/`));
   const closeMobile = () => {
@@ -72,7 +74,7 @@ export function Navbar() {
           </Link>
 
           {/* Desktop Nav */}
-          <div className="hidden lg:flex items-center gap-1">
+          <div ref={selectionRef} data-track-selection="nav" className="hidden lg:flex items-center gap-1">
             {navLinks.map((link) => (
               <NavLink
                 key={link.href}
@@ -115,25 +117,25 @@ export function Navbar() {
                   }`}
                 />
               </button>
-                <div
-                  id={`${menuId}-desktop`}
-                  hidden={!servicesOpen}
-                  className="absolute top-full right-0 pt-2"
-                >
-                  <div className="studio-glass w-64 max-h-[calc(100dvh-var(--site-header-height))] overflow-y-auto p-2 backdrop-blur-xl">
-                    <div className="flex flex-col gap-0.5">
-                      {[...moreLinks, ...services].map((link) => (
-                        <Link
-                          key={link.href}
-                          href={link.href}
-                          aria-current={pathname === link.href ? "page" : undefined}
-                          onClick={() => setServicesOpen(false)}
-                          className="px-3 py-2 text-sm text-nebulosity/80 hover:text-nebulosity hover:bg-neon-navy/5 rounded-xl transition-colors"
-                        >
-                          {link.name}
-                        </Link>
-                      ))}
-                    </div>
+              <div
+                id={`${menuId}-desktop`}
+                hidden={!servicesOpen}
+                className="absolute top-full right-0 pt-2"
+              >
+                <div className="studio-glass w-64 max-h-[calc(100dvh-var(--site-header-height))] overflow-y-auto p-2 backdrop-blur-xl">
+                  <div className="flex flex-col gap-0.5">
+                    {[...moreLinks, ...services].map((link) => (
+                      <Link
+                        key={link.href}
+                        href={link.href}
+                        aria-current={pathname === link.href ? "page" : undefined}
+                        onClick={() => setServicesOpen(false)}
+                        className="px-3 py-2 text-sm text-nebulosity/80 hover:text-nebulosity hover:bg-neon-navy/5 rounded-xl transition-colors"
+                      >
+                        {link.name}
+                      </Link>
+                    ))}
+                  </div>
                   </div>
                 </div>
             </div>
@@ -154,12 +156,15 @@ export function Navbar() {
               <SheetTrigger
                 render={<button type="button" aria-label="Open menu" className="grid size-11 shrink-0 cursor-pointer place-items-center rounded-full hover:bg-nebulosity/5 transition-colors" />}
               >
-                <Menu aria-hidden="true" className="h-5 w-5 text-nebulosity" />
+                <MenuGlyph open={mobileOpen} />
               </SheetTrigger>
-              <SheetContent side="right" className="w-80 max-w-full rounded-l-[2rem] border-l border-white bg-[#fffbf9]/95 p-0 shadow-2xl backdrop-blur-xl">
+              <SheetContent showCloseButton={false} side="right" className="w-80 max-w-full rounded-l-[2rem] border-l border-white bg-[#fffbf9]/95 p-0 shadow-2xl backdrop-blur-xl">
                 <div className="flex flex-col h-full min-h-0">
                   <div className="p-6">
                     <SheetTitle className="sr-only">Navigation</SheetTitle>
+                    <SheetClose aria-label="Close" className="absolute right-3 top-3 grid size-11 place-items-center rounded-full text-nebulosity hover:bg-nebulosity/5">
+                      <MenuGlyph open={mobileOpen} />
+                    </SheetClose>
                     <Image
                       src="/black_no_bg.png"
                       alt="Kredance"
@@ -286,5 +291,17 @@ function MobileNavLink({
     >
       {children}
     </Link>
+  );
+}
+
+function MenuGlyph({ open }: { open: boolean }) {
+  return (
+    <svg aria-hidden="true" width="20" height="20" viewBox="0 0 20 20"
+      className="menu-glyph text-nebulosity" data-open={open} fill="none"
+      stroke="currentColor" strokeWidth="1.7" strokeLinecap="round">
+      <path d="M3 5h14" />
+      <path d="M3 10h14" />
+      <path d="M3 15h14" />
+    </svg>
   );
 }

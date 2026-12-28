@@ -1,7 +1,8 @@
 "use client";
 
 import { useState, useRef, useCallback, useEffect } from "react";
-import { motion, AnimatePresence } from "framer-motion";
+import { useWorkflow } from "./workflow-actions";
+import { motion, AnimatePresence, useReducedMotion } from "framer-motion";
 import { FolderOpen, Bot, FolderTree, X, GripVertical, RotateCcw, Check, ArrowRight } from "lucide-react";
 import Link from "next/link";
 
@@ -15,11 +16,6 @@ interface DemoNode {
   type: "messy" | "agent" | "organized";
   label: string;
   position: Position;
-}
-
-interface Connection {
-  from: string;
-  to: string;
 }
 
 const INITIAL_NODES: DemoNode[] = [];
@@ -132,8 +128,9 @@ const MOBILE_POSITIONS: Record<string, Position> = {
 };
 
 export function FileOrganizerDemo() {
-  const [nodes, setNodes] = useState<DemoNode[]>(INITIAL_NODES);
-  const [connections, setConnections] = useState<Connection[]>([]);
+  const reducedMotion = useReducedMotion();
+  const { nodes, setNodes, connections, setConnections, removeNode, feedback, dismiss, connect, move } =
+    useWorkflow(INITIAL_NODES, VALID_CONNECTIONS);
   const [draggingNode, setDraggingNode] = useState<string | null>(null);
   const [isProcessing, setIsProcessing] = useState(false);
   const [processStep, setProcessStep] = useState(0);
@@ -229,7 +226,7 @@ export function FileOrganizerDemo() {
         );
       }
     },
-    [nodes]
+    [nodes, setNodes]
   );
 
   const handleNodeMouseDown = useCallback(
@@ -309,9 +306,9 @@ export function FileOrganizerDemo() {
       window.removeEventListener("mousemove", handleMouseMove);
       window.removeEventListener("mouseup", handleMouseUp);
     };
-  }, [drawingLine, nodes]);
+  }, [drawingLine, nodes, setConnections]);
 
-  const handleMobileAddNode = useCallback(
+  const addNode = useCallback(
     (type: DemoNode["type"]) => {
       if (nodes.find((n) => n.id === type)) return;
       const paletteItem = PALETTE_ITEMS.find((p) => p.type === type);
@@ -327,7 +324,7 @@ export function FileOrganizerDemo() {
         },
       ]);
     },
-    [nodes]
+    [nodes, setNodes]
   );
 
   const handleNodeTouchStart = useCallback(
@@ -371,7 +368,7 @@ export function FileOrganizerDemo() {
         )
       );
     },
-    []
+    [setNodes]
   );
 
   const handleNodeTouchEnd = useCallback(() => {
@@ -380,7 +377,7 @@ export function FileOrganizerDemo() {
 
   const handleConnectTouchStart = useCallback(
     (e: React.TouchEvent, fromId: string) => {
-      e.preventDefault();
+      // Let a tap activate the output button. The canvas handles touch movement.
       e.stopPropagation();
       touchConnecting.current = fromId;
       if (!canvasRef.current) return;
@@ -452,29 +449,24 @@ export function FileOrganizerDemo() {
       touchConnecting.current = null;
       setDrawingLine(null);
     },
-    [nodes, handleNodeTouchEnd]
+    [nodes, handleNodeTouchEnd, setConnections]
   );
 
-  const removeNode = useCallback((nodeId: string) => {
-    setNodes((prev) => prev.filter((n) => n.id !== nodeId));
-    setConnections((prev) =>
-      prev.filter((c) => c.from !== nodeId && c.to !== nodeId)
-    );
-  }, []);
-
   const reset = useCallback(() => {
+    dismiss();
     setNodes([]);
     setConnections([]);
     setIsProcessing(false);
     setProcessStep(0);
     setShowResults(false);
     setExpandedFolders(new Set());
-  }, []);
+  }, [dismiss, setNodes, setConnections]);
 
   const NODE_WIDTH = isMobile ? 150 : 170;
 
   return (
     <div className="mt-20 relative">
+      {feedback}
       <motion.div
         initial={{ opacity: 0, y: 20 }}
         whileInView={{ opacity: 1, y: 0 }}
@@ -507,10 +499,12 @@ export function FileOrganizerDemo() {
           {PALETTE_ITEMS.map((item) => {
             const alreadyPlaced = nodes.find((n) => n.id === item.type);
             return (
-              <div
+              <button
+                type="button"
+                disabled={Boolean(alreadyPlaced)}
                 key={item.type}
                 draggable={!alreadyPlaced && !isMobile}
-                onClick={() => isMobile && handleMobileAddNode(item.type)}
+                onClick={() => addNode(item.type)}
                 onDragStart={(e) => {
                   e.dataTransfer.setData("node-type", item.type);
                   e.dataTransfer.setData("is-new", "true");
@@ -523,21 +517,21 @@ export function FileOrganizerDemo() {
                     : "border-white/10 bg-white/5 hover:bg-white/10 hover:border-white/20 active:scale-95"
                 }`}
               >
-                <div
+                <span
                   className={`h-7 w-7 sm:h-8 sm:w-8 rounded-lg flex items-center justify-center shrink-0 ${getNodeColor(item.type)}`}
                 >
                   <item.icon className={`h-3.5 w-3.5 sm:h-4 sm:w-4 ${getNodeIconColor(item.type)}`} />
-                </div>
-                <div className="min-w-0">
-                  <p className="text-xs font-medium text-sunset truncate">
+                </span>
+                <span className="min-w-0 text-left">
+                  <span className="block text-xs font-medium text-sunset truncate">
                     {item.label}
-                  </p>
-                  <p className="text-[10px] text-sunset/40 hidden sm:block">
+                  </span>
+                  <span className="text-[10px] text-sunset/40 hidden sm:block">
                     {item.description}
-                  </p>
-                </div>
+                  </span>
+                </span>
                 <GripVertical className="h-3 w-3 text-sunset/20 ml-auto hidden lg:block" />
-              </div>
+              </button>
             );
           })}
           <button
@@ -646,102 +640,117 @@ export function FileOrganizerDemo() {
               })()}
             </svg>
 
-            {nodes.map((node) => {
-              const paletteItem = PALETTE_ITEMS.find(
-                (p) => p.type === node.type
-              );
-              if (!paletteItem) return null;
-              const Icon = paletteItem.icon;
+            <AnimatePresence initial={false}>
+              {nodes.map((node) => {
+                const paletteItem = PALETTE_ITEMS.find(
+                  (p) => p.type === node.type
+                );
+                if (!paletteItem) return null;
+                const Icon = paletteItem.icon;
 
-              return (
-                <div
-                  key={node.id}
-                  draggable={!drawingLine && !isMobile}
-                  onDragStart={(e) => {
-                    if (drawingLine) {
-                      e.preventDefault();
-                      return;
-                    }
-                    e.dataTransfer.setData("node-id", node.id);
-                    e.dataTransfer.setData("is-new", "false");
-                    handleNodeMouseDown(e as unknown as React.MouseEvent, node.id);
-                    setDraggingNode(node.id);
-                  }}
-                  onDragEnd={() => setDraggingNode(null)}
-                  onTouchStart={(e) => handleNodeTouchStart(e, node.id)}
-                  onTouchMove={handleNodeTouchMove}
-                  onTouchEnd={handleNodeTouchEnd}
-                  style={{
-                    left: node.position.x,
-                    top: node.position.y,
-                    width: NODE_WIDTH,
-                  }}
-                  className={`absolute z-20 p-3 sm:p-4 rounded-xl border ${getNodeColor(node.type)} backdrop-blur-sm cursor-grab active:cursor-grabbing transition-shadow ${
-                    draggingNode === node.id ? "opacity-50" : ""
-                  }`}
-                >
-                  <button
-                    onClick={() => removeNode(node.id)}
-                    className="absolute -top-2 -right-2 h-6 w-6 sm:h-5 sm:w-5 rounded-full bg-nebulosity border border-white/20 flex items-center justify-center hover:bg-red-500/20 hover:border-red-500/50 transition-colors"
+                return (
+                  <motion.div
+                    key={node.id}
+                    initial={reducedMotion ? false : { opacity: 0, scale: .97 }}
+                    animate={{ opacity: 1, scale: 1 }}
+                    exit={reducedMotion ? undefined : { opacity: 0, scale: .97, pointerEvents: "none" }}
+                    transition={{ duration: .14 }}
+                    tabIndex={0}
+                    aria-label={node.label}
+                    aria-keyshortcuts="ArrowUp ArrowDown ArrowLeft ArrowRight"
+                    onKeyDown={(event) => move(event, node)}
+                    draggable={!drawingLine && !isMobile}
+                    onDragStartCapture={(e) => {
+                      if (drawingLine) {
+                        e.preventDefault();
+                        return;
+                      }
+                      e.dataTransfer.setData("node-id", node.id);
+                      e.dataTransfer.setData("is-new", "false");
+                      handleNodeMouseDown(e as unknown as React.MouseEvent, node.id);
+                      setDraggingNode(node.id);
+                    }}
+                    onDragEndCapture={() => setDraggingNode(null)}
+                    onTouchStart={(e) => { if (!(e.target as Element).closest("button")) handleNodeTouchStart(e, node.id); }}
+                    onTouchMove={handleNodeTouchMove}
+                    onTouchEnd={handleNodeTouchEnd}
+                    style={{
+                      left: node.position.x,
+                      top: node.position.y,
+                      width: NODE_WIDTH,
+                    }}
+                    className={`workflow-node absolute z-20 p-3 sm:p-4 rounded-xl border ${getNodeColor(node.type)} backdrop-blur-sm cursor-grab active:cursor-grabbing transition-shadow ${
+                      draggingNode === node.id ? "opacity-50" : ""
+                    }`}
                   >
-                    <X className="h-3 w-3 text-sunset/60" />
-                  </button>
+                    <button
+                      aria-label={`Remove ${node.label}`}
+                      onClick={() => removeNode(node.id)}
+                      className="absolute -top-2 -right-2 h-6 w-6 sm:h-5 sm:w-5 rounded-full bg-nebulosity border border-white/20 flex items-center justify-center hover:bg-red-500/20 hover:border-red-500/50 transition-colors"
+                    >
+                      <X className="h-3 w-3 text-sunset/60" />
+                    </button>
 
-                  <div className="flex items-center gap-2 sm:gap-2.5">
-                    <Icon className={`h-4 w-4 sm:h-5 sm:w-5 ${getNodeIconColor(node.type)}`} />
-                    <span className="text-xs sm:text-sm font-medium text-sunset truncate">
-                      {node.label}
-                    </span>
-                  </div>
-
-                  {node.type === "messy" && (
-                    <div className="mt-2 sm:mt-2.5 flex items-center gap-1.5">
-                      <span className="text-[10px] sm:text-xs bg-orange-500 text-white px-1.5 sm:px-2 py-0.5 rounded-full font-bold">
-                        2,847
+                    <div className="flex items-center gap-2 sm:gap-2.5">
+                      <Icon className={`h-4 w-4 sm:h-5 sm:w-5 ${getNodeIconColor(node.type)}`} />
+                      <span className="text-xs sm:text-sm font-medium text-sunset truncate">
+                        {node.label}
                       </span>
-                      <span className="text-[10px] sm:text-xs text-sunset/40">scattered files</span>
                     </div>
-                  )}
 
-                  {node.type === "agent" && (
-                    <p className="mt-2 sm:mt-2.5 text-[10px] sm:text-xs text-sunset/40 leading-tight">
-                      Analyze, categorize, sort
-                    </p>
-                  )}
+                    {node.type === "messy" && (
+                      <div className="mt-2 sm:mt-2.5 flex items-center gap-1.5">
+                        <span className="text-[10px] sm:text-xs bg-orange-500 text-white px-1.5 sm:px-2 py-0.5 rounded-full font-bold">
+                          2,847
+                        </span>
+                        <span className="text-[10px] sm:text-xs text-sunset/40">scattered files</span>
+                      </div>
+                    )}
 
-                  {node.type === "organized" && (
-                    <p className="mt-2 sm:mt-2.5 text-[10px] sm:text-xs text-sunset/40 leading-tight">
-                      Output: clean folder structure
-                    </p>
-                  )}
+                    {node.type === "agent" && (
+                      <p className="mt-2 sm:mt-2.5 text-[10px] sm:text-xs text-sunset/40 leading-tight">
+                        Analyze, categorize, sort
+                      </p>
+                    )}
 
-                  {node.type !== "organized" && (
-                    <div
-                      data-connect
-                      onMouseDown={(e) => handleConnectDragStart(e, node.id)}
-                      onTouchStart={(e) => handleConnectTouchStart(e, node.id)}
-                      className={`absolute right-0 top-1/2 -translate-y-1/2 translate-x-1/2 h-6 w-6 sm:h-5 sm:w-5 rounded-full border-2 transition-colors z-30 cursor-crosshair ${
-                        drawingLine?.fromId === node.id
-                          ? "bg-blue-400/60 border-blue-400"
-                          : "bg-white/20 border-white/40 hover:bg-blue-400/40 hover:border-blue-400"
-                      }`}
-                      title="Drag to connect"
-                    />
-                  )}
+                    {node.type === "organized" && (
+                      <p className="mt-2 sm:mt-2.5 text-[10px] sm:text-xs text-sunset/40 leading-tight">
+                        Output: clean folder structure
+                      </p>
+                    )}
 
-                  {node.type !== "messy" && (
-                    <div
-                      data-connect
-                      className={`absolute left-0 top-1/2 -translate-y-1/2 -translate-x-1/2 h-6 w-6 sm:h-5 sm:w-5 rounded-full border-2 transition-colors z-30 ${
-                        drawingLine && VALID_CONNECTIONS[drawingLine.fromId]?.includes(node.id)
-                          ? "bg-blue-400/40 border-blue-400 animate-pulse"
-                          : "bg-white/20 border-white/40"
-                      }`}
-                    />
-                  )}
-                </div>
-              );
-            })}
+                    {node.type !== "organized" && (
+                      <button
+                        type="button"
+                        aria-label={`Connect ${node.label}`}
+                        aria-disabled={!nodes.some((other) => VALID_CONNECTIONS[node.id]?.includes(other.id))}
+                        data-connect
+                        onClick={() => connect(node.id)}
+                        onMouseDown={(e) => handleConnectDragStart(e, node.id)}
+                        onTouchStart={(e) => handleConnectTouchStart(e, node.id)}
+                        className={`absolute right-0 top-1/2 -translate-y-1/2 translate-x-1/2 h-6 w-6 sm:h-5 sm:w-5 rounded-full border-2 transition-colors z-30 cursor-crosshair ${
+                          drawingLine?.fromId === node.id
+                            ? "bg-blue-400/60 border-blue-400"
+                            : "bg-white/20 border-white/40 hover:bg-blue-400/40 hover:border-blue-400"
+                        }`}
+                        title="Drag to connect"
+                      />
+                    )}
+
+                    {node.type !== "messy" && (
+                      <div
+                        data-connect
+                        className={`absolute left-0 top-1/2 -translate-y-1/2 -translate-x-1/2 h-6 w-6 sm:h-5 sm:w-5 rounded-full border-2 transition-colors z-30 ${
+                          drawingLine && VALID_CONNECTIONS[drawingLine.fromId]?.includes(node.id)
+                            ? "bg-blue-400/40 border-blue-400 animate-pulse"
+                            : "bg-white/20 border-white/40"
+                        }`}
+                      />
+                    )}
+                  </motion.div>
+                );
+              })}
+            </AnimatePresence>
           </div>
 
           <div className="mt-4 flex flex-col sm:flex-row items-start sm:items-center justify-between gap-3">

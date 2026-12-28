@@ -1,5 +1,6 @@
 "use client";
 
+import { useSelectionTrack } from "./use-selection-track";
 import { useState } from "react";
 import { ArrowUpRight, CalendarDays, ChartNoAxesColumn, MessagesSquare, MousePointer2, Percent, Target, Wallet } from "lucide-react";
 import { resultLabels, type Project, type ReportingCurrency, type WeeklyResult } from "@/lib/portal/shared";
@@ -200,6 +201,7 @@ export function ProjectAnalytics({ project }: { project: Project }) {
 
 export function ResultsChart({ project, reports, inAnalytics = false }: { project: Project; reports: WeeklyResult[]; inAnalytics?: boolean }) {
   const [metric, setMetric] = useState<"leads" | "traffic">("leads");
+  const selectionRef = useSelectionTrack<HTMLDivElement>(metric);
   const currentMetric = reports[0]?.result_metric ?? "leads";
   const labels = resultLabels(project.kind, currentMetric);
   const comparable = metric === "leads" && project.kind === "ads"
@@ -214,7 +216,7 @@ export function ResultsChart({ project, reports, inAnalytics = false }: { projec
           <h2 id="results-trend">Weekly trends</h2>
           <p>{inAnalytics ? "Up to 12 weeks in the selected period" : "Most recent reported weeks"}</p>
         </div>
-        <div className={styles.metricPicker} role="group" aria-label="Chart metric">
+        <div ref={selectionRef} data-track-selection="chart" className={styles.metricPicker} role="group" aria-label="Chart metric">
           {(["leads", "traffic"] as const).map((key) => (
             <button key={key} type="button" aria-pressed={key === metric} onClick={() => setMetric(key)}>{labels[key]}</button>
           ))}

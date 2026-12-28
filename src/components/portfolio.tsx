@@ -1,7 +1,8 @@
 "use client";
 
+import { useSelectionTrack } from "./use-selection-track";
 import { useState } from "react";
-import { motion, AnimatePresence } from "framer-motion";
+import { motion, AnimatePresence, useReducedMotion } from "framer-motion";
 import { ArrowRight } from "lucide-react";
 import Link from "next/link";
 import Image from "next/image";
@@ -11,6 +12,8 @@ const categories = ["All", "Advertising", "Website", "Ecommerce", "Mobile App", 
 
 export function Portfolio({ projects }: { projects: PortfolioProject[] }) {
   const [activeCategory, setActiveCategory] = useState("All");
+  const selectionRef = useSelectionTrack<HTMLDivElement>(activeCategory);
+  const reduced = useReducedMotion();
   const filtered = activeCategory === "All"
     ? projects
     : projects.filter((project) => project.category === activeCategory);
@@ -18,12 +21,7 @@ export function Portfolio({ projects }: { projects: PortfolioProject[] }) {
   return (
     <section className="editorial-index pt-32 pb-24">
       <div className="mx-auto max-w-7xl px-6 lg:px-8">
-        <motion.div
-          initial={{ opacity: 0, y: 30 }}
-          whileInView={{ opacity: 1, y: 0 }}
-          viewport={{ once: true, margin: "-100px" }}
-          transition={{ duration: 0.6, ease: [0.22, 1, 0.36, 1] }}
-          className="text-center max-w-3xl mx-auto"
+        <div className="text-center max-w-3xl mx-auto"
         >
           <h1 className="text-4xl lg:text-5xl font-bold tracking-tight text-nebulosity leading-[1.15]">
             Featured <span className="text-neon-navy">Work</span>
@@ -31,9 +29,9 @@ export function Portfolio({ projects }: { projects: PortfolioProject[] }) {
           <p className="mt-6 text-lg text-nebulosity/70 leading-relaxed">
             Advertising, websites, apps, and automation from the Kredance portfolio.
           </p>
-        </motion.div>
+        </div>
 
-        <div role="group" aria-label="Filter projects by service" className="mt-12 flex flex-wrap items-center justify-center gap-2">
+        <div ref={selectionRef} data-track-selection="filter" role="group" aria-label="Filter projects by service" className="mt-12 flex flex-wrap items-center justify-center gap-2">
           {categories.map((category) => (
             <button
               key={category}
@@ -56,16 +54,16 @@ export function Portfolio({ projects }: { projects: PortfolioProject[] }) {
           {activeCategory !== "All" && ` in ${activeCategory}`}
         </p>
 
-        <motion.div id="portfolio-projects" layout className="mt-8 grid md:grid-cols-2 lg:grid-cols-3 gap-6">
-          <AnimatePresence mode="popLayout">
-            {filtered.map((project, index) => (
+        <div id="portfolio-projects" className="relative mt-8 grid md:grid-cols-2 lg:grid-cols-3 gap-6">
+          <AnimatePresence initial={false} mode="popLayout">
+            {filtered.map((project) => (
               <motion.div
                 key={project.link}
-                layout
-                initial={{ opacity: 0, y: 12 }}
+                layout={reduced ? false : "position"}
+                initial={reduced ? false : { opacity: 0, y: 6 }}
                 animate={{ opacity: 1, y: 0 }}
-                exit={{ opacity: 0, y: 12 }}
-                transition={{ duration: 0.25, delay: Math.min(index * 0.02, 0.16) }}
+                exit={{ opacity: 0, pointerEvents: "none" }}
+                transition={{ duration: reduced ? 0 : .17, layout: { duration: .23, ease: [.2, .8, .25, 1] } }}
               >
                 <Link
                   href={project.link}
@@ -97,7 +95,7 @@ export function Portfolio({ projects }: { projects: PortfolioProject[] }) {
               </motion.div>
             ))}
           </AnimatePresence>
-        </motion.div>
+        </div>
       </div>
     </section>
   );

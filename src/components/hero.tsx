@@ -1,9 +1,10 @@
+import { HomePointer } from "./home-pointer";
 import Link from "next/link";
 import styles from "./studio-home.module.css";
 
 export function Hero() {
   return (
-    <section className={styles.hero} aria-labelledby="home-title">
+    <HomePointer effect="magnet" className={styles.hero} aria-labelledby="home-title">
       <div className="studio-container">
         <div className={styles.intro}>
           <h1 id="home-title" className="studio-home-title">
@@ -20,6 +21,6 @@ export function Hero() {
           </div>
         </div>
       </div>
-    </section>
+    </HomePointer>
   );
 }

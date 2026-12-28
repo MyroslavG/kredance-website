@@ -1,7 +1,8 @@
 "use client";
 
 import { useState, useCallback } from "react";
-import { motion, AnimatePresence, Reorder } from "framer-motion";
+import { MoveControls, restoreAt, useDemoUndo } from "./demo-actions";
+import { motion, AnimatePresence, Reorder, useReducedMotion } from "framer-motion";
 import { Type, Image, Layout, Menu, ArrowRight, RotateCcw, Eye } from "lucide-react";
 import Link from "next/link";
 
@@ -93,14 +94,21 @@ export function WebsiteBuilderDemo() {
     setPlacedBlocks((prev) => [...prev, block]);
   }, [placedBlocks]);
 
-  const removeBlock = useCallback((id: string) => {
-    setPlacedBlocks((prev) => prev.filter((b) => b.id !== id));
-  }, []);
+  const reducedMotion = useReducedMotion();
+  const { remember, dismiss, feedback } = useDemoUndo();
+
+  function removeBlock(id: string) {
+    const index = placedBlocks.findIndex((block) => block.id === id);
+    const block = placedBlocks[index];
+    setPlacedBlocks(placedBlocks.filter((item) => item.id !== id));
+    remember(() => setPlacedBlocks((items) => restoreAt(items, block, index)));
+  }
 
   const reset = useCallback(() => {
+    dismiss();
     setPlacedBlocks([]);
     setShowPreview(false);
-  }, []);
+  }, [dismiss]);
 
   const getBlockIcon = (type: string) => {
     switch (type) {
@@ -115,6 +123,7 @@ export function WebsiteBuilderDemo() {
 
   return (
     <section className="py-20 bg-white">
+      {feedback}
       <div className="mx-auto max-w-7xl px-6 lg:px-8">
         <motion.div
           initial={{ opacity: 0, y: 20 }}
@@ -237,34 +246,40 @@ export function WebsiteBuilderDemo() {
                   onReorder={setPlacedBlocks}
                   className="space-y-2"
                 >
-                  {placedBlocks.map((block) => {
-                    const Icon = getBlockIcon(block.type);
-                    return (
-                      <Reorder.Item
-                        key={block.id}
-                        value={block}
-                        className="flex items-center gap-3 px-4 py-3 rounded-xl bg-white border border-black/10 shadow-sm cursor-grab active:cursor-grabbing active:shadow-md"
-                      >
-                        <div className="flex items-center gap-1 text-wild-dove">
-                          <div className="flex flex-col gap-0.5">
-                            <div className="w-3 h-0.5 rounded bg-current opacity-40" />
-                            <div className="w-3 h-0.5 rounded bg-current opacity-40" />
-                            <div className="w-3 h-0.5 rounded bg-current opacity-40" />
-                          </div>
-                        </div>
-                        <Icon className="h-4 w-4 text-neon-navy/60" />
-                        <span className="text-sm font-medium text-nebulosity flex-1">
-                          {block.label}
-                        </span>
-                        <button
-                          onClick={() => removeBlock(block.id)}
-                          className="text-wild-dove hover:text-red-500 transition-colors p-1"
+                  <AnimatePresence initial={false}>
+                    {placedBlocks.map((block) => {
+                      const Icon = getBlockIcon(block.type);
+                      return (
+                        <Reorder.Item
+                          exit={reducedMotion ? undefined : { opacity: 0, height: 0, overflow: "hidden", paddingBlock: 0, marginBlock: 0 }}
+                          transition={{ duration: 0.16 }}
+                          key={block.id}
+                          value={block}
+                          className="flex items-center gap-3 px-4 py-3 rounded-xl bg-white border border-black/10 shadow-sm cursor-grab active:cursor-grabbing active:shadow-md"
                         >
-                          <span className="text-xs">x</span>
-                        </button>
-                      </Reorder.Item>
-                    );
-                  })}
+                          <div className="flex items-center gap-1 text-wild-dove">
+                            <div className="flex flex-col gap-0.5">
+                              <div className="w-3 h-0.5 rounded bg-current opacity-40" />
+                              <div className="w-3 h-0.5 rounded bg-current opacity-40" />
+                              <div className="w-3 h-0.5 rounded bg-current opacity-40" />
+                            </div>
+                          </div>
+                          <Icon className="h-4 w-4 text-neon-navy/60" />
+                          <span className="text-sm font-medium text-nebulosity flex-1">
+                            {block.label}
+                          </span>
+                          <MoveControls item={block} items={placedBlocks} onReorder={setPlacedBlocks} />
+                          <button
+                            aria-label={`Remove ${block.label}`}
+                            onClick={() => removeBlock(block.id)}
+                            className="text-wild-dove hover:text-red-500 transition-colors p-1"
+                          >
+                            <span className="text-xs">x</span>
+                          </button>
+                        </Reorder.Item>
+                      );
+                    })}
+                  </AnimatePresence>
                 </Reorder.Group>
 
                 {/* Live mini-preview */}
