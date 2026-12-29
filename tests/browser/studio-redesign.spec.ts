@@ -111,6 +111,29 @@ test("the anonymous salon review links to the case study without identifying the
   await expect(page.getByRole("link", { name: "Meta Ads", exact: true })).toHaveAttribute("href", "/services/facebook-lead-generation");
 });
 
+test("mobile backgrounds reach the top while navigation clears the status bar", async ({ page, isMobile }) => {
+  test.skip(!isMobile, "iPhone safe-area layout");
+  await page.emulateMedia({ reducedMotion: "reduce" });
+  const nav = page.getByRole("navigation", { name: "Main navigation" });
+  for (const path of ["/", "/contact", "/guides", "/services/facebook-lead-generation"]) {
+    await page.goto(path);
+    await expect(page.locator('meta[name="viewport"]')).toHaveAttribute("content", /viewport-fit=cover/);
+    const hero = page.locator("main :is(header, section)").first();
+    await expect(hero).toHaveCSS("background-image", /gradient/);
+    const padding = await hero.evaluate(el => parseFloat(getComputedStyle(el).paddingTop));
+    // Browser emulation has no physical cutout. Simulate a Dynamic Island inset.
+    await page.addStyleTag({ content: ":root { --safe-top: 59px; }" });
+    expect((await hero.boundingBox())!.y).toBe(0);
+    expect((await nav.boundingBox())!.y).toBe(73);
+    expect(await hero.evaluate(el => parseFloat(getComputedStyle(el).paddingTop))).toBeCloseTo(padding + 59);
+  }
+  await page.getByRole("button", { name: "Essential only" }).click();
+  await page.getByRole("button", { name: "Open menu" }).click();
+  const close = page.getByRole("dialog").getByRole("button", { name: "Close" });
+  await expect(close).toBeVisible();
+  await expect.poll(async () => (await close.boundingBox())?.y).toBeGreaterThanOrEqual(59);
+});
+
 test("the new homepage and menu fit a 320px viewport", async ({ page }) => {
   await page.setViewportSize({ width: 320, height: 700 });
   await page.goto("/");

@@ -1,5 +1,5 @@
 .page { background: #fff; color: var(--studio-ink); }
-.hero { background: var(--studio-ambient); padding: clamp(118px, 15vw, 176px) 0 clamp(58px, 8vw, 100px); border-radius: 0 0 var(--studio-radius) var(--studio-radius); }
+.hero { background: var(--studio-ambient); padding: calc(var(--safe-top) + clamp(118px, 15vw, 176px)) 0 clamp(58px, 8vw, 100px); border-radius: 0 0 var(--studio-radius) var(--studio-radius); }
 .heroGrid { display: grid; grid-template-columns: minmax(0, 1.12fr) minmax(0, .88fr); gap: clamp(36px, 6vw, 90px); align-items: center; }
 .heroCopy h1 { font-size: clamp(46px, 6.6vw, 83px); line-height: .99; max-width: 760px; }
 .heroCopy h1 span { display: block; color: #874668; }
@@ -68,7 +68,7 @@
 }
 @media (max-width: 680px) {
   .heroCopy h1 { font-size: clamp(43px, 11vw, 58px); }
-  .hero { padding-top: 115px; }
+  .hero { padding-top: calc(var(--safe-top) + 115px); }
   .featureGrid { grid-template-columns: 1fr; }
   .feature > svg { margin-bottom: 15px; }
   .actions { margin-top: 24px; }

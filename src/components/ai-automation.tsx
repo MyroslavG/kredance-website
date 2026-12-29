@@ -50,7 +50,7 @@ export function AIAutomation() {
   const tabsRef = useSelectionTrack<HTMLDivElement>(activeDemo);
 
   return (
-    <section className="editorial-band pt-32 pb-24 relative overflow-hidden">
+    <section className="editorial-band pt-safe-32 pb-24 relative overflow-hidden">
       {/* Background elements */}
       <div className="absolute top-0 right-0 w-1/2 h-full bg-gradient-to-l from-neon-navy/30 to-transparent" />
       <div className="absolute bottom-0 left-0 w-96 h-96 bg-red-inferno/5 rounded-full blur-3xl" />

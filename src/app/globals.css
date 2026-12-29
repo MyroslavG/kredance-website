@@ -4,6 +4,10 @@
 
 @custom-variant dark (&:is(.dark *));
 
+@utility pt-safe-* {
+  padding-top: calc(var(--safe-top) + --spacing(--value(integer)));
+}
+
 @theme inline {
   --color-background: var(--background);
   --color-foreground: var(--foreground);
@@ -64,7 +68,7 @@
   --studio-line: #dfd4dc;
   --studio-pink: #ffc0dd;
   --studio-pink-ink: #922858;
-  --studio-gutter: clamp(1.25rem, 4.2vw, 4rem);
+  --studio-gutter: max(var(--safe-inline), clamp(1.25rem, 4.2vw, 4rem));
   --studio-max: 84rem;
   --studio-radius: clamp(1.5rem, 3vw, 2.75rem);
   --studio-glass: linear-gradient(145deg, #fffffff5, #fffafaad);
@@ -72,9 +76,12 @@
   --studio-glass-shadow: inset 0 1px 0 #fffc, 0 14px 35px -22px #5f314962, 0 38px 70px -50px #42253866;
   --studio-ambient: radial-gradient(ellipse at 85% 10%, #efdee9 0, transparent 58%), linear-gradient(145deg, #faf7f3, #f6eff3);
   --studio-night: radial-gradient(ellipse at 90% 0%, #574055 0, transparent 60%), linear-gradient(145deg, #332333, #211823 60%);
-  --site-nav-top: .875rem;
+  /* Keep page backgrounds edge-to-edge and move only the controls and copy. */
+  --safe-top: env(safe-area-inset-top, 0px);
+  --safe-inline: max(env(safe-area-inset-left, 0px), env(safe-area-inset-right, 0px));
+  --site-nav-top: calc(var(--safe-top) + .875rem);
   --site-nav-height: 3.75rem;
-  --site-nav-width: min(calc(100% - 2 * clamp(.625rem, 3vw, 3rem)), 76rem);
+  --site-nav-width: min(calc(100% - 2 * max(var(--safe-inline), clamp(.625rem, 3vw, 3rem))), 76rem);
   --site-header-height: calc(var(--site-nav-top) + var(--site-nav-height) + .875rem);
   --background: var(--studio-paper);
   --foreground: var(--studio-ink);
@@ -209,9 +216,9 @@ html {
 .skip-link {
   position: fixed;
   z-index: 70;
-  top: .5rem;
-  left: .5rem;
-  translate: 0 -150%;
+  top: calc(var(--safe-top) + .5rem);
+  left: calc(var(--safe-inline) + .5rem);
+  translate: 0 calc(-150% - var(--safe-top));
   padding: .65rem 1rem;
   background: var(--studio-ink);
   color: white;
@@ -322,7 +329,7 @@ html {
   .site-progress-dock {
     bottom: auto;
     top: calc(var(--site-header-height) + .375rem);
-    right: .5rem;
+    right: calc(.5rem + var(--safe-inline));
     padding: .3rem .45rem;
     pointer-events: none;
   }

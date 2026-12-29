@@ -214,7 +214,7 @@ export function LeadDashboard() {
   return (
     <section
       data-clarity-mask="true"
-      className="min-h-screen bg-slate-50 px-5 pt-28 pb-20 text-slate-900"
+      className="min-h-screen bg-slate-50 px-5 pt-safe-28 pb-20 text-slate-900"
     >
       <div className="mx-auto max-w-7xl">
         <div className="flex flex-wrap items-center justify-between gap-4">

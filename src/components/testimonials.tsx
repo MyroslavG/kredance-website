@@ -8,7 +8,7 @@ import { TestimonialRating } from "./testimonial-rating";
 
 export function Testimonials() {
   return (
-    <section className="editorial-index pt-32 pb-24">
+    <section className="editorial-index pt-safe-32 pb-24">
       <div className="mx-auto max-w-7xl px-6 lg:px-8">
         <motion.div
           initial={{ opacity: 0, y: 30 }}
