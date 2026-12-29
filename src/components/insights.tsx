@@ -102,7 +102,7 @@ export function Insights() {
 
   return (
     <>
-      <section className="editorial-band relative overflow-hidden pt-32 pb-20 lg:pb-24">
+      <section className="editorial-band relative overflow-hidden pt-safe-32 pb-20 lg:pb-24">
         <div className="absolute inset-x-0 bottom-0 h-px bg-white/10" />
 
         <div className="relative z-10 mx-auto max-w-7xl px-6 lg:px-8">

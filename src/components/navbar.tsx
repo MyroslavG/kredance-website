@@ -158,11 +158,11 @@ export function Navbar() {
               >
                 <MenuGlyph open={mobileOpen} />
               </SheetTrigger>
-              <SheetContent showCloseButton={false} side="right" className="w-80 max-w-full rounded-l-[2rem] border-l border-white bg-[#fffbf9]/95 p-0 shadow-2xl backdrop-blur-xl">
+              <SheetContent showCloseButton={false} side="right" className="w-80 max-w-full rounded-l-[2rem] border-l border-white bg-[#fffbf9]/95 p-0 pt-[var(--safe-top)] pr-[env(safe-area-inset-right)] pb-[env(safe-area-inset-bottom)] shadow-2xl backdrop-blur-xl">
                 <div className="flex flex-col h-full min-h-0">
                   <div className="p-6">
                     <SheetTitle className="sr-only">Navigation</SheetTitle>
-                    <SheetClose aria-label="Close" className="absolute right-3 top-3 grid size-11 place-items-center rounded-full text-nebulosity hover:bg-nebulosity/5">
+                    <SheetClose aria-label="Close" className="absolute right-[calc(.75rem+env(safe-area-inset-right))] top-[calc(.75rem+var(--safe-top))] grid size-11 place-items-center rounded-full text-nebulosity hover:bg-nebulosity/5">
                       <MenuGlyph open={mobileOpen} />
                     </SheetClose>
                     <Image

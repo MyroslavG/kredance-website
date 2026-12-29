@@ -2,7 +2,7 @@
 .container { max-width: 1200px; padding: 0 32px; margin: 0 auto; }
 .page a:focus-visible { outline: 2px solid var(--studio-pink-ink); outline-offset: 5px; }
 .eyebrow { font-size: 11px; line-height: 1.5; font-weight: 500; letter-spacing: .15em; text-transform: uppercase; }
-.hubHero, .articleHero { background: var(--studio-ambient); border-radius: 0 0 var(--studio-radius) var(--studio-radius); padding: 132px 0 40px; }
+.hubHero, .articleHero { background: var(--studio-ambient); border-radius: 0 0 var(--studio-radius) var(--studio-radius); padding: calc(var(--safe-top) + 132px) 0 40px; }
 .hubHeading { display: grid; grid-template-columns: 1.3fr 1fr; gap: 72px; align-items: end; margin: 0 0 72px; }
 .hubHeading h1 { font-size: clamp(48px, 6vw, 76px); line-height: 1.03; font-weight: 500; letter-spacing: -.055em; }
 .hubHeading > p { font-size: 19px; line-height: 1.65; color: var(--muted); max-width: 390px; padding-bottom: 4px; }
@@ -34,7 +34,7 @@
 .textLink:hover { text-decoration: underline; text-underline-offset: 5px; }
 .backLink { display: inline-flex; align-items: center; gap: 9px; font-size: 13px; color: var(--muted); margin-bottom: 36px; }
 .backLink:hover { color: var(--ink); }
-.articleHero { padding-top: 108px; padding-bottom: 44px; }
+.articleHero { padding-top: calc(var(--safe-top) + 108px); padding-bottom: 44px; }
 .articleHero h1 { max-width: 950px; font-size: clamp(40px, 5.3vw, 64px); font-weight: 500; line-height: 1.08; letter-spacing: -.05em; margin: 0 0 22px; text-wrap: balance; }
 .articleIntro { max-width: 780px; font-size: 19px; line-height: 1.7; color: var(--muted); }
 .byline { display: flex; gap: 12px; align-items: center; flex-wrap: wrap; font-size: 12px; margin-top: 28px; color: var(--muted); }
@@ -80,7 +80,7 @@
 }
 @media (max-width: 680px) {
   .container { padding-left: 24px; padding-right: 24px; }
-  .hubHero { padding-top: 112px; padding-bottom: 24px; }
+  .hubHero { padding-top: calc(var(--safe-top) + 112px); padding-bottom: 24px; }
   .hubHeading { grid-template-columns: 1fr; gap: 26px; margin-bottom: 36px; }
   .hubHeading h1 { font-size: clamp(40px, 10vw, 56px); }
   .hubHeading > p { font-size: 17px; max-width: none; }
@@ -92,7 +92,7 @@
   .guideCard h3 { font-size: 29px; }
   .hubCta { padding: 48px 0; }
   .hubCtaGrid { gap: 24px; }
-  .articleHero { padding-top: 100px; padding-bottom: 32px; }
+  .articleHero { padding-top: calc(var(--safe-top) + 100px); padding-bottom: 32px; }
   .articleHero h1 { font-size: 39px; }
   .articleIntro { font-size: 17px; }
   .backLink { margin-bottom: 28px; }

@@ -82,7 +82,7 @@ export function ServiceDetail({
         url: `${siteConfig.url}${pathname}`,
         provider: { "@id": `${siteConfig.url}/#organization` },
       }).replace(/</g, "\\u003c") }} />
-      <section className="editorial-band relative overflow-hidden pb-16 pt-28 sm:pb-24 sm:pt-36">
+      <section className="editorial-band relative overflow-hidden pb-16 pt-safe-28 sm:pb-24 sm:pt-safe-36">
         <div className="relative z-10 mx-auto max-w-7xl px-6 lg:px-8">
           <motion.div
             initial={{ opacity: 0, y: 30 }}

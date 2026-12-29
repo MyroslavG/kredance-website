@@ -14,7 +14,7 @@ const inputClass =
 export function Contact() {
   return (
     <Suspense fallback={
-      <section id="inquiry-form" className="editorial-band px-6 pt-32 pb-24 text-sunset scroll-mt-24">
+      <section id="inquiry-form" className="editorial-band px-6 pt-safe-32 pb-24 text-sunset scroll-mt-24">
         <div className="mx-auto max-w-6xl">
           <h1 className="text-4xl font-bold">Get in touch</h1>
           <p role="status" className="mt-6">Loading the enquiry form…</p>
@@ -58,7 +58,7 @@ function ContactForm({
     <>
       <section
         id="inquiry-form"
-        className="editorial-band px-6 pt-28 pb-16 sm:pt-32 sm:pb-24 scroll-mt-24"
+        className="editorial-band px-6 pt-safe-28 pb-16 sm:pt-safe-32 sm:pb-24 scroll-mt-24"
       >
         <div className="mx-auto grid max-w-6xl gap-8 lg:gap-x-16 lg:grid-cols-2">
           <div className="text-sunset">
